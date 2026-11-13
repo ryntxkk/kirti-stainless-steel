@@ -1,0 +1,686 @@
+[
+  {
+    "_id": "category-railings-and-balcony",
+    "title": "Railings & Balcony",
+    "slug": "railings-and-balcony",
+    "parentId": null,
+    "description": "Explore railing and balcony categories for your space in Patna. Share your measurements and preferred finish to discuss your requirement.",
+    "order": 0,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-staircase-railing",
+    "title": "Staircase Railing",
+    "slug": "staircase-railing",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore staircase railing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 1,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-balcony-railing",
+    "title": "Balcony Railing",
+    "slug": "balcony-railing",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore balcony railing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 2,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-glass-railing",
+    "title": "Glass Railing",
+    "slug": "glass-railing",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore glass railing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 3,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-ss-glass-railing",
+    "title": "SS Glass Railing",
+    "slug": "ss-glass-railing",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore ss glass railing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 4,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-steel-railings",
+    "title": "Steel Railings",
+    "slug": "steel-railings",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore steel railings options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 5,
+    "art": 0
+  },
+  {
+    "_id": "category-railings-and-balcony-balcony-grills",
+    "title": "Balcony Grills",
+    "slug": "balcony-grills",
+    "parentId": "category-railings-and-balcony",
+    "description": "Explore balcony grills options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 6,
+    "art": 0
+  },
+  {
+    "_id": "category-balusters-and-master-pillars",
+    "title": "Balusters & Master Pillars",
+    "slug": "balusters-and-master-pillars",
+    "parentId": null,
+    "description": "Explore baluster and master pillar styles for a coordinated railing design. Ask our Patna team about material, dimensions and finish.",
+    "order": 1,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-balusters",
+    "title": "Balusters",
+    "slug": "balusters",
+    "parentId": "category-balusters-and-master-pillars",
+    "description": "Explore balusters options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 8,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-balusters-color-baluster",
+    "title": "Color Baluster",
+    "slug": "color-baluster",
+    "parentId": "category-balusters-and-master-pillars-balusters",
+    "description": "Explore color baluster options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 9,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-balusters-square-baluster-with-laser-printing",
+    "title": "Square Baluster with Laser Printing",
+    "slug": "square-baluster-with-laser-printing",
+    "parentId": "category-balusters-and-master-pillars-balusters",
+    "description": "Explore square baluster with laser printing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 10,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-balusters-standard-baluster",
+    "title": "Standard Baluster",
+    "slug": "standard-baluster",
+    "parentId": "category-balusters-and-master-pillars-balusters",
+    "description": "Explore standard baluster options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 11,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-balusters-acrylic-baluster",
+    "title": "Acrylic Baluster",
+    "slug": "acrylic-baluster",
+    "parentId": "category-balusters-and-master-pillars-balusters",
+    "description": "Explore acrylic baluster options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 12,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars",
+    "title": "Master Pillars",
+    "slug": "master-pillars",
+    "parentId": "category-balusters-and-master-pillars",
+    "description": "Explore master pillars options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 13,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars-stainless-steel",
+    "title": "Stainless Steel",
+    "slug": "stainless-steel",
+    "parentId": "category-balusters-and-master-pillars-master-pillars",
+    "description": "Explore stainless steel options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 14,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars-steel",
+    "title": "Steel",
+    "slug": "steel",
+    "parentId": "category-balusters-and-master-pillars-master-pillars",
+    "description": "Explore steel options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 15,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars-glass",
+    "title": "Glass",
+    "slug": "glass",
+    "parentId": "category-balusters-and-master-pillars-master-pillars",
+    "description": "Explore glass options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 16,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars-wooden",
+    "title": "Wooden",
+    "slug": "wooden",
+    "parentId": "category-balusters-and-master-pillars-master-pillars",
+    "description": "Explore wooden options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 17,
+    "art": 1
+  },
+  {
+    "_id": "category-balusters-and-master-pillars-master-pillars-cement",
+    "title": "Cement",
+    "slug": "cement",
+    "parentId": "category-balusters-and-master-pillars-master-pillars",
+    "description": "Explore cement options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 18,
+    "art": 1
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock",
+    "title": "Pipes, Tubes & Raw Stock",
+    "slug": "pipes-tubes-and-raw-stock",
+    "parentId": null,
+    "description": "Find pipe, tube and raw-stock categories for fabrication requirements in Patna. Confirm grade, thickness and quantity when requesting a quote.",
+    "order": 2,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-square-slotted-pipe-jindal-304",
+    "title": "Square Slotted Pipe (Jindal 304)",
+    "slug": "square-slotted-pipe-jindal-304",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore square slotted pipe (jindal 304) options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 20,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-square-pipe",
+    "title": "Square Pipe",
+    "slug": "square-pipe",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore square pipe options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 21,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-seamless-pipe-316",
+    "title": "Seamless Pipe 316",
+    "slug": "seamless-pipe-316",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore seamless pipe 316 options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 22,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-2-inch-pipe-jindal-304",
+    "title": "2-inch Pipe (Jindal 304)",
+    "slug": "2-inch-pipe-jindal-304",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore 2-inch pipe (jindal 304) options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 23,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-seamless-pipe",
+    "title": "Seamless Pipe",
+    "slug": "seamless-pipe",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore seamless pipe options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 24,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-ms-pipe",
+    "title": "MS Pipe",
+    "slug": "ms-pipe",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore ms pipe options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 25,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-brass-pipe",
+    "title": "Brass Pipe",
+    "slug": "brass-pipe",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore brass pipe options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 26,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-copper-pipe",
+    "title": "Copper Pipe",
+    "slug": "copper-pipe",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore copper pipe options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 27,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-ss-plate",
+    "title": "SS Plate",
+    "slug": "ss-plate",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore ss plate options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 28,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-angle",
+    "title": "Angle",
+    "slug": "angle",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore angle options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 29,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-round-bar",
+    "title": "Round Bar",
+    "slug": "round-bar",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore round bar options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 30,
+    "art": 2
+  },
+  {
+    "_id": "category-pipes-tubes-and-raw-stock-rod",
+    "title": "Rod",
+    "slug": "rod",
+    "parentId": "category-pipes-tubes-and-raw-stock",
+    "description": "Explore rod options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 31,
+    "art": 2
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings",
+    "title": "Railing Accessories & Fittings",
+    "slug": "railing-accessories-and-fittings",
+    "parentId": null,
+    "description": "Explore components for railing assemblies in Patna. Share the pipe size, fitting type and finish to help us understand your requirement.",
+    "order": 3,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-ss-786-chand",
+    "title": "SS 786 Chand",
+    "slug": "ss-786-chand",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore ss 786 chand options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 33,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-railing-fittings-and-accessories",
+    "title": "Railing Fittings and Accessories",
+    "slug": "railing-fittings-and-accessories",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore railing fittings and accessories options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 34,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-railing-ball",
+    "title": "Railing Ball",
+    "slug": "railing-ball",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore railing ball options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 35,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-ss-ball",
+    "title": "SS Ball",
+    "slug": "ss-ball",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore ss ball options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 36,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-ss-ring",
+    "title": "SS Ring",
+    "slug": "ss-ring",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore ss ring options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 37,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-pipe-bend",
+    "title": "Pipe Bend",
+    "slug": "pipe-bend",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore pipe bend options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 38,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-ss-bend",
+    "title": "SS Bend",
+    "slug": "ss-bend",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore ss bend options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 39,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-bracket",
+    "title": "Bracket",
+    "slug": "bracket",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore bracket options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 40,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-glass-fitting",
+    "title": "Glass Fitting",
+    "slug": "glass-fitting",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore glass fitting options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 41,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-mirror-fitting",
+    "title": "Mirror Fitting",
+    "slug": "mirror-fitting",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore mirror fitting options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 42,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-spigot",
+    "title": "Spigot",
+    "slug": "spigot",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore spigot options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 43,
+    "art": 3
+  },
+  {
+    "_id": "category-railing-accessories-and-fittings-caster",
+    "title": "Caster",
+    "slug": "caster",
+    "parentId": "category-railing-accessories-and-fittings",
+    "description": "Explore caster options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 44,
+    "art": 3
+  },
+  {
+    "_id": "category-gates-doors-and-windows",
+    "title": "Gates, Doors & Windows",
+    "slug": "gates-doors-and-windows",
+    "parentId": null,
+    "description": "Browse gate, door and window fabrication categories. Discuss your opening dimensions, design and installation requirements with our team.",
+    "order": 4,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-ss-gate",
+    "title": "SS Gate",
+    "slug": "ss-gate",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore ss gate options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 46,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-gate-frame",
+    "title": "Gate Frame",
+    "slug": "gate-frame",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore gate frame options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 47,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-metal-gate",
+    "title": "Metal Gate",
+    "slug": "metal-gate",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore metal gate options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 48,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-door",
+    "title": "Door",
+    "slug": "door",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore door options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 49,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-window-grill",
+    "title": "Window Grill",
+    "slug": "window-grill",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore window grill options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 50,
+    "art": 4
+  },
+  {
+    "_id": "category-gates-doors-and-windows-structural-frame",
+    "title": "Structural Frame",
+    "slug": "structural-frame",
+    "parentId": "category-gates-doors-and-windows",
+    "description": "Explore structural frame options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 51,
+    "art": 4
+  },
+  {
+    "_id": "category-furniture-and-home-decor",
+    "title": "Furniture & Home Decor",
+    "slug": "furniture-and-home-decor",
+    "parentId": null,
+    "description": "Explore metal furniture and home-decor categories for residential and commercial spaces. Send your design and dimensions for an enquiry.",
+    "order": 5,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-dining-table",
+    "title": "Dining Table",
+    "slug": "dining-table",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore dining table options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 53,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-table-frame",
+    "title": "Table Frame",
+    "slug": "table-frame",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore table frame options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 54,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-beds",
+    "title": "Beds",
+    "slug": "beds",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore beds options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 55,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-living-room-chairs",
+    "title": "Living Room Chairs",
+    "slug": "living-room-chairs",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore living room chairs options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 56,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-commercial-chair",
+    "title": "Commercial Chair",
+    "slug": "commercial-chair",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore commercial chair options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 57,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-bar-stool",
+    "title": "Bar Stool",
+    "slug": "bar-stool",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore bar stool options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 58,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-ss-swing",
+    "title": "SS Swing",
+    "slug": "ss-swing",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore ss swing options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 59,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-jhula-chain",
+    "title": "Jhula Chain",
+    "slug": "jhula-chain",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore jhula chain options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 60,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-ss-chain",
+    "title": "SS Chain",
+    "slug": "ss-chain",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore ss chain options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 61,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-statue",
+    "title": "Statue",
+    "slug": "statue",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore statue options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 62,
+    "art": 5
+  },
+  {
+    "_id": "category-furniture-and-home-decor-kitchen-basket",
+    "title": "Kitchen Basket",
+    "slug": "kitchen-basket",
+    "parentId": "category-furniture-and-home-decor",
+    "description": "Explore kitchen basket options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 63,
+    "art": 5
+  },
+  {
+    "_id": "category-fasteners-and-hardware",
+    "title": "Fasteners & Hardware",
+    "slug": "fasteners-and-hardware",
+    "parentId": null,
+    "description": "Explore fasteners, hardware and utility categories. Confirm size, material and application before requesting availability.",
+    "order": 6,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-anchor-fastener",
+    "title": "Anchor Fastener",
+    "slug": "anchor-fastener",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore anchor fastener options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 65,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-nuts",
+    "title": "Nuts",
+    "slug": "nuts",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore nuts options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 66,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-bolts",
+    "title": "Bolts",
+    "slug": "bolts",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore bolts options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 67,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-ss-hook",
+    "title": "SS Hook",
+    "slug": "ss-hook",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore ss hook options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 68,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-ss-ball-valve",
+    "title": "SS Ball Valve",
+    "slug": "ss-ball-valve",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore ss ball valve options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 69,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-hinges",
+    "title": "Hinges",
+    "slug": "hinges",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore hinges options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 70,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-serving-glass",
+    "title": "Serving Glass",
+    "slug": "serving-glass",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore serving glass options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 71,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-kalash",
+    "title": "Kalash",
+    "slug": "kalash",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore kalash options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 72,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-ss-pallet",
+    "title": "SS Pallet",
+    "slug": "ss-pallet",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore ss pallet options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 73,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-industrial-storage-rack",
+    "title": "Industrial Storage Rack",
+    "slug": "industrial-storage-rack",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore industrial storage rack options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 74,
+    "art": 6
+  },
+  {
+    "_id": "category-fasteners-and-hardware-brass-products",
+    "title": "Brass Products",
+    "slug": "brass-products",
+    "parentId": "category-fasteners-and-hardware",
+    "description": "Explore brass products options in Patna. Share your required size, material and quantity with Kirti Stainless Steel for a quote.",
+    "order": 75,
+    "art": 6
+  }
+]
