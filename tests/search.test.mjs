@@ -49,3 +49,30 @@ test("a shared root does not include unrelated sibling families",()=>{
  assert.equal(r.products.length,0);
  assert.ok(!r.categories.some(c=>c._id==="w"||c._id==="mp"));
 });
+
+test("all 76 real category names can find themselves", async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const cats=JSON.parse(await readFile(new URL("../src/data/categories.json",import.meta.url),"utf8"));
+ for(const c of cats) assert.ok(searchCatalog(c.title,cats,[]).categories.some(x=>x._id===c._id),c.title);
+});
+test("every curated spelling and Hindi alias matches its catalogue family", async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const {searchVariants}=await import("../src/lib/search.ts");
+ const cats=JSON.parse(await readFile(new URL("../src/data/categories.json",import.meta.url),"utf8"));
+ for(const [target,variants] of Object.entries(searchVariants)) {
+   const expected=searchCatalog(target,cats,[]).categories.map(c=>c._id).sort();
+   assert.ok(expected.length,target);
+   for(const variant of variants) assert.deepEqual(searchCatalog(variant,cats,[]).categories.map(c=>c._id).sort(),expected,target+" <- "+variant);
+ }
+});
+test("compound aliases preserve intent and grades do not prefix-match",async()=>{
+ const {readFile}=await import("node:fs/promises");
+ const cats=JSON.parse(await readFile(new URL("../src/data/categories.json",import.meta.url),"utf8"));
+ for(const q of ["jhula chain","झूला चेन","jula chian"])
+  assert.ok(searchCatalog(q,cats,[]).categories.some(c=>c.title==="Jhula Chain"),q);
+ assert.ok(searchCatalog("एस एस पाइप",cats,[]).categories.length===0);
+ assert.ok(searchCatalog("s s ball",cats,[]).categories.some(c=>c.title==="SS Ball"));
+ const ps=[{_id:"grade",title:"Pipe 3040",categoryId:"p"}];
+ assert.equal(searchCatalog("304",categories,ps).products.length,0);
+ assert.equal(searchCatalog("316",categories,products).products.length,0);
+});
