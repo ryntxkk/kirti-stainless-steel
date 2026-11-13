@@ -41,3 +41,5 @@ The user authorized unattended continuation. Continue independent work; secure l
 Owner approved a more colourful premium showroom look: navy/silver/copper-orange, sculptural steel hero illustration, tinted category cards and gentle CSS depth/hover. Full WebGL remains deferred until live launch.
 
 Product hierarchy improved: numbered and coloured desktop menu groups, recursive expandable subcategories, mobile tree connectors and bullets, category-card previews. Production build and desktop/mobile nested Master Pillars browsing verified; no mobile horizontal overflow.
+
+Added seven AI-generated root-category illustrations to Home and Products cards, with visible illustrative labels, descriptive alt text and Sanity-photo precedence. Optimised local WebP files via existing sharp dependency; no new library. Build passed; all seven images loaded in desktop browser and mobile card layout verified. Prompts/provenance in IMAGE-PROMPTS.md. No products seeded.

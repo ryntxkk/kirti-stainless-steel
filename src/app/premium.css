@@ -107,3 +107,6 @@ footer{background:#0e1b30;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 .mobile-menu .tree-node .tree-node{padding-left:12px;margin-left:6px;border-left:2px solid #d9e1ed}
 .mobile-menu .tree-node .tree-node>a:before{content:"•";margin-right:9px;color:#a35e32}
 }
+
+.illustration-label{position:absolute;bottom:10px;right:10px;padding:5px 9px;border-radius:6px;background:#ffffffed;color:#34445c;font-size:10px;letter-spacing:.02em;box-shadow:0 2px 8px #14254112}
+.card-media:has(.illustration-label) img{object-fit:contain}

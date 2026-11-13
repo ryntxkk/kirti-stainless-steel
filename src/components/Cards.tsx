@@ -4,6 +4,7 @@ import type { Category, Product } from "@/lib/types";
 import { categoryPath, productPath } from "@/lib/catalog";
 import { SteelArt } from "./SteelArt";
 import { Icon } from "./Icons";
+import { categoryArt } from "@/lib/category-art";
 export function CategoryCard({
   category: c,
   categories,
@@ -13,19 +14,22 @@ export function CategoryCard({
   categories: Category[];
   index?: number;
 }) {
+  const illustration = !c.parentId ? categoryArt[c.slug] : undefined;
+  const photo = c.image?.url ? c.image : illustration;
   return (
     <Link className="category-card" href={categoryPath(c, categories)}>
       <div className="card-media">
-        {c.image?.url ? (
+        {photo ? (
           <Image
-            src={c.image.url}
-            alt={c.image.alt}
+            src={photo.url}
+            alt={photo.alt}
             fill
             sizes="(max-width:600px) 90vw, (max-width:1000px) 45vw, 28vw"
           />
         ) : (
           <SteelArt variant={c.art ?? index % 7} />
         )}
+        {!c.image?.url && illustration && <span className="illustration-label">Illustrative design</span>}
         <span className="card-number">
           {String(index + 1).padStart(2, "0")}
         </span>
