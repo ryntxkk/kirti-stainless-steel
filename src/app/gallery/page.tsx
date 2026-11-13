@@ -1,3 +1,42 @@
-import {Shell} from "@/components/Shell";import {PageHeading,Breadcrumbs,EmptyState} from "@/components/Common";import {ProductGallery} from "@/components/ProductGallery";import {getContent} from "@/lib/content";import {meta} from "@/lib/seo";
-export const revalidate=60;export const metadata=meta("Our Work — Stainless Steel Gallery","Explore project photographs and fabrication details from Kirti Stainless Steel in Patna.","/gallery");
-export default async function Gallery(){const {gallery}=await getContent();return <Shell><main id="main" className="container page-content"><Breadcrumbs items={[{label:"Our Work"}]}/><PageHeading eyebrow="THE DETAILS, UP CLOSE" title="Our work. In focus." description="A look at the projects, finishes and fabrication details shared by our shop."/>{gallery.length?<div className="category-grid three">{gallery.map(g=><article key={g._id}><ProductGallery images={[g.image]}/><h2 style={{fontSize:22}}>{g.title}</h2><p>{g.description}</p></article>)}</div>:<EmptyState title="The gallery is taking shape." text="Photographs of our work will be added here. Have a design in mind? Share your requirement with us."/>}</main></Shell>}
+import { Shell } from "@/components/Shell";
+import { PageHeading, Breadcrumbs, EmptyState } from "@/components/Common";
+import { ProductGallery } from "@/components/ProductGallery";
+import { getContent } from "@/lib/content";
+import { meta } from "@/lib/seo";
+export const revalidate = 60;
+export const metadata = meta(
+  "Our Work — Stainless Steel Gallery",
+  "Explore project photographs and fabrication details from Kirti Stainless Steel in Patna.",
+  "/gallery",
+);
+export default async function Gallery() {
+  const { gallery } = await getContent();
+  return (
+    <Shell>
+      <main id="main" className="container page-content">
+        <Breadcrumbs items={[{ label: "Our Work" }]} />
+        <PageHeading
+          eyebrow="THE DETAILS, UP CLOSE"
+          title="Our work. In focus."
+          description="A look at the projects, finishes and fabrication details shared by our shop."
+        />
+        {gallery.length ? (
+          <div className="category-grid three">
+            {gallery.map((g) => (
+              <article key={g._id}>
+                <ProductGallery images={[g.image]} />
+                <h2 style={{ fontSize: 22 }}>{g.title}</h2>
+                <p>{g.description}</p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            title="The gallery is taking shape."
+            text="Photographs of our work will be added here. Have a design in mind? Share your requirement with us."
+          />
+        )}
+      </main>
+    </Shell>
+  );
+}

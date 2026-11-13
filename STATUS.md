@@ -1,14 +1,37 @@
-# Project status
+# Kirti Stainless Steel — status
+Updated 13 November 2026.
 
-## Phase 0 — In progress
-Local project initialized. Dependencies and requirements are being prepared.
+## Current result
+Local premium industrial website, subtle CSS depth, 76 category routes, search, business pages, Sanity admin schemas and secured Quick Post backend. No actual products, business contacts or completed-work photos invented.
 
-## Human inputs needed before launch
-- Confirm shop name, full address, phone/WhatsApp, email, business hours.
-- Purchased domain and registrar; Facebook Page, Instagram, Google Maps/review URLs.
-- Sanity, GitHub, Netlify and Web3Forms account access through secure login.
-- Actual product/work photos and copy. Categories may be seeded; products must not be seeded.
-- Privacy contact and review of published privacy text.
+| Phase | State | Remaining |
+| --- | --- | --- |
+| 0 Setup/Git/env/docs | Complete locally | GitHub remote login |
+| 1 Home/design/navigation | Complete locally | Real shop/category photos |
+| 2 Catalog/search | Category routes tested; product flow implemented | Real published product acceptance test |
+| 3 Sanity | Six models compile/validate; category-only seed ready | Project/dataset/token/CORS setup and remote seed |
+| 3B Quick Post/PWA | Implemented; core security tests pass | Redis, real login/write and phone install test |
+| 4 Updates/embeds | Implemented, paginated, iframe fallback | Actual public social links and embed verification |
+| 5 Business pages | Implemented | Verified contacts/photos, real form delivery, privacy review |
+| 6 SEO/performance | Metadata/schema/sitemap/robots/OG ready | Live indexing/Search Console and real-content audit |
+| 7 Netlify/domain | Configuration and launch guide ready | Login/deploy/domain/DNS/HTTPS/CORS |
+| 8 Interactive 3D | Deferred as agreed | Only after live baseline passes |
 
-## Workflow
-Continue through independent phases without waiting for “next”, per latest user request. Live deployment and 3D remain dependent on account access and actual launch.
+## Evidence
+Production build passes (94 static outputs); TypeScript passes; 5 focused security/catalog tests pass; six Sanity models validate with no schema problems. Twelve production page routes and metadata/icon routes pass smoke checks. Unknown route returns 404; unauthorized/cross-origin posting is blocked.
+Browser verified mobile menu, nested Wooden master-pillar route and “glass” search (five categories). Local mobile Lighthouse after optimization: Performance 94, Accessibility 100, Best Practices 100, SEO 66. SEO is intentionally limited by localhost noindex/robots disallow. Reports are in ../qa. Dependency audit: zero known vulnerabilities.
+
+## External state / actual blockers
+No cloud database created, seed transmitted, email sent, social post published, website deployed, DNS changed or paid service enabled.
+Available GitHub and Netlify browser sessions require login. Credentials and confirmed domain/contact details have not been supplied. No production secrets in source.
+See VERIFICATION.md for real-service checks still outstanding.
+
+## Next actions
+1. Owner securely signs into Sanity; connect project, public production dataset, private write token and exact CORS origins.
+2. Run category-only seed, publish confirmed settings and a genuine product; verify gallery/search/ISR.
+3. Connect Web3Forms and shared rate limiting; verify real email delivery and Quick Post.
+4. Secure GitHub/Netlify login, push repository, deploy, configure confirmed domain/HTTPS/CORS; run live acceptance checks.
+5. Phase 8 only after live launch.
+
+Required public inputs: correct business spelling, phone/WhatsApp with country code, email, full address/hours (if enabled), purchased domain and registrar, social/Maps/review URLs, real photos.
+The user authorized unattended continuation. Continue independent work; secure logins and missing factual inputs are genuine dependencies.
