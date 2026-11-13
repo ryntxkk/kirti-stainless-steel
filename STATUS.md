@@ -39,3 +39,5 @@ The user authorized unattended continuation. Continue independent work; secure l
 
 ## Design revision requested by owner
 Owner approved a more colourful premium showroom look: navy/silver/copper-orange, sculptural steel hero illustration, tinted category cards and gentle CSS depth/hover. Full WebGL remains deferred until live launch.
+
+Product hierarchy improved: numbered and coloured desktop menu groups, recursive expandable subcategories, mobile tree connectors and bullets, category-card previews. Production build and desktop/mobile nested Master Pillars browsing verified; no mobile horizontal overflow.

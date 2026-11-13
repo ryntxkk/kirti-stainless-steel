@@ -44,6 +44,19 @@ export function CategoryCard({
           <Icon name="arrow" />
         </span>
       </div>
+      {categories.some((x) => x.parentId === c._id) && (
+        <div className="category-preview">
+          <span className="category-preview-label">Inside this collection</span>
+          <ul>
+            {categories.filter((x) => x.parentId === c._id)
+              .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+              .slice(0, 3).map((x) => <li key={x._id}>{x.title}</li>)}
+          </ul>
+          {categories.filter((x) => x.parentId === c._id).length > 3 && (
+            <span className="category-more">+ {categories.filter((x) => x.parentId === c._id).length - 3} more inside →</span>
+          )}
+        </div>
+      )}
     </Link>
   );
 }

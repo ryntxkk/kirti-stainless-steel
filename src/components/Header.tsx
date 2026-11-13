@@ -14,7 +14,8 @@ export function Header({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const roots = categories.filter((c) => !c.parentId);
+  const ordered = [...categories].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+  const roots = ordered.filter((c) => !c.parentId);
   const nav = [
     ["/", "Home"],
     ["/updates", "Updates"],
@@ -25,13 +26,13 @@ export function Header({
   function tree(parent: string | null, depth = 0): React.ReactNode {
     return depth > 5
       ? null
-      : categories
+      : ordered
           .filter((c) => c.parentId === parent || (!parent && !c.parentId))
           .map((c) => (
             <div key={c._id} className="tree-node">
               {categories.some((x) => x.parentId === c._id) ? (
                 <details>
-                  <summary>{c.title}</summary>
+                  <summary><span>{c.title}</span><span className="tree-toggle" aria-hidden="true">+</span></summary>
                   <Link
                     onClick={() => setOpen(false)}
                     href={categoryPath(c, categories)}
@@ -86,21 +87,14 @@ export function Header({
                 <Link href="/products" className="mega-heading">
                   Explore all products <Icon name="arrow" />
                 </Link>
-                {roots.map((c) => (
-                  <div key={c._id}>
-                    <Link href={categoryPath(c, categories)}>{c.title}</Link>
-                    {categories
-                      .filter((x) => x.parentId === c._id)
-                      .map((x) => (
-                        <Link
-                          className="sub-nav"
-                          href={categoryPath(x, categories)}
-                          key={x._id}
-                        >
-                          {x.title}
-                        </Link>
-                      ))}
-                  </div>
+                {roots.map((c, i) => (
+                  <section key={c._id} className="nav-group">
+                    <Link className="nav-group-title" href={categoryPath(c, categories)}>
+                      <span className="nav-group-number">{String(i + 1).padStart(2, "0")}</span>
+                      <span>{c.title}</span>
+                    </Link>
+                    <div className="nav-group-items">{tree(c._id, 1)}</div>
+                  </section>
                 ))}
               </div>
             </details>
