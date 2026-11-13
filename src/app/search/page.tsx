@@ -2,7 +2,8 @@ import { Shell } from "@/components/Shell";
 import { PageHeading, EmptyState } from "@/components/Common";
 import { CategoryCard, ProductCard } from "@/components/Cards";
 import { getContent } from "@/lib/content";
-import { descendants } from "@/lib/catalog";
+import { searchCatalog } from "@/lib/search";
+import Link from "@/components/Link";
 import { meta } from "@/lib/seo";
 export const metadata = {
   ...meta(
@@ -21,28 +22,14 @@ export default async function Search({
   const q = typeof input.q === "string" ? input.q.trim().slice(0, 100) : "";
   const selected = typeof input.category === "string" ? input.category : "";
   const { categories, products } = await getContent();
-  const ids = selected ? descendants(selected, categories) : null;
-  const matches = products.filter(
-    (p) =>
-      (!ids || ids.has(p.categoryId)) &&
-      (p.title.toLowerCase().includes(q.toLowerCase()) ||
-        categories
-          .find((c) => c._id === p.categoryId)
-          ?.title.toLowerCase()
-          .includes(q.toLowerCase())),
-  );
-  const found = categories.filter(
-    (c) =>
-      (!ids || ids.has(c._id)) &&
-      c.title.toLowerCase().includes(q.toLowerCase()),
-  );
+  const { products: matches, categories: found, suggestion } = searchCatalog(q, categories, products, selected);
   return (
     <Shell>
       <main id="main" className="container page-content">
         <PageHeading
           eyebrow="FIND YOUR FIT"
           title="What are you looking for?"
-          description="Search a product name or explore a category."
+          description="Type a product name in English, Hindi or Hinglish. We can help with spelling too."
         />
         <form action="/search" className="search-form">
           <div className="field">
@@ -52,7 +39,7 @@ export default async function Search({
               name="q"
               type="search"
               defaultValue={q}
-              placeholder="Try glass railing, square pipe…"
+              placeholder="Try baluster, balaster, रेलिंग, पाइप…"
               maxLength={100}
             />
           </div>
@@ -71,6 +58,15 @@ export default async function Search({
           </div>
           <button className="button">Search →</button>
         </form>
+        {suggestion && (
+          <aside className="search-suggestion" aria-live="polite">
+            <span className="search-suggestion-icon" aria-hidden="true">↗</span>
+            <div>
+              <p>Did you mean <Link href={"/search?" + new URLSearchParams({ q: suggestion, ...(selected ? { category: selected } : {}) }).toString()}>{suggestion}</Link>?</p>
+              <span>Showing matching results below.</span>
+            </div>
+          </aside>
+        )}
         {q || selected ? (
           <>
             <p>
