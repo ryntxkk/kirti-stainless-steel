@@ -36,3 +36,6 @@ See VERIFICATION.md for real-service checks still outstanding.
 Confirmed by owner: phone/WhatsApp +91 8252499111; Instagram https://www.instagram.com/kirtistainlesssteel9 (corrected supplied protocol typo); Facebook https://www.facebook.com/kirti.stainless.steel. These are now the default settings; transfer them to Sanity Shop Settings on connection.
 Still needed: email, full address/hours (if enabled), eventual domain/registrar, Maps/review URLs and real photos. Domain will be decided later, superseding the earlier purchased-domain assumption. Social profile ownership/accessibility has not been independently tested.
 The user authorized unattended continuation. Continue independent work; secure logins and missing factual inputs are genuine dependencies.
+
+## Design revision requested by owner
+Owner approved a more colourful premium showroom look: navy/silver/copper-orange, sculptural steel hero illustration, tinted category cards and gentle CSS depth/hover. Full WebGL remains deferred until live launch.

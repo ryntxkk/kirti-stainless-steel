@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { siteUrl, isLive } from "@/lib/seo";
 import "./globals.css";
+import "./premium.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#20312c",
+  themeColor: "#142541",
 };
 export default function RootLayout({
   children,

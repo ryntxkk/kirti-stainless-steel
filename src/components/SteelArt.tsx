@@ -1,3 +1,4 @@
+import { HeroSculpture } from "./HeroSculpture";
 export function SteelArt({
   variant = 0,
   hero = false,
@@ -5,6 +6,7 @@ export function SteelArt({
   variant?: number;
   hero?: boolean;
 }) {
+  if (hero) return <HeroSculpture />;
   return (
     <div
       className={"steel-art art-" + variant + (hero ? " hero-art" : "")}
@@ -33,7 +35,7 @@ export function SteelArt({
       ) : (
         <div className="railing">
           <div className="rail-top" />
-          {Array.from({ length: hero ? 7 : 5 }, (_, i) => (
+          {Array.from({ length: 5 }, (_, i) => (
             <span className="steel-post" key={i}>
               <i />
               <b />

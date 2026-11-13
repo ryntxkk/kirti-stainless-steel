@@ -26,3 +26,6 @@ Local CSS steel visuals are labelled illustrations; they are not photographs or 
 
 ## Local mobile Lighthouse
 Initial: Performance 78, Accessibility 100, Best Practices 100, SEO 66. After disabling automatic link prefetch and deferring off-screen card layout: Performance 94, Accessibility 100, Best Practices 100, SEO 66. LCP 1.2s, CLS 0, TBT 290ms. This is local simulated-mobile testing with illustrations and empty real-data sections, not a live guarantee. Local noindex/robots disallow intentionally lowers SEO; rerun on the real domain. Reports: ../qa/lighthouse-home-optimized.report.html and .json. Headless audit succeeded with approved execution after sandbox connection failures.
+
+## Premium visual revision — 2026-11-13
+Production build passed. Desktop 1440px and mobile 390px visually checked with no horizontal overflow. New local simulated-mobile Lighthouse: Performance 96, Accessibility 100, Best Practices 100, SEO 66 (intentional localhost noindex). LCP 1.3s, CLS 0, TBT 210ms. Reports: ../qa/lighthouse-premium.report.html and .json. Lightweight SVG/CSS artwork; no new dependencies. Preview screenshot: ../premium-preview.png.
