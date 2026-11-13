@@ -1,0 +1,11 @@
+# Working agreement
+- Read REQUIREMENTS.md and STATUS.md before starting a new phase; do not reread the whole project unnecessarily.
+- Speak in short, simple Hinglish. Do implementation yourself; guide exact clicks only where human access is necessary.
+- User has explicitly authorized continuing through phases unattended (supersedes the original stop-after-each-phase rule). Record and commit milestones. Do not redo completed work without a reason.
+- Zero budget. Check free-plan limits and commercial-use terms before deployment. Netlify is the requested host. No automatic paid upgrades.
+- Secrets only in .env.local and hosting environment settings. Never print, log or commit them. Keep .env.example current.
+- Confirm actual address/contact/domain/social links with user. Do not invent business claims, products, testimonials or photos of completed work.
+- English site text, easy to translate later. Mobile first. Premium light industrial design with charcoal, silver, warm copper accent and subtle depth.
+- Full interactive 3D only after the real site is live, and only when it passes the performance/accessibility requirements.
+- Keep dependencies purposeful and explain additions. Run build/type checks and focused behavior checks.
+- Do not claim deployment, integrations, real-data verification or Lighthouse results that have not actually been verified.
