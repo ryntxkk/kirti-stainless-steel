@@ -92,3 +92,6 @@ Exclude until father confirms: zig-zag railing systems, wall-mounted handrails, 
 
 ## Phases
 0 setup/Git/env/docs; 1 design/navigation/home; 2 catalog routing/search; 3 Sanity schemas/Studio/category seed/ISR; 3B Quick Post/API/PWA; 4 updates/embeds; 5 informational pages; 6 SEO/Lighthouse; 7 Netlify/domain/CORS/checklist; 8 optional 3D only after live.
+
+## Latest owner-confirmed details
+Phone and WhatsApp: +91 8252499111. Instagram: https://www.instagram.com/kirtistainlesssteel9 (protocol typo corrected). Facebook: https://www.facebook.com/kirti.stainless.steel. Domain will be decided later; this supersedes the earlier assumption of an already purchased domain. Exact address, email and Google links remain pending.

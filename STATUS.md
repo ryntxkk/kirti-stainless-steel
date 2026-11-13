@@ -23,7 +23,7 @@ Browser verified mobile menu, nested Wooden master-pillar route and “glass” 
 
 ## External state / actual blockers
 No cloud database created, seed transmitted, email sent, social post published, website deployed, DNS changed or paid service enabled.
-Available GitHub and Netlify browser sessions require login. Credentials and confirmed domain/contact details have not been supplied. No production secrets in source.
+Available GitHub and Netlify browser sessions require login. Credentials are pending. Domain will be decided later. Phone/WhatsApp and social URLs are now user-confirmed. No production secrets in source.
 See VERIFICATION.md for real-service checks still outstanding.
 
 ## Next actions
@@ -33,5 +33,6 @@ See VERIFICATION.md for real-service checks still outstanding.
 4. Secure GitHub/Netlify login, push repository, deploy, configure confirmed domain/HTTPS/CORS; run live acceptance checks.
 5. Phase 8 only after live launch.
 
-Required public inputs: correct business spelling, phone/WhatsApp with country code, email, full address/hours (if enabled), purchased domain and registrar, social/Maps/review URLs, real photos.
+Confirmed by owner: phone/WhatsApp +91 8252499111; Instagram https://www.instagram.com/kirtistainlesssteel9 (corrected supplied protocol typo); Facebook https://www.facebook.com/kirti.stainless.steel. These are now the default settings; transfer them to Sanity Shop Settings on connection.
+Still needed: email, full address/hours (if enabled), eventual domain/registrar, Maps/review URLs and real photos. Domain will be decided later, superseding the earlier purchased-domain assumption. Social profile ownership/accessibility has not been independently tested.
 The user authorized unattended continuation. Continue independent work; secure logins and missing factual inputs are genuine dependencies.

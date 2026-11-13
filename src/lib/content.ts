@@ -8,6 +8,10 @@ export const defaults: Settings = {
   heroTitle: "Strong foundations.\nRefined details.",
   heroDescription:
     "From a statement railing to the smallest fitting. Explore stainless steel for your home, your work and everything you build.",
+  phone: "+91 8252499111",
+  whatsapp: "918252499111",
+  instagramUrl: "https://www.instagram.com/kirtistainlesssteel9",
+  facebookUrl: "https://www.facebook.com/kirti.stainless.steel",
   showShopDetails: false,
   about:
     "Kirti Stainless Steel is a stainless steel fabrication, trading and wholesale business in Phulwarisharif, Patna, Bihar. Explore our product categories and share your requirements with us.",
