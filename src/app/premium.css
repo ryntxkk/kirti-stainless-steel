@@ -113,3 +113,7 @@ footer{background:#0e1b30;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 
 
 .product-search-form{background:transparent;padding:0;margin-bottom:12px;max-width:900px}.search-correction{margin:0 0 25px;font-size:16px;color:#374151}.search-correction a{color:#1a0dab;font-weight:650;font-style:italic;text-decoration:underline;text-underline-offset:3px}.search-count,.search-start{color:#53627a;margin:24px 0}
+
+.mobile-disclosure{display:none}.mobile-disclosure summary{list-style:none;cursor:pointer}.mobile-disclosure summary::-webkit-details-marker{display:none}@media(max-width:850px){.mobile-disclosure{display:block}.mobile-disclosure[open]>.mobile-menu{position:absolute;top:100%;left:0;right:0;width:100%;max-width:none;max-height:65dvh;overflow:auto;background:white;padding:12px 5vw;box-shadow:0 12px 24px #14254125}}
+
+.catalogue-reference{max-width:640px;margin:22px 0}.catalogue-reference img{display:block;width:100%;height:auto;border-radius:14px}.catalogue-reference figcaption{font-size:12px;margin-top:6px;color:#53627a}

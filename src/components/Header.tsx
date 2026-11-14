@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef } from "react";
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import type { Category, Settings } from "@/lib/types";
@@ -12,7 +12,8 @@ export function Header({
   categories: Category[];
   settings: Settings;
 }) {
-  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDetailsElement>(null);
+  function closeMenu() { if (menu.current) menu.current.open = false; }
   const pathname = usePathname();
   const ordered = [...categories].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   const roots = ordered.filter((c) => !c.parentId);
@@ -34,7 +35,7 @@ export function Header({
                 <details>
                   <summary><span>{c.title}</span><span className="tree-toggle" aria-hidden="true">+</span></summary>
                   <Link
-                    onClick={() => setOpen(false)}
+                    onClick={closeMenu}
                     href={categoryPath(c, categories)}
                   >
                     View all {c.title}
@@ -43,7 +44,7 @@ export function Header({
                 </details>
               ) : (
                 <Link
-                  onClick={() => setOpen(false)}
+                  onClick={closeMenu}
                   href={categoryPath(c, categories)}
                 >
                   {c.title}
@@ -66,7 +67,7 @@ export function Header({
             href="/"
             className="brand"
             aria-label="Kirti Stainless Steel home"
-            onClick={() => setOpen(false)}
+            onClick={closeMenu}
           >
             <span className="brand-mark" aria-hidden="true">
               K<span />
@@ -133,45 +134,37 @@ export function Header({
             >
               <Icon name="phone" />
             </a>
-            <button
-              className="icon-button menu-button"
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(!open)}
-            >
-              <Icon name={open ? "close" : "menu"} />
-            </button>
+            <details className="mobile-disclosure" ref={menu}>
+              <summary className="icon-button menu-button" aria-label="Toggle navigation" aria-controls="mobile-menu"><Icon name="menu" /></summary>
+              <nav
+                id="mobile-menu"
+                className="mobile-menu container"
+                aria-label="Mobile navigation"
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") closeMenu();
+                }}
+              >
+                {nav.slice(0, 1).map(([h, t]) => (
+                  <Link key={h} href={h} onClick={closeMenu}>
+                    {t}
+                  </Link>
+                ))}
+                <details>
+                  <summary>Products</summary>
+                  <Link href="/products" onClick={closeMenu}>
+                    All products
+                  </Link>
+                  {tree(null)}
+                </details>
+                {nav.slice(1).map(([h, t]) => (
+                  <Link key={h} href={h} onClick={closeMenu}>
+                    {t}
+                  </Link>
+                ))}
+              </nav>
+            </details>
           </div>
         </div>
-        {open && (
-          <nav
-            id="mobile-menu"
-            className="mobile-menu container"
-            aria-label="Mobile navigation"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") setOpen(false);
-            }}
-          >
-            {nav.slice(0, 1).map(([h, t]) => (
-              <Link key={h} href={h} onClick={() => setOpen(false)}>
-                {t}
-              </Link>
-            ))}
-            <details>
-              <summary>Products</summary>
-              <Link href="/products" onClick={() => setOpen(false)}>
-                All products
-              </Link>
-              {tree(null)}
-            </details>
-            {nav.slice(1).map(([h, t]) => (
-              <Link key={h} href={h} onClick={() => setOpen(false)}>
-                {t}
-              </Link>
-            ))}
-          </nav>
-        )}
       </header>
     </>
   );

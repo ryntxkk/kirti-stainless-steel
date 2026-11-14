@@ -4,7 +4,7 @@ import type { Category, Product } from "@/lib/types";
 import { categoryPath, productPath } from "@/lib/catalog";
 import { SteelArt } from "./SteelArt";
 import { Icon } from "./Icons";
-import { categoryArt } from "@/lib/category-art";
+import { referenceImage } from "@/lib/category-art";
 export function CategoryCard({
   category: c,
   categories,
@@ -14,7 +14,7 @@ export function CategoryCard({
   categories: Category[];
   index?: number;
 }) {
-  const illustration = !c.parentId ? categoryArt[c.slug] : undefined;
+  const illustration = referenceImage(c);
   const photo = c.image?.url ? c.image : illustration;
   return (
     <Link className="category-card" href={categoryPath(c, categories)}>

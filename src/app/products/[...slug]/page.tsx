@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { referenceImage } from "@/lib/category-art";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import {
@@ -86,6 +88,7 @@ export default async function CatalogPage({ params }: Props) {
     })),
     ...(p ? [{ label: p.title, href: undefined }] : []),
   ];
+  const example = c ? c.image || referenceImage(c) : undefined;
   const breadcrumbData = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -107,6 +110,12 @@ export default async function CatalogPage({ params }: Props) {
               title={c.title}
               description={c.description}
             />
+            {example && !categories.some(x => x.parentId === c._id) && (
+              <figure className="catalogue-reference">
+                <Image src={example.url} alt={example.alt} width={900} height={540} sizes="(max-width:700px) 92vw, 640px" />
+                {!c.image && <figcaption>Illustrative design</figcaption>}
+              </figure>
+            )}
             {categories.some((x) => x.parentId === c._id) && (
               <div className="category-grid three section">
                 {categories

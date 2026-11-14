@@ -1,3 +1,5 @@
+import catalogueImages from "./catalogue-images.json";
+import type { Category } from "./types";
 // AI-generated category illustrations; owner-uploaded photographs take precedence.
 export const categoryArt: Record<string, { url: string; alt: string }> = {
   "railings-and-balcony": { url: "/images/categories/railing.webp", alt: "Illustrative stainless steel railing with horizontal rails and glass panels" },
@@ -8,3 +10,9 @@ export const categoryArt: Record<string, { url: string; alt: string }> = {
   "furniture-and-home-decor": { url: "/images/categories/furniture.webp", alt: "Illustrative steel framed table and chairs with wooden surfaces" },
   "fasteners-and-hardware": { url: "/images/categories/hardware.webp", alt: "Illustrative stainless steel bolts, nuts, washers and hinge" },
 };
+
+const imageIds = new Set(catalogueImages);
+export function referenceImage(category: Category) {
+  if (!category.parentId) return categoryArt[category.slug];
+  if (imageIds.has(category._id)) return { url: "/images/catalog/" + category._id + ".webp", alt: category.title + " reference design" };
+}
