@@ -49,3 +49,7 @@ Search now supports common Hindi/Hinglish aliases and conservative spelling corr
 Expanded search vocabulary: reviewed all 76 category titles, added 82 canonical groups with 395 curated Hindi/Hinglish/spelling alternatives. Normalise both catalogue terms and queries (fixes Jhula Chain); support spaced SS/MS and plural variants. Conservative fuzzy fallback remains; ambiguous corrections are not guessed. Exact numeric grades protected from prefix matching. All 76 titles and all curated variants validated against real category data; 12 test groups passed, production build passed, four production HTTP searches passed. No new libraries.
 
 Owner clarified search UX: search page now shows products only, with no category dropdown, category counts or category cards (including empty query). Replaced decorative correction panel with a simple Google-style clickable Did you mean line immediately below the search box. Existing correction engine retained. Production build and browser preview verified. With no real products configured, show an honest empty-product message.
+
+## Owner priority — 15 November 2026
+- [ ] SEO follow-up deferred until the site is live on its final domain: verify Search Console, submit sitemap, link the existing Google Business Profile, check Kirti/Kriti consistency, and review local product search performance. Domain purchase stays at the end.
+- Catalogue reference images now cover all 76 entries. The native mobile menu passed simulated touch navigation; owner's phone check pending.
