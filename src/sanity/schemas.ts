@@ -298,14 +298,6 @@ export const schemaTypes = [
         validation: (r) => r.required().min(1).max(15),
       }),
       defineField({
-        name: "spinFrames",
-        title: "360° views (optional)",
-        description: "Upload evenly spaced views of the same item, clockwise around one full turn, starting at the front.",
-        type: "array",
-        of: [image("anglePhoto", "Angle photo")],
-        validation: (r) => r.min(4).max(36),
-      }),
-      defineField({
         name: "specifications",
         title: "Specifications",
         type: "array",

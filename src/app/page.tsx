@@ -1,4 +1,3 @@
-import { SpinViewer } from "@/components/SpinViewer";
 import Link from "@/components/Link";
 import Image from "next/image";
 import { Shell } from "@/components/Shell";
@@ -64,20 +63,11 @@ export default async function Home() {
               </p>
             </div>
             <div className="hero-visual">
-              {s.heroImage?.url ? (
-                <Image
-                  className="hero-image"
-                  src={s.heroImage.url}
-                  alt={s.heroImage.alt}
-                  fill
-                  sizes="(max-width:560px) 95vw, 50vw"
-                  priority
-                />
-              ) : (
-                <SteelArt hero />
-              )}
-              <span className="hero-corner">THE BEAUTY IS IN THE DETAIL</span>
-              {!s.heroImage?.url && <div className="hero-spin"><SpinViewer /></div>}
+              <Image className="hero-image detail-photo" fill priority
+                src={s.heroImage?.url || "/images/hero-steel-detail.webp"}
+                alt={s.heroImage?.alt || "Illustrative brushed steel master pillar with a copper inlay and glass railing"}
+                sizes="(max-width:850px) 92vw, 50vw" />
+              {!s.heroImage?.url && <span className="illustration-label">Illustrative design</span>}
             </div>
           </section>
           <div className="benefit-bar">

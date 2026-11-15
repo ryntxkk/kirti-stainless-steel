@@ -66,7 +66,7 @@ const photo = '{ "url":asset->url, alt }';
 const query = `{
 "settings":*[_type=="siteSettings" && _id=="siteSettings"][0]{...,heroImage${photo}},
 "categories":*[_type=="category"]|order(order asc,title asc){_id,title,"slug":slug.current,"parentId":parent._ref,description,order,art,image${photo},seoTitle,seoDescription},
-"products":*[_type=="product"]|order(title asc){_id,title,"slug":slug.current,"categoryId":category._ref,description,images[]${photo},spinFrames[]${photo},specifications,videoUrl,featured,seoTitle,seoDescription},
+"products":*[_type=="product"]|order(title asc){_id,title,"slug":slug.current,"categoryId":category._ref,description,images[]${photo},specifications,videoUrl,featured,seoTitle,seoDescription},
 "updates":*[_type=="update" && publishedAt<=now()]|order(publishedAt desc){_id,title,"slug":coalesce(slug.current,_id),caption,link,image${photo},publishedAt},
 "gallery":*[_type=="galleryItem"]|order(order asc){_id,title,description,image${photo}},
 "faqs":*[_type=="faq"]|order(order asc){_id,question,answer}

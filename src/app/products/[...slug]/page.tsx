@@ -1,4 +1,3 @@
-import { SpinViewer } from "@/components/SpinViewer";
 import Image from "next/image";
 import { referenceImage } from "@/lib/category-art";
 import { notFound } from "next/navigation";
@@ -141,9 +140,7 @@ export default async function CatalogPage({ params }: Props) {
         ) : p ? (
           <>
             <div className="product-layout section">
-              <div><ProductGallery images={p.images} />
-                {p.spinFrames && p.spinFrames.length >= 4 && <SpinViewer frames={p.spinFrames} title={p.title} />}
-              </div>
+              <ProductGallery images={p.images} />
               <div className="product-info">
                 <p className="eyebrow">{current?.title || "OUR COLLECTION"}</p>
                 <h1>{p.title}</h1>
