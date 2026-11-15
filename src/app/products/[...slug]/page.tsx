@@ -1,3 +1,4 @@
+import { SpinViewer } from "@/components/SpinViewer";
 import Image from "next/image";
 import { referenceImage } from "@/lib/category-art";
 import { notFound } from "next/navigation";
@@ -5,7 +6,6 @@ import { Shell } from "@/components/Shell";
 import {
   PageHeading,
   Breadcrumbs,
-  EmptyState,
   JsonLd,
 } from "@/components/Common";
 import { CategoryCard, ProductCard } from "@/components/Cards";
@@ -88,6 +88,8 @@ export default async function CatalogPage({ params }: Props) {
     })),
     ...(p ? [{ label: p.title, href: undefined }] : []),
   ];
+  const branch = c ? descendants(c._id, categories) : new Set<string>();
+  const collectionProducts = products.filter(item => branch.has(item.categoryId));
   const example = c ? c.image || referenceImage(c) : undefined;
   const breadcrumbData = {
     "@context": "https://schema.org",
@@ -130,37 +132,18 @@ export default async function CatalogPage({ params }: Props) {
                   ))}
               </div>
             )}
-            <section className="section">
+            {collectionProducts.length > 0 && <section className="section">
               <h2>Products in this collection</h2>
-              {products.some((x) =>
-                descendants(c._id, categories).has(x.categoryId),
-              ) ? (
-                <div className="category-grid three">
-                  {products
-                    .filter((x) =>
-                      descendants(c._id, categories).has(x.categoryId),
-                    )
-                    .map((x) => (
-                      <ProductCard
-                        key={x._id}
-                        product={x}
-                        categories={categories}
-                      />
-                    ))}
-                </div>
-              ) : (
-                <EmptyState
-                  title="Let’s discuss your requirement."
-                  text="Product photos and specifications are being added. You can still enquire about this category."
-                />
-              )}
-            </section>
+              <div className="category-grid three">{collectionProducts.map(item => <ProductCard key={item._id} product={item} categories={categories} />)}</div>
+            </section>}
             <EnquiryForm product={c.title} />
           </>
         ) : p ? (
           <>
             <div className="product-layout section">
-              <ProductGallery images={p.images} />
+              <div><ProductGallery images={p.images} />
+                {p.spinFrames && p.spinFrames.length >= 4 && <SpinViewer frames={p.spinFrames} title={p.title} />}
+              </div>
               <div className="product-info">
                 <p className="eyebrow">{current?.title || "OUR COLLECTION"}</p>
                 <h1>{p.title}</h1>

@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import type { Category, Settings } from "@/lib/types";
-import { categoryPath, phoneLink, whatsappLink } from "@/lib/catalog";
+import { categoryPath, whatsappLink } from "@/lib/catalog";
 import { Icon } from "./Icons";
 export function Header({
   categories,
@@ -122,17 +122,6 @@ export function Header({
               href={whatsappLink(settings.whatsapp) || "/contact"}
             >
               Get a quote <Icon name="arrow" size={16} />
-            </a>
-            <a
-              className="icon-button mobile-call"
-              href={phoneLink(settings.phone) || "/contact"}
-              aria-label={
-                settings.phone
-                  ? "Call Kirti Stainless Steel"
-                  : "Contact Kirti Stainless Steel"
-              }
-            >
-              <Icon name="phone" />
             </a>
             <details className="mobile-disclosure" ref={menu}>
               <summary className="icon-button menu-button" aria-label="Toggle navigation" aria-controls="mobile-menu"><Icon name="menu" /></summary>

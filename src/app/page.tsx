@@ -1,3 +1,4 @@
+import { SpinViewer } from "@/components/SpinViewer";
 import Link from "@/components/Link";
 import Image from "next/image";
 import { Shell } from "@/components/Shell";
@@ -76,10 +77,7 @@ export default async function Home() {
                 <SteelArt hero />
               )}
               <span className="hero-corner">THE BEAUTY IS IN THE DETAIL</span>
-              <div className="material-tag">
-                <strong>Strength, with a finer finish.</strong>
-                <span>THE STAINLESS STEEL COLLECTION</span>
-              </div>
+              {!s.heroImage?.url && <div className="hero-spin"><SpinViewer /></div>}
             </div>
           </section>
           <div className="benefit-bar">

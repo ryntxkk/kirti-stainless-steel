@@ -18,6 +18,7 @@ export type Product = {
   categoryId: string;
   description: string;
   images: Photo[];
+  spinFrames?: Photo[];
   specifications: { label: string; value: string }[];
   videoUrl?: string;
   featured?: boolean;
