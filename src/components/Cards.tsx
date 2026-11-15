@@ -29,7 +29,6 @@ export function CategoryCard({
         ) : (
           <SteelArt variant={c.art ?? index % 7} />
         )}
-        {!c.image?.url && illustration && <span className="illustration-label">Illustrative design</span>}
         <span className="card-number">
           {String(index + 1).padStart(2, "0")}
         </span>

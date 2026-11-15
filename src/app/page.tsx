@@ -67,7 +67,6 @@ export default async function Home() {
                 src={s.heroImage?.url || "/images/hero-steel-detail.webp"}
                 alt={s.heroImage?.alt || "Illustrative brushed steel master pillar with a copper inlay and glass railing"}
                 sizes="(max-width:850px) 92vw, 50vw" />
-              {!s.heroImage?.url && <span className="illustration-label">Illustrative design</span>}
             </div>
           </section>
           <div className="benefit-bar">

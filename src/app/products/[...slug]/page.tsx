@@ -114,7 +114,6 @@ export default async function CatalogPage({ params }: Props) {
             {example && !categories.some(x => x.parentId === c._id) && (
               <figure className="catalogue-reference">
                 <Image src={example.url} alt={example.alt} width={900} height={540} sizes="(max-width:700px) 92vw, 640px" />
-                {!c.image && <figcaption>Illustrative design</figcaption>}
               </figure>
             )}
             {categories.some((x) => x.parentId === c._id) && (

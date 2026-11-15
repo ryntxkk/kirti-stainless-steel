@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef } from "react";
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
@@ -69,9 +70,7 @@ export function Header({
             aria-label="Kirti Stainless Steel home"
             onClick={closeMenu}
           >
-            <span className="brand-mark" aria-hidden="true">
-              K<span />
-            </span>
+            <Image src="/images/kss-mark.png" alt="" width={33} height={35} unoptimized />
             <span>
               KIRTI <small>STAINLESS STEEL</small>
             </span>
