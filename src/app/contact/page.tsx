@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { shopFront } from "@/lib/shop-media";
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs, JsonLd } from "@/components/Common";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -35,9 +33,9 @@ export default async function Contact() {
       <main id="main" className="container page-content">
         <Breadcrumbs items={[{ label: "Contact" }]} />
         <PageHeading
-          eyebrow="LET’S TALK"
-          title="Every project starts with a conversation."
-          description="Tell us what you have in mind. A product, a measurement, a design — we’re here to discuss it."
+          eyebrow="CONTACT & VISIT"
+          title="Contact us. Request a quote."
+          description="Call for a product query, send a design on WhatsApp, or fill in your requirement below."
         />
         <div className="contact-grid">
           <div>
@@ -104,15 +102,11 @@ export default async function Contact() {
                 Review us on Google ↗
               </a>
             )}
-            <Image className="contact-shop-photo" src={shopFront.url} alt={shopFront.alt} width={900} height={1400} sizes="(max-width:850px) 92vw, 45vw" />
+            {s.showShopDetails && s.address && <div className="visit-note"><h2>Planning a visit?</h2><p>Call before travelling to confirm shop availability and the item you want to see. The Maps link searches the address shown above.</p></div>}
             <h2 style={{ fontSize: 24, marginTop: 30 }}>
-              A useful starting point
+              What to include in your enquiry
             </h2>
-            <p>
-              Include your product name, size, material grade, quantity and
-              preferred finish. For custom work, keep your measurements or
-              design ready.
-            </p>
+            <ul className="enquiry-checklist"><li>Product name or a reference design</li><li>Size or measurements, and quantity</li><li>Material grade and preferred finish, if known</li><li>Project location and when you need it</li></ul><p className="form-note">Have a photo or drawing? Attach it in WhatsApp after opening the conversation.</p>
           </div>
           <EnquiryForm whatsapp={s.whatsapp} />
         </div>

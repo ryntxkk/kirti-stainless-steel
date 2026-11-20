@@ -73,3 +73,11 @@ Owner clarified search UX: search page now shows products only, with no category
 - All four compressed local video previews loaded and played after tapping, initially muted, with native controls and working pause. No video files were requested before interaction. No application JS errors in tested flows. Full YouTube embed returned unavailable, prompting this local fallback.
 - Production smoke checks passed for pages, metadata, icons, manifest, 404 and unauthorized API behavior. Live Facebook sync, Sanity editing/Quick Post and email delivery are NOT connected or end-to-end verified. No updated Lighthouse score claimed.
 - Local preview: http://localhost:3106 ; Wi-Fi URL at verification: http://10.236.24.42:3106 (HTTP 200). IP can change.
+
+## 20 November 2026 — separate business pages and compact media
+- Our Work is now a visual portfolio: compact video grid (260px media height desktop), mobile swipe cards (230px media height), grouped photo thumbnails (200px desktop / 150px mobile), full-size photo zoom, section jump links and design-specific WhatsApp enquiry links. Shop-front photo is retained on About only.
+- Native video onPlay pauses all other native videos on the page, including when resuming a previously loaded clip. Files still load only after a tap. Responsive image sizes added for gallery thumbnails. No new dependencies.
+- About now explains confirmed business activities, profile facts, fabrication/trading/wholesale enquiries, dynamic catalogue range and steps for confirming a requirement. No invented years, owners, certifications, customers or project totals.
+- Contact now focuses on calls, WhatsApp, address/Maps, visit planning, required enquiry details and the enquiry form. Repeated showcase photo and decorative headline removed.
+- Structure research: https://sunrailings.com/about-us/ ; https://sunrailings.com/projects/ ; https://www.asiansteel.co.in/about-us.html . These were references for page roles, not sources of Kirti business claims or copied wording.
+- Final build passed. Chromium: 36 viewport checks across the three pages and a category with videos (320–1440px), no page overflow; video switching/resuming pauses the other clip in both directions; no app JS errors. Desktop and mobile screenshots visually inspected.

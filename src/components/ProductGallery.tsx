@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import type { Photo } from "@/lib/types";
 import { Icon } from "./Icons";
 import { SteelArt } from "./SteelArt";
-export function ProductGallery({ images }: { images: Photo[] }) {
+export function ProductGallery({ images, sizes = "(max-width:850px) 90vw, 50vw" }: { images: Photo[]; sizes?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
   if (!images?.length)
@@ -29,7 +29,7 @@ export function ProductGallery({ images }: { images: Photo[] }) {
               src={img.url}
               alt={img.alt}
               fill
-              sizes="(max-width:850px) 90vw, 50vw"
+              sizes={sizes}
               loading="lazy"
             />
           </button>

@@ -37,3 +37,5 @@ Production build passed. Desktop 1440px and mobile 390px visually checked with n
 - All four compressed local video previews loaded and played after tapping, initially muted, with native controls and working pause. No video files were requested before interaction. No application JS errors in tested flows. Full YouTube embed returned unavailable, prompting this local fallback.
 - Production smoke checks passed for pages, metadata, icons, manifest, 404 and unauthorized API behavior. Live Facebook sync, Sanity editing/Quick Post and email delivery are NOT connected or end-to-end verified. No updated Lighthouse score claimed.
 - Local preview: http://localhost:3106 ; Wi-Fi URL at verification: http://10.236.24.42:3106 (HTTP 200). IP can change.
+
+Business-page refinement: production build passed; 36 viewport checks passed across Gallery, About, Contact and glass-railing category; checked compact media bounds and one-H1 per page. Browser verified exclusive video playback in both directions, including resuming the first video. No JS errors. Reference screenshots: work/*-refined.png.
