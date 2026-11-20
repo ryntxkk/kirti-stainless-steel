@@ -124,3 +124,39 @@ footer{background:#202125;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 .mobile-menu>a:last-child{border-bottom:0}.mobile-menu:after{content:"";display:block;height:1px;background:#b9b8bd;margin:3px 0 0}.brand img{flex:none;width:33px;height:35px;object-fit:contain}
 /* Keep the decorative showroom artwork inside its mobile frame. */
 .contact-grid > .hero-visual { min-width: 0; overflow: clip; }
+
+/* Owner photos and lightweight, opt-in video playback. */
+.shop-front-photo{min-width:0;border-radius:20px;overflow:hidden;background:#f3f3f3}
+.shop-front-photo img{display:block;width:100%;height:auto;max-height:680px;object-fit:contain}
+.contact-shop-photo{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;margin:24px 0;border-radius:14px;background:#f4f4f4}
+.category-photo-gallery{max-width:760px;margin:24px 0 40px;min-width:0}
+.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.video-card{min-width:0;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:16px}
+.video-poster{position:relative;aspect-ratio:4/3;background:#17191c;border-radius:10px;overflow:hidden}
+.video-poster img{object-fit:contain}
+.video-card h3{font-size:20px;margin:18px 0 8px}
+.youtube-embed iframe{height:auto;aspect-ratio:9/16;max-height:600px;background:#101114}
+.embed-shell{border-radius:10px;background:#f5f6f7;overflow-wrap:anywhere}
+.embed-shell p{font-size:14px}.embed-shell button{white-space:normal}
+.recent-window{font-size:12px;color:var(--muted);white-space:nowrap}
+.update-date{font-size:12px;letter-spacing:0}.update-card h3{overflow-wrap:anywhere;line-height:1.45}
+.update-card p{font-size:14px}.update-card .update-photo img{object-fit:contain}
+@media(max-width:600px){.video-grid{grid-template-columns:minmax(0,1fr)}.sidebar-title{gap:8px;flex-wrap:wrap}.updates-list .update-card{flex-basis:min(260px,80vw)}.sidebar-foot{display:block}.shop-front-photo img{max-height:540px}}
+
+.card-media.real-photo{background:linear-gradient(135deg,#e8e9eb,#fafafa)}
+.card-media.real-photo img{object-fit:contain;padding:8px}
+
+.zoom-dialog .icon-button{float:none;position:absolute;right:5px;top:5px;z-index:2;background:white;border:1px solid var(--line)}
+.zoom-dialog .zoom-image{height:calc(100% - 60px);margin-top:60px}
+
+.enquiry-form > a.button{display:flex;width:fit-content;margin-top:12px}
+
+.video-player{position:relative;aspect-ratio:4/3;background:#16181b;border-radius:10px;overflow:hidden}
+.video-player button{display:block;position:relative;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:transparent}
+.video-player img{object-fit:contain}
+.video-player iframe{position:absolute;inset:0;width:100%;height:100%;max-height:none;border:0}
+.video-preview-label{position:absolute;bottom:14px;left:14px;color:white;background:#16181be8;padding:12px 16px;border:1px solid #ffffff55;border-radius:8px;font-weight:600;font-size:14px}
+.video-player button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+
+.video-player.local-preview{aspect-ratio:3/4}
+.video-player video{display:block;width:100%;height:100%;object-fit:contain;background:#16181b}

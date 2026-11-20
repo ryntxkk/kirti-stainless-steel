@@ -95,3 +95,8 @@ Exclude until father confirms: zig-zag railing systems, wall-mounted handrails, 
 
 ## Latest owner-confirmed details
 Phone and WhatsApp: +91 8252499111. Instagram: https://www.instagram.com/kirtistainlesssteel9 (protocol typo corrected). Facebook: https://www.facebook.com/kirti.stainless.steel. Domain will be decided later; this supersedes the earlier assumption of an already purchased domain. Exact address, email and Google links remain pending.
+
+## Owner overrides — 20 November 2026
+Recent Updates must contain at most 3 photo/video posts from the last 24 hours, newest first, short clear titles and relative time; hide expired posts from Home without deleting stored updates. Use the supplied real photos and YouTube Shorts. Shop address confirmed in STATUS.md. Automatic Facebook reading requires owner account connection. Domain remains deferred.
+
+Playback fallback: owner authorizes supplied video clips; small compressed 15-second local previews are an exception to the original no-large-hosted-video rule. Originals are never committed. Load previews only after interaction, with controls and muted initial playback.

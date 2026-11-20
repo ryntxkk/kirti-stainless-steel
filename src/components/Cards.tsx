@@ -18,7 +18,7 @@ export function CategoryCard({
   const photo = c.image?.url ? c.image : illustration;
   return (
     <Link className="category-card" href={categoryPath(c, categories)}>
-      <div className="card-media">
+      <div className={"card-media"+((photo?.url.startsWith("/images/shop/") || photo?.url.startsWith("/images/video-posters/")) ? " real-photo" : "")}>
         {photo ? (
           <Image
             src={photo.url}

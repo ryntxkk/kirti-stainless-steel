@@ -1,7 +1,19 @@
 # Kirti Stainless Steel — status
-Updated 13 November 2026.
+Updated 20 November 2026.
 
-## Current result
+The dated entry below supersedes older implementation notes.
+
+
+## 20 November 2026 — owner photos, videos and fresh updates
+- Confirmed address: New Millat Colony, Tamtam, Phulwari Sharif, Patna, Bihar 800002. Address display enabled; Maps button is an address search, not a verified business pin.
+- Fourteen supplied photos cropped/optimised to WebP, used in matching category galleries and Gallery. Three clearly identified shop photos are separated from design references. Source originals untouched. No products auto-seeded. Remaining categories retain previous reference imagery.
+- Four supplied YouTube Shorts verified by oEmbed as Kirti Stainless Steel. Browser playback returned unavailable, so four supplied local MP4s were converted into 15-second H.264/AAC previews (0.96–1.42 MB each) and local posters. Video elements are mounted only after a tap; playback begins muted with native controls and original audio available on unmute. Full YouTube links retained. Large originals untouched; no new music. Selected real video frames also replace railing category illustrations.
+- Home Recent: newest 3 only, preceding 24 hours, concise titles, relative time. Client checks expiry every 15 seconds and requests fresh content every 60 seconds while visible. Older Sanity records stay in Updates. Empty state never falls back to an unfiltered Facebook timeline.
+- Optional read-only Facebook Page API adapter added (server env only). Needs owner's Page ID and Page access token with approved read access. NOT connected or live-verified. Reads latest 100 available Page posts; it is not a permanent archive. Quick Post remains the manual alternative; its timestamp is when shared to the website, unless corrected in Studio.
+- WhatsApp form prepares a full enquiry link without requiring email setup; visitor must open WhatsApp and press Send. If Web3Forms is configured, email submit and optional WhatsApp send are separate actions. Real email delivery still pending.
+- No domain, cloud account, social permission or live deployment created in this task. No paid services or new dependencies.
+
+## Earlier status / history
 Local premium industrial website, subtle CSS depth, 76 category routes, search, business pages, Sanity admin schemas and secured Quick Post backend. No actual products, business contacts or completed-work photos invented.
 
 | Phase | State | Remaining |
@@ -53,3 +65,11 @@ Owner clarified search UX: search page now shows products only, with no category
 ## Owner priority — 15 November 2026
 - [ ] SEO follow-up deferred until the site is live on its final domain: verify Search Console, submit sitemap, link the existing Google Business Profile, check Kirti/Kriti consistency, and review local product search performance. Domain purchase stays at the end.
 - Catalogue reference images now cover all 76 entries. The native mobile menu passed simulated touch navigation; owner's phone check pending.
+
+## Verified 20 November 2026
+- Final production build passed (94 generated outputs); 17 tests passed, including Recent sorting/expiry/invalid dates, Hindi hashtag cleanup and video URL handling. Six Sanity schemas validate with no errors.
+- Full geometry audit: 89 routes/states x 9 viewport widths = 801 checks, zero page overflow. After local-video fallback, 17 affected/main routes x 9 widths = 153 further checks, zero issues. Swipe-gallery offscreen slides are intentionally excluded from page-overflow detection. Widths: 320, 360, 390, 430, 600, 768, 844 landscape, 1024, 1440. This is Chromium emulation, not every physical phone.
+- Mobile browser verified navigation, photo zoom open/close, WhatsApp recipient/encoded enquiry, and stale prepared-link reset after form edits. No enquiry was sent.
+- All four compressed local video previews loaded and played after tapping, initially muted, with native controls and working pause. No video files were requested before interaction. No application JS errors in tested flows. Full YouTube embed returned unavailable, prompting this local fallback.
+- Production smoke checks passed for pages, metadata, icons, manifest, 404 and unauthorized API behavior. Live Facebook sync, Sanity editing/Quick Post and email delivery are NOT connected or end-to-end verified. No updated Lighthouse score claimed.
+- Local preview: http://localhost:3106 ; Wi-Fi URL at verification: http://10.236.24.42:3106 (HTTP 200). IP can change.

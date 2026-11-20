@@ -35,3 +35,14 @@ Menu aur pages automatically update honge. Kisi category ko usi ke child ke neec
 
 ## Kuch gadbad ho
 Error ka text bata dein, secret/API token/PIN ka screenshot ya chat message mat bhejein. Password, OTP aur PIN private rakhein.
+
+## Photos and Recent Updates (20 November 2026)
+The supplied shop photos and reference designs are installed locally. Admin category photos take precedence over local examples. Product records still need publishing in Sanity; no fabricated products were seeded.
+
+Home shows only the newest three available posts younger than 24 hours. Older Sanity posts remain in Updates. Quick Post records the website-sharing time; enter the original post date in Studio if needed. Caption text is shortened without hashtags for the heading; an empty caption uses a generic shop title.
+
+Optional automatic Facebook reading is prepared but not connected. Use a Meta app and Page access token with pages_read_engagement for the business Page, following https://developers.facebook.com/documentation/pages-api/posts . Put FACEBOOK_PAGE_ID and FACEBOOK_PAGE_ACCESS_TOKEN only in .env.local / Netlify environment settings. Never share the token in chat. FACEBOOK_GRAPH_API_VERSION defaults to v27.0 and is configurable. Token expiry, Page permissions and API availability must be tested before launch. This read-only adapter displays the latest 100 available posts; use Sanity for permanent history. It does not post to Facebook.
+
+Without email setup, the enquiry form prepares a WhatsApp message. The customer opens WhatsApp and presses Send. With Web3Forms configured, email is sent first and a separate WhatsApp link is offered; it cannot send a WhatsApp message silently.
+
+The Gallery now includes small 15-second local previews because YouTube embedded playback was unavailable during testing. Tap Play preview, then use the speaker button for original sound. No clip downloads until tapped. The full YouTube link remains below each clip.

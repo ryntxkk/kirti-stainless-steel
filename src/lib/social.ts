@@ -44,7 +44,7 @@ export function socialUrl(
         platform: "Facebook",
         embed: ["fb.watch", "fb.com"].includes(host)
           ? null
-          : "https://www.facebook.com/plugins/post.php?href=" +
+          : "https://www.facebook.com/plugins/" + (/\/(?:videos|reel)\//.test(u.pathname) || u.pathname === "/watch/" ? "video.php" : "post.php") + "?href=" +
             encodeURIComponent(u.href) +
             "&show_text=true&width=500",
       };

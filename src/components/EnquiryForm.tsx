@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
+import { whatsappLink } from "@/lib/catalog";
 import Link from "@/components/Link";
-export function EnquiryForm({ product = "" }: { product?: string }) {
+export function EnquiryForm({ product = "", whatsapp }: { product?: string; whatsapp?: string }) {
+  const [preparedWhatsApp, setPreparedWhatsApp] = useState<string | null>(null);
   const [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
   const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
@@ -10,6 +12,12 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
     const form = e.currentTarget,
       data = new FormData(form);
     if (data.get("botcheck")) return;
+    const wa = whatsappLink(whatsapp, "Hello Kirti Stainless Steel,\nName: "+data.get("name")+"\nPhone: "+data.get("phone")+"\nProduct: "+data.get("product")+"\nRequirement: "+data.get("message")+"\nPage: "+window.location.href);
+    setPreparedWhatsApp(wa);
+    if (!key && wa) {
+      setStatus("Your enquiry is ready. Tap below to open WhatsApp, then tap Send there.");
+      return;
+    }
     if (!key) {
       setStatus(
         "Online enquiries are not available yet. Please use the contact options shown on this page.",
@@ -50,13 +58,12 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
     }
   }
   return (
-    <form className="enquiry-form" onSubmit={submit}>
+    <form className="enquiry-form" onSubmit={submit} onChange={() => { setPreparedWhatsApp(null); setStatus(""); }}>
       <h2>Tell us what you need.</h2>
       <p>Share a few details and we can discuss your requirement.</p>
       {!key && (
         <p className="notice">
-          Online enquiries will open soon. Available contact options are shown
-          alongside.
+          {whatsapp ? "Fill in your details to prepare a WhatsApp enquiry. You send it from WhatsApp." : "Online enquiries will open soon. Please use the contact options alongside."}
         </p>
       )}
       <div className="form-grid">
@@ -117,9 +124,10 @@ export function EnquiryForm({ product = "" }: { product?: string }) {
         </Link>
         .
       </p>
-      <button className="button" disabled={busy || !key}>
-        {busy ? "Sending…" : "Send enquiry →"}
+      <button className="button" disabled={busy || (!key && !whatsapp)}>
+        {busy ? "Sending…" : key ? "Send enquiry by email" : "Prepare WhatsApp enquiry"}
       </button>
+      {preparedWhatsApp && <a className="button outline" href={preparedWhatsApp} target="_blank" rel="noopener noreferrer">{key ? "Also send on WhatsApp" : "Open WhatsApp to send"}</a>}
       <div role="status" aria-live="polite">
         {status && <p className="form-status">{status}</p>}
       </div>

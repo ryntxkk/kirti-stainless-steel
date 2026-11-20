@@ -32,6 +32,7 @@ export type Update = {
   link?: string;
   image?: Photo;
   publishedAt: string;
+  mediaType?: "video" | "post";
 };
 export type FAQ = { _id: string; question: string; answer: string };
 export type GalleryItem = {

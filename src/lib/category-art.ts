@@ -1,3 +1,4 @@
+import { categoryPhotos } from "./shop-media";
 import catalogueImages from "./catalogue-images.json";
 import type { Category } from "./types";
 // AI-generated category illustrations; owner-uploaded photographs take precedence.
@@ -13,6 +14,8 @@ export const categoryArt: Record<string, { url: string; alt: string }> = {
 
 const imageIds = new Set(catalogueImages);
 export function referenceImage(category: Category) {
+  const real = categoryPhotos(category.slug)[0];
+  if (real) return real;
   if (!category.parentId) return categoryArt[category.slug];
   if (imageIds.has(category._id)) return { url: "/images/catalog/" + category._id + ".webp", alt: category.title + " reference design" };
 }

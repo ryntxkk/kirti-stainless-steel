@@ -89,7 +89,7 @@ export default async function Home() {
             </p>
           )}
           <div className="home-grid">
-            <RecentUpdates updates={updates} settings={s} />
+            <RecentUpdates updates={updates} settings={s} initialTime={Date.now()} />
             <div className="home-main">
               <section className="section">
                 <div className="section-top">
@@ -116,7 +116,7 @@ export default async function Home() {
                 <div className="section-top">
                   <div>
                     <p className="eyebrow">A CLOSER LOOK</p>
-                    <h2>Featured products.</h2>
+                    <h2>{products.some(p=>p.featured) ? "Featured products." : "Details from our collection."}</h2>
                   </div>
                 </div>
                 {products.some((p) => p.featured) ? (
@@ -133,10 +133,7 @@ export default async function Home() {
                       ))}
                   </div>
                 ) : (
-                  <EmptyState
-                    title="Your next project starts here."
-                    text="Our product selection is being prepared. Explore the categories or share what you are looking for."
-                  />
+                  <div className="category-grid">{categories.filter(c=>["square-baluster-with-laser-printing", "standard-baluster", "glass-railing"].includes(c.slug)).map((c,i)=><CategoryCard key={c._id} category={c} categories={categories} index={i} />)}</div>
                 )}
               </section>
               <section className="section">

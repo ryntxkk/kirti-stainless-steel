@@ -1,7 +1,8 @@
 import Link from "@/components/Link";
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs } from "@/components/Common";
-import { SteelArt } from "@/components/SteelArt";
+import Image from "next/image";
+import { shopFront } from "@/lib/shop-media";
 import { getContent } from "@/lib/content";
 import { meta } from "@/lib/seo";
 export const revalidate = 60;
@@ -21,8 +22,8 @@ export default async function About() {
           title="For the things you build to last."
         />
         <div className="contact-grid section">
-          <div className="hero-visual">
-            <SteelArt hero />
+          <div className="shop-front-photo">
+            <Image src={shopFront.url} alt={shopFront.alt} width={900} height={1400} sizes="(max-width:850px) 92vw, 45vw" />
           </div>
           <div className="prose">
             <h2>

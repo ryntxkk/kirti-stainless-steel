@@ -1,3 +1,5 @@
+import { shopPhotos } from "@/lib/shop-media";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs, EmptyState } from "@/components/Common";
 import { ProductGallery } from "@/components/ProductGallery";
@@ -17,9 +19,12 @@ export default async function Gallery() {
         <Breadcrumbs items={[{ label: "Our Work" }]} />
         <PageHeading
           eyebrow="THE DETAILS, UP CLOSE"
-          title="Our work. In focus."
-          description="A look at the projects, finishes and fabrication details shared by our shop."
+          title="Our shop. Your inspiration."
+          description="Visit our shop through photos and videos, then explore railing, baluster and gate design references."
         />
+        <VideoShowcase />
+        <section className="section"><h2>Inside Kirti Stainless Steel.</h2><div className="category-grid three">{shopPhotos.filter(p=>p.kind==="shop").map(p=><article key={p._id}><ProductGallery images={[p.image]} /><h3>{p.title}</h3></article>)}</div></section>
+        <section className="section"><h2>Design inspiration.</h2><p>Photo references shared for design selection. Ask us about the material, finish and availability for your project.</p><div className="category-grid three">{shopPhotos.filter(p=>p.kind==="reference").map(p=><article key={p._id}><ProductGallery images={[p.image]} /><h3>{p.title}</h3></article>)}</div></section>
         {gallery.length ? (
           <div className="category-grid three">
             {gallery.map((g) => (
@@ -30,12 +35,7 @@ export default async function Gallery() {
               </article>
             ))}
           </div>
-        ) : (
-          <EmptyState
-            title="The gallery is taking shape."
-            text="Photographs of our work will be added here. Have a design in mind? Share your requirement with us."
-          />
-        )}
+        ) : null}
       </main>
     </Shell>
   );

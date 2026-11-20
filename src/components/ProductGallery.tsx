@@ -30,13 +30,13 @@ export function ProductGallery({ images }: { images: Photo[] }) {
               alt={img.alt}
               fill
               sizes="(max-width:850px) 90vw, 50vw"
-              priority={i === 0}
+              loading="lazy"
             />
           </button>
         ))}
       </div>
       <p className="gallery-hint">
-        Swipe to see more · Tap a photo to enlarge · {images.length} photo
+        {images.length > 1 ? "Swipe to see more · " : ""}Tap a photo to enlarge · {images.length} photo
         {images.length === 1 ? "" : "s"}
       </p>
       <dialog

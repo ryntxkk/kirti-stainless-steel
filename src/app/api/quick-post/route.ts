@@ -1,3 +1,4 @@
+import { shortUpdateTitle } from "@/lib/update-utils";
 import { createHash } from "node:crypto";
 import {
   isAuthenticated,
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
     const document = {
       _id: id,
       _type: "update",
-      title: caption ? caption.slice(0, 85) : "Latest from our shop",
+      title: shortUpdateTitle(caption),
       slug: { _type: "slug", current: id },
       caption,
       link: social.url,

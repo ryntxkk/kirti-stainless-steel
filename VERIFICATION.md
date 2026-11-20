@@ -29,3 +29,11 @@ Initial: Performance 78, Accessibility 100, Best Practices 100, SEO 66. After di
 
 ## Premium visual revision — 2026-11-13
 Production build passed. Desktop 1440px and mobile 390px visually checked with no horizontal overflow. New local simulated-mobile Lighthouse: Performance 96, Accessibility 100, Best Practices 100, SEO 66 (intentional localhost noindex). LCP 1.3s, CLS 0, TBT 210ms. Reports: ../qa/lighthouse-premium.report.html and .json. Lightweight SVG/CSS artwork; no new dependencies. Preview screenshot: ../premium-preview.png.
+
+## Verified 20 November 2026
+- Final production build passed (94 generated outputs); 17 tests passed, including Recent sorting/expiry/invalid dates, Hindi hashtag cleanup and video URL handling. Six Sanity schemas validate with no errors.
+- Full geometry audit: 89 routes/states x 9 viewport widths = 801 checks, zero page overflow. After local-video fallback, 17 affected/main routes x 9 widths = 153 further checks, zero issues. Swipe-gallery offscreen slides are intentionally excluded from page-overflow detection. Widths: 320, 360, 390, 430, 600, 768, 844 landscape, 1024, 1440. This is Chromium emulation, not every physical phone.
+- Mobile browser verified navigation, photo zoom open/close, WhatsApp recipient/encoded enquiry, and stale prepared-link reset after form edits. No enquiry was sent.
+- All four compressed local video previews loaded and played after tapping, initially muted, with native controls and working pause. No video files were requested before interaction. No application JS errors in tested flows. Full YouTube embed returned unavailable, prompting this local fallback.
+- Production smoke checks passed for pages, metadata, icons, manifest, 404 and unauthorized API behavior. Live Facebook sync, Sanity editing/Quick Post and email delivery are NOT connected or end-to-end verified. No updated Lighthouse score claimed.
+- Local preview: http://localhost:3106 ; Wi-Fi URL at verification: http://10.236.24.42:3106 (HTTP 200). IP can change.

@@ -376,7 +376,8 @@ export const schemaTypes = [
       image("image", "Update photo"),
       defineField({
         name: "publishedAt",
-        title: "Publish date",
+        title: "Original post date",
+        description: "Use the original Facebook/Instagram date. Home shows only the newest 3 posts from the last 24 hours; older posts remain in Updates.",
         type: "datetime",
         initialValue: () => new Date().toISOString(),
         validation: (r) => r.required(),

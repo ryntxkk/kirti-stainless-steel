@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { shopFront } from "@/lib/shop-media";
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs, JsonLd } from "@/components/Common";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -73,6 +75,7 @@ export default async function Contact() {
                   <div>
                     <strong>VISIT OUR SHOP</strong>
                     <p>{s.address}</p>
+                    <a className="text-link" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.businessName+", "+s.address)} target="_blank" rel="noopener noreferrer">Find this address on Maps</a>
                   </div>
                 </div>
               )}
@@ -101,6 +104,7 @@ export default async function Contact() {
                 Review us on Google ↗
               </a>
             )}
+            <Image className="contact-shop-photo" src={shopFront.url} alt={shopFront.alt} width={900} height={1400} sizes="(max-width:850px) 92vw, 45vw" />
             <h2 style={{ fontSize: 24, marginTop: 30 }}>
               A useful starting point
             </h2>
@@ -110,7 +114,7 @@ export default async function Contact() {
               design ready.
             </p>
           </div>
-          <EnquiryForm />
+          <EnquiryForm whatsapp={s.whatsapp} />
         </div>
         {s.showShopDetails && map && (
           <iframe

@@ -1,3 +1,5 @@
+import { getFacebookUpdates } from "./facebook";
+import { mergeUpdates } from "./update-utils";
 import "server-only";
 import { cache } from "react";
 import seeds from "@/data/categories.json";
@@ -12,7 +14,8 @@ export const defaults: Settings = {
   whatsapp: "918252499111",
   instagramUrl: "https://www.instagram.com/kirtistainlesssteel9",
   facebookUrl: "https://www.facebook.com/kirti.stainless.steel",
-  showShopDetails: false,
+  showShopDetails: true,
+  address: "New Millat Colony, Tamtam, Phulwari Sharif, Patna, Bihar 800002",
   about:
     "Kirti Stainless Steel is a stainless steel fabrication, trading and wholesale business in Phulwarisharif, Patna, Bihar. Explore our product categories and share your requirements with us.",
   whyChooseUs: [
@@ -67,11 +70,11 @@ const query = `{
 "settings":*[_type=="siteSettings" && _id=="siteSettings"][0]{...,heroImage${photo}},
 "categories":*[_type=="category"]|order(order asc,title asc){_id,title,"slug":slug.current,"parentId":parent._ref,description,order,art,image${photo},seoTitle,seoDescription},
 "products":*[_type=="product"]|order(title asc){_id,title,"slug":slug.current,"categoryId":category._ref,description,images[]${photo},specifications,videoUrl,featured,seoTitle,seoDescription},
-"updates":*[_type=="update" && publishedAt<=now()]|order(publishedAt desc){_id,title,"slug":coalesce(slug.current,_id),caption,link,image${photo},publishedAt},
+"updates":*[_type=="update" && publishedAt<=now()]|order(publishedAt desc){_id,title,"slug":coalesce(slug.current,_id),caption,link,mediaType,image${photo},publishedAt},
 "gallery":*[_type=="galleryItem"]|order(order asc){_id,title,description,image${photo}},
 "faqs":*[_type=="faq"]|order(order asc){_id,question,answer}
 }`;
-export const getContent = cache(async (): Promise<Content> => {
+const getCmsContent = cache(async (): Promise<Content> => {
   const project = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   if (!project) return fallback;
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -101,4 +104,9 @@ export const getContent = cache(async (): Promise<Content> => {
       unavailable: true,
     };
   }
+});
+
+export const getContent = cache(async (): Promise<Content> => {
+  const [content, facebook] = await Promise.all([getCmsContent(), getFacebookUpdates()]);
+  return {...content, updates: mergeUpdates(facebook, content.updates)};
 });

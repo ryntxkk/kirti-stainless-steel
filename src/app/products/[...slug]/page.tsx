@@ -1,3 +1,5 @@
+import { categoryPhotos, shopVideos } from "@/lib/shop-media";
+import { VideoShowcase } from "@/components/VideoShowcase";
 import Image from "next/image";
 import { referenceImage } from "@/lib/category-art";
 import { notFound } from "next/navigation";
@@ -89,6 +91,8 @@ export default async function CatalogPage({ params }: Props) {
   ];
   const branch = c ? descendants(c._id, categories) : new Set<string>();
   const collectionProducts = products.filter(item => branch.has(item.categoryId));
+  const photos = c ? (c.image ? [c.image] : categoryPhotos(c.slug)) : [];
+  const videos = c ? shopVideos.filter(v => v.categories.includes(c.slug)) : [];
   const example = c ? c.image || referenceImage(c) : undefined;
   const breadcrumbData = {
     "@context": "https://schema.org",
@@ -111,7 +115,8 @@ export default async function CatalogPage({ params }: Props) {
               title={c.title}
               description={c.description}
             />
-            {example && !categories.some(x => x.parentId === c._id) && (
+            {photos.length > 0 && !categories.some(x => x.parentId === c._id) && <div className="category-photo-gallery"><ProductGallery images={photos} /><p className="form-note">Explore these designs with our team. Confirm material, dimensions and availability when enquiring.</p></div>}
+            {!photos.length && example && !categories.some(x => x.parentId === c._id) && (
               <figure className="catalogue-reference">
                 <Image src={example.url} alt={example.alt} width={900} height={540} sizes="(max-width:700px) 92vw, 640px" />
               </figure>
@@ -134,7 +139,8 @@ export default async function CatalogPage({ params }: Props) {
               <h2>Products in this collection</h2>
               <div className="category-grid three">{collectionProducts.map(item => <ProductCard key={item._id} product={item} categories={categories} />)}</div>
             </section>}
-            <EnquiryForm product={c.title} />
+            {videos.length > 0 && <VideoShowcase videos={videos} />}
+            <EnquiryForm product={c.title} whatsapp={s.whatsapp} />
           </>
         ) : p ? (
           <>
@@ -178,7 +184,7 @@ export default async function CatalogPage({ params }: Props) {
               </div>
             </div>
             <section id="enquiry" className="section">
-              <EnquiryForm product={p.title} />
+              <EnquiryForm product={p.title} whatsapp={s.whatsapp} />
             </section>
             {products.some(
               (x) => x.categoryId === p.categoryId && x._id !== p._id,
