@@ -81,3 +81,6 @@ Owner clarified search UX: search page now shows products only, with no category
 - Contact now focuses on calls, WhatsApp, address/Maps, visit planning, required enquiry details and the enquiry form. Repeated showcase photo and decorative headline removed.
 - Structure research: https://sunrailings.com/about-us/ ; https://sunrailings.com/projects/ ; https://www.asiansteel.co.in/about-us.html . These were references for page roles, not sources of Kirti business claims or copied wording.
 - Final build passed. Chromium: 36 viewport checks across the three pages and a category with videos (320–1440px), no page overflow; video switching/resuming pauses the other clip in both directions; no app JS errors. Desktop and mobile screenshots visually inspected.
+
+## Catalogue photo fitting and enquiry-step layout
+All category/product card images now use centred contain fitting with consistent bounded responsive frames, including future admin images. Category reference images now use the swipe/zoom gallery; detail photo frames are bounded at 380px desktop / 280px mobile. Original images are unchanged. About enquiry section now has a short heading, explanatory line, explicit 01–03 steps, aligned cards and separate heading/body spacing. Build and desktop/mobile spacing/zoom checks passed.

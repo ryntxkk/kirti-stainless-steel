@@ -118,7 +118,7 @@ export default async function CatalogPage({ params }: Props) {
             {photos.length > 0 && !categories.some(x => x.parentId === c._id) && <div className="category-photo-gallery"><ProductGallery images={photos} /><p className="form-note">Explore these designs with our team. Confirm material, dimensions and availability when enquiring.</p></div>}
             {!photos.length && example && !categories.some(x => x.parentId === c._id) && (
               <figure className="catalogue-reference">
-                <Image src={example.url} alt={example.alt} width={900} height={540} sizes="(max-width:700px) 92vw, 640px" />
+                <ProductGallery images={[example]} sizes="(max-width:700px) 92vw, 640px" />
               </figure>
             )}
             {categories.some((x) => x.parentId === c._id) && (

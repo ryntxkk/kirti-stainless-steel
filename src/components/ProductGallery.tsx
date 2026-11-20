@@ -14,7 +14,7 @@ export function ProductGallery({ images, sizes = "(max-width:850px) 90vw, 50vw" 
       </div>
     );
   return (
-    <div>
+    <div className="product-gallery">
       <div className="gallery-strip">
         {images.map((img, i) => (
           <button

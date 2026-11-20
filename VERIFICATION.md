@@ -39,3 +39,5 @@ Production build passed. Desktop 1440px and mobile 390px visually checked with n
 - Local preview: http://localhost:3106 ; Wi-Fi URL at verification: http://10.236.24.42:3106 (HTTP 200). IP can change.
 
 Business-page refinement: production build passed; 36 viewport checks passed across Gallery, About, Contact and glass-railing category; checked compact media bounds and one-H1 per page. Browser verified exclusive video playback in both directions, including resuming the first video. No JS errors. Reference screenshots: work/*-refined.png.
+
+Catalogue fit refinement: build passed; 267 layout checks covering all 76 categories and base pages at 320/390/1440px showed zero document overflow. Eight offscreen-button flags were intentional video swipe rows; corrected carousel-aware follow-up passed 48 checks. Desktop/mobile screenshots verified heading/body spacing, three step cards, contained photos and working zoom open/close.
