@@ -199,3 +199,6 @@ footer{background:#202125;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 .process-list p{font-size:15px;line-height:1.8;margin:0}
 @media(max-width:800px){.process-list{grid-template-columns:1fr;gap:16px}.process-panel{padding:24px}.process-panel>h2{font-size:27px}.process-list>li{padding:20px}}
 @media(max-width:600px){.category-card .card-media{height:clamp(180px,55vw,240px)}.category-photo-gallery .gallery-strip button,.catalogue-reference .gallery-strip button,.product-layout .gallery-strip button{height:280px}.process-panel{padding:20px}.process-list{margin-top:24px}.process-list h3{font-size:18px}}
+
+.video-player .video-start{position:absolute;inset:0;z-index:1;touch-action:manipulation}
+.video-retry p{font-size:14px;line-height:1.5}.video-retry button{min-height:44px;margin-bottom:10px}
