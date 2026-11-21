@@ -73,7 +73,7 @@ export default async function Contact() {
                   <div>
                     <strong>VISIT OUR SHOP</strong>
                     <p>{s.address}</p>
-                    <a className="text-link" href={"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.businessName+", "+s.address)} target="_blank" rel="noopener noreferrer">Find this address on Maps</a>
+                    <a className="text-link" href={externalLink(s.mapUrl) || "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.businessName+", "+s.address)} target="_blank" rel="noopener noreferrer">Open shop on Google Maps</a>
                   </div>
                 </div>
               )}
@@ -102,7 +102,7 @@ export default async function Contact() {
                 Review us on Google ↗
               </a>
             )}
-            {s.showShopDetails && s.address && <div className="visit-note"><h2>Planning a visit?</h2><p>Call before travelling to confirm shop availability and the item you want to see. The Maps link searches the address shown above.</p></div>}
+            {s.showShopDetails && s.address && <div className="visit-note"><h2>Planning a visit?</h2><p>Call before travelling to confirm shop availability and the item you want to see. Use the Maps link above to locate the shop.</p></div>}
             <h2 style={{ fontSize: 24, marginTop: 30 }}>
               What to include in your enquiry
             </h2>

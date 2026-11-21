@@ -53,6 +53,7 @@ export type Settings = {
   address?: string;
   openingHours?: string;
   mapEmbedUrl?: string;
+  mapUrl?: string;
   googleReviewUrl?: string;
   facebookUrl?: string;
   instagramUrl?: string;

@@ -181,6 +181,7 @@ export const schemaTypes = [
             }
           }),
       }),
+      https("mapUrl", "Google Maps business link"),
       https("googleReviewUrl", "Google review link"),
       https("facebookUrl", "Facebook Business Page URL"),
       https("instagramUrl", "Instagram profile URL"),

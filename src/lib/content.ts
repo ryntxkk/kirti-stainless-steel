@@ -1,42 +1,11 @@
+import defaultSettings from "@/data/site-settings.json";
 import { getFacebookUpdates } from "./facebook";
 import { mergeUpdates } from "./update-utils";
 import "server-only";
 import { cache } from "react";
 import seeds from "@/data/categories.json";
 import type { Content, Settings } from "./types";
-export const defaults: Settings = {
-  businessName: "Kirti Stainless Steel",
-  tagline: "FABRICATION · TRADING · WHOLESALE",
-  heroTitle: "Strong foundations.\nRefined details.",
-  heroDescription:
-    "From a statement railing to the smallest fitting. Explore stainless steel for your home, your work and everything you build.",
-  phone: "+91 8252499111",
-  whatsapp: "918252499111",
-  instagramUrl: "https://www.instagram.com/kirtistainlesssteel9",
-  facebookUrl: "https://www.facebook.com/kirti.stainless.steel",
-  showShopDetails: true,
-  address: "New Millat Colony, Tamtam, Phulwari Sharif, Patna, Bihar 800002",
-  about:
-    "Kirti Stainless Steel is a stainless steel fabrication, trading and wholesale business in Phulwarisharif, Patna, Bihar. Explore our product categories and share your requirements with us.",
-  whyChooseUs: [
-    {
-      title: "A complete selection",
-      text: "Explore railings, raw stock, fittings, furniture and hardware in one place.",
-    },
-    {
-      title: "Details that matter",
-      text: "Discuss the size, grade and finish suited to your requirement.",
-    },
-    {
-      title: "Made for your project",
-      text: "Share your design and measurements for fabrication enquiries.",
-    },
-    {
-      title: "A direct conversation",
-      text: "Speak with our team about products, availability and quotations.",
-    },
-  ],
-};
+export const defaults: Settings = defaultSettings;
 const fallback: Content = {
   settings: defaults,
   categories: seeds,
