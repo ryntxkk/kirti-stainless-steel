@@ -95,3 +95,10 @@ Build passed. Chromium mobile emulation with touchscreen taps and strict user-ge
 - Settings/FAQ initializer: node --env-file=.env.local scripts/seed-site-settings.mjs . It does not create products or overwrite existing documents.
 - Type check, six-schema validation, production build (94 outputs) and route/metadata/unauthenticated API smoke checks passed against the updated preview. Studio HTTP route works; authenticated Studio editing and CORS are not yet verified.
 - Pending launch dependencies: Web3Forms key; Quick Post PIN/session secret/salt and shared Redis credentials; Facebook Page ID/token; private GitHub remote, Netlify deployment and production env; domain purchase/connection. Desired domain is kirtistainlesssteel.com, not yet confirmed purchased. No automatic Facebook sync or email delivery claimed.
+
+## 21 November 2026 — first public Netlify deployment
+- Private GitHub remote: https://github.com/ryntxkk/kirti-stainless-steel ; main uploaded successfully.
+- Netlify: https://kirti-stainless-steel.netlify.app . Owner made production public; homepage and all checked routes/assets respond 200. Confirmed live canonical, sitemap and business email.
+- Route/metadata/404/unauthorized API checks passed up to the service-worker header assertion. Netlify static asset delivery omitted Next.js Service-Worker-Allowed; added explicit netlify.toml rule, awaiting redeploy verification.
+- Authenticated local Sanity Studio and shop settings verified; owner saved localhost:3106 credentialed CORS. Live Studio origin still needs adding in Sanity.
+- Domain remains unpurchased/unconfirmed. Email delivery, Quick Post credentials/shared limiter and automatic Facebook sync remain incomplete. Meta developer registration succeeded but app creation was not verified (app list showed No apps yet).
