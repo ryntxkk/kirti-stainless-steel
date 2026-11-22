@@ -108,3 +108,6 @@ Build passed. Chromium mobile emulation with touchscreen taps and strict user-ge
 - Owner confirmed Graph Explorer /me name Kirti Stainless Steel with Page ID 1136152055936575 and saved FACEBOOK_PAGE_ID, FACEBOOK_PAGE_ACCESS_TOKEN and v27.0 in Netlify. Token values were not requested or copied into source.
 - Deploy this revision to load hosting environment changes; live sync and token expiry still require verification.
 - Live Studio login verified on the Netlify origin. All public smoke checks passed after service-worker header fix; 15 gallery asset URLs and MP4 range response 206 verified.
+
+## Facebook Page correction — 22 November 2026
+Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel Patna, ID 115935681430626. Its /posts endpoint returned post 115935681430626_1144626168565193 dated 2026-11-21T03:35:53Z. Earlier ID 1136152055936575 returned no posts and must not be used. Owner confirmed correcting hosting Page ID and token; redeploy to verify. A token was inadvertently pasted in chat: revocation/replacement remains pending, never copy it into source or logs. Token expiry remains unverified. Priorities: Facebook sync, domain, then email.
