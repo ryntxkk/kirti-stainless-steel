@@ -102,3 +102,9 @@ Build passed. Chromium mobile emulation with touchscreen taps and strict user-ge
 - Route/metadata/404/unauthorized API checks passed up to the service-worker header assertion. Netlify static asset delivery omitted Next.js Service-Worker-Allowed; added explicit netlify.toml rule, awaiting redeploy verification.
 - Authenticated local Sanity Studio and shop settings verified; owner saved localhost:3106 credentialed CORS. Live Studio origin still needs adding in Sanity.
 - Domain remains unpurchased/unconfirmed. Email delivery, Quick Post credentials/shared limiter and automatic Facebook sync remain incomplete. Meta developer registration succeeded but app creation was not verified (app list showed No apps yet).
+
+## 22 November 2026 — Facebook setup milestone
+- Meta app created and dashboard verified: Kirti Stainless Steel Website, app ID 1513024427335228, business portfolio 138391079185086.
+- Owner confirmed Graph Explorer /me name Kirti Stainless Steel with Page ID 1136152055936575 and saved FACEBOOK_PAGE_ID, FACEBOOK_PAGE_ACCESS_TOKEN and v27.0 in Netlify. Token values were not requested or copied into source.
+- Deploy this revision to load hosting environment changes; live sync and token expiry still require verification.
+- Live Studio login verified on the Netlify origin. All public smoke checks passed after service-worker header fix; 15 gallery asset URLs and MP4 range response 206 verified.
