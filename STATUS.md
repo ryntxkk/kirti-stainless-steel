@@ -111,3 +111,10 @@ Build passed. Chromium mobile emulation with touchscreen taps and strict user-ge
 
 ## Facebook Page correction — 22 November 2026
 Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel Patna, ID 115935681430626. Its /posts endpoint returned post 115935681430626_1144626168565193 dated 2026-11-21T03:35:53Z. Earlier ID 1136152055936575 returned no posts and must not be used. Owner confirmed correcting hosting Page ID and token; redeploy to verify. A token was inadvertently pasted in chat: revocation/replacement remains pending, never copy it into source or logs. Token expiry remains unverified. Priorities: Facebook sync, domain, then email.
+
+## 28 November 2026 — live Facebook diagnosis
+- Deployed pending d766f0c and diagnostic fix 663a68d; Netlify confirms latest production build published successfully (94 outputs).
+- Confirmed hosting Page ID 115935681430626 and Graph v27.0. Secret value was not opened.
+- Build log confirms Facebook HTTP 401, code 190, subcode 463: saved access token expired. Live /updates remains empty. Renew Page access through Meta, save privately in Netlify, redeploy and re-test. No successful automatic sync claimed.
+- TypeScript and all 17 tests passed. Safe diagnostics log numeric status/code only, never token, URL or Graph error message.
+- Domain ownership/purchase still unconfirmed. Web3Forms and production Quick Post credentials remain missing; catalogue has categories but no actual product documents. These are not completed integrations.
