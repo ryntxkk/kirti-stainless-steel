@@ -11,7 +11,16 @@ export async function getFacebookUpdates(): Promise<Update[]> {
     url.searchParams.set("fields","id,message,created_time,permalink_url,full_picture,attachments{media_type}");
     url.searchParams.set("limit","100");
     const response=await fetch(url,{headers:{Authorization:"Bearer "+token},next:{revalidate:60},signal:AbortSignal.timeout(8000)});
-    if(!response.ok)return [];
+    if(!response.ok){
+      // Log only numeric diagnostics, never Graph messages, URLs or credentials.
+      const failure = await response.json().catch(() => null);
+      console.warn("Facebook sync failed", {
+        status: response.status,
+        code: typeof failure?.error?.code === "number" ? failure.error.code : undefined,
+        subcode: typeof failure?.error?.error_subcode === "number" ? failure.error.error_subcode : undefined,
+      });
+      return [];
+    }
     const body=await response.json(); if(!Array.isArray(body.data))return [];
     return body.data.flatMap((p: Record<string, any>)=>{
       if(typeof p.id!=="string" || !/^\d+_\d+$/.test(p.id) || typeof p.created_time!=="string" || !Number.isFinite(Date.parse(p.created_time))) return [];
