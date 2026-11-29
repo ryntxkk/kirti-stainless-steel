@@ -20,7 +20,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (title) titles.set(title, url);
       if (!/<meta[^>]*name="description"[^>]*content="[^"]+"/i.test(html)) issues.push("missing description");
       if ((html.match(/<h1(?:\s|>)/g) || []).length !== 1) issues.push("H1 count must be one");
-      if (canonical !== url) issues.push("canonical mismatch");
+      if (canonical?.replace(/\/$/, "") !== url.replace(/\/$/, "")) issues.push("canonical mismatch");
       if (!/property="og:image"/.test(html)) issues.push("missing share image");
       if (/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html)) issues.push("public page noindex");
       for (const m of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(m[1]);

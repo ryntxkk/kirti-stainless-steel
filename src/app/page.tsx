@@ -13,7 +13,7 @@ export const revalidate = 60;
 export async function generateMetadata() {
   const { settings: s } = await getContent();
   return meta(
-    "Stainless Steel in Patna | Kirti Stainless Steel",
+    "Stainless Steel Fabrication & Railings in Patna",
     s.heroDescription,
     "/",
   );

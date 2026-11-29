@@ -7,7 +7,7 @@ import { getContent } from "@/lib/content";
 import { categoryPath } from "@/lib/catalog";
 import { meta } from "@/lib/seo";
 export const revalidate = 60;
-export const metadata = meta("About Kirti Stainless Steel in Patna", "Learn about our stainless steel fabrication, trading and wholesale business, product range and enquiry process in Phulwari Sharif, Patna.", "/about");
+export const metadata = meta("About Our Steel Business in Patna", "Learn about our stainless steel fabrication, trading and wholesale business, product range and enquiry process in Phulwari Sharif, Patna.", "/about");
 export default async function About() {
  const {settings:s,categories}=await getContent();
  const services=[
