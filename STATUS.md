@@ -118,3 +118,13 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Build log confirms Facebook HTTP 401, code 190, subcode 463: saved access token expired. Live /updates remains empty. Renew Page access through Meta, save privately in Netlify, redeploy and re-test. No successful automatic sync claimed.
 - TypeScript and all 17 tests passed. Safe diagnostics log numeric status/code only, never token, URL or Graph error message.
 - Domain ownership/purchase still unconfirmed. Web3Forms and production Quick Post credentials remain missing; catalogue has categories but no actual product documents. These are not completed integrations.
+
+## 29 November 2026 — Facebook live and WhatsApp enquiries
+- Owner renewed the Page token and saved it privately in Netlify. Commit 1902a35 deployed with the renewed environment.
+- Live /updates HTTP 200 with 9 actual Page posts on the first page and pagination (12 pages). Detail /updates/facebook-115935681430626_1151184987909311 returns 200.
+- Browser loaded the Facebook reel iframe, played the video (Pause control visible, time advanced), then paused it. Original-platform fallback link remains available.
+- Latest fetched post is 2026-11-27T14:29:09Z. On 29 November, Home correctly shows All caught up because it only includes the latest 24 hours, maximum 3. Filter boundary and ordering covered by existing tests. No fresh Facebook post was published just for testing.
+- Facebook embed identifies the connected business Page as https://www.facebook.com/kirtistainless . Updated the local default and only siteSettings.facebookUrl in Sanity to that address (HTTP 200).
+- Owner chose WhatsApp enquiries instead of email setup. Live Contact form prepared an encoded message containing name, phone, product, requirement and page URL for 918252499111. No test message was sent; form cleared. Web3Forms setup stopped without creating a form.
+- Domain has NOT been purchased (owner confirmed). Next external step: owner buys kirtistainlesssteel.com and provides registrar name; then configure DNS, HTTPS, canonical site URL and Sanity CORS.
+- Still pending: token lifetime verification / durable credential setup; actual product documents and confirmed specifications; Quick Post production secrets/shared limiter if needed; final custom-domain SEO and measured Lighthouse pass. Do not claim the entire original checklist complete.
