@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Settings } from "./types";
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
@@ -11,12 +12,13 @@ export function meta(
   description: string,
   path: string,
 ): Metadata {
+  const brandedTitle = title.replace(/\s*\|\s*Kirti Stainless Steel\s*$/i, "") + " | Kirti Stainless Steel";
   return {
-    title,
+    title: { absolute: brandedTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
-      title,
+      title: brandedTitle,
       description,
       url: siteUrl + path,
       type: "website",
@@ -26,9 +28,24 @@ export function meta(
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: brandedTitle,
       description,
       images: [siteUrl + "/opengraph-image"],
     },
+  };
+}
+
+export function businessSchema(s: Settings) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": siteUrl + "/#business",
+    name: s.businessName,
+    url: siteUrl,
+    ...(s.phone ? { telephone: s.phone } : {}),
+    ...(s.email ? { email: s.email } : {}),
+    sameAs: [s.facebookUrl, s.instagramUrl].filter(Boolean),
+    ...(s.showShopDetails && s.address ? { address: s.address } : {}),
+    ...(s.showShopDetails && s.mapUrl ? { hasMap: s.mapUrl } : {}),
   };
 }

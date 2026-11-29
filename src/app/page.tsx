@@ -8,7 +8,7 @@ import { RecentUpdates } from "@/components/Updates";
 import { EmptyState, JsonLd } from "@/components/Common";
 import { getContent } from "@/lib/content";
 import { whatsappLink } from "@/lib/catalog";
-import { meta, siteUrl } from "@/lib/seo";
+import { meta, businessSchema } from "@/lib/seo";
 export const revalidate = 60;
 export async function generateMetadata() {
   const { settings: s } = await getContent();
@@ -187,16 +187,7 @@ export default async function Home() {
             </div>
           </div>
         </div>
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: s.businessName,
-            url: siteUrl,
-            ...(s.phone ? { telephone: s.phone } : {}),
-            ...(s.showShopDetails && s.address ? { address: s.address } : {}),
-          }}
-        />
+        <JsonLd data={businessSchema(s)} />
       </main>
     </Shell>
   );

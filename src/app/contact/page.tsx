@@ -4,7 +4,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { Icon } from "@/components/Icons";
 import { getContent } from "@/lib/content";
 import { phoneLink, whatsappLink, externalLink } from "@/lib/catalog";
-import { meta, siteUrl } from "@/lib/seo";
+import { meta, businessSchema } from "@/lib/seo";
 export const revalidate = 60;
 export const metadata = meta(
   "Contact & Get a Quote in Patna",
@@ -120,17 +120,7 @@ export default async function Contact() {
             allowFullScreen
           />
         )}
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: s.businessName,
-            url: siteUrl,
-            ...(s.phone ? { telephone: s.phone } : {}),
-            ...(s.email ? { email: s.email } : {}),
-            ...(s.showShopDetails && s.address ? { address: s.address } : {}),
-          }}
-        />
+        <JsonLd data={businessSchema(s)} />
       </main>
     </Shell>
   );
