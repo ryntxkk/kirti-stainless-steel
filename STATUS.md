@@ -149,3 +149,8 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Submitted sitemap.xml. Initial transient Could not fetch resolved in detail view: Sitemap processed successfully, last read 02/12/2026, 84 discovered pages, 0 videos.
 - Homepage inspection: Discovered - currently not indexed, no crawl yet. Request indexing attempted; Google rejected it with Quota exceeded and instructed retry tomorrow. No successful indexing request or ranking claimed. Sitemap remains successfully submitted.
 - Next: retry homepage indexing after daily quota resets and monitor indexing reports; final custom-domain setup after purchase.
+
+## 2 December 2026 — focused local SEO content
+- Updated homepage H1 and introduction to describe stainless steel and Patna rather than a generic slogan. Updated six priority category descriptions: staircase railing, balcony railing, glass railing, SS glass railing, balusters and master pillars.
+- Applied only matching unchanged CMS fields with revision guards (7 documents); preserved independent edits. Local defaults match CMS. No invented products, stock, grades, prices or performance claims.
+- TypeScript passed. Search Console indexing request remains quota-blocked; domain purchase and confirmed product specifications remain external prerequisites.
