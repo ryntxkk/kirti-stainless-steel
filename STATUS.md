@@ -143,3 +143,9 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Rechecked 84 public sitemap pages: zero SEO audit failures (before latest deployment).
 - Search Console pending URL-prefix property is under mailtokartikmehra@gmail.com. HTML-tag proof matches deployed tag. Final ownership verification requires action-time confirmation under browser access policy; not clicked yet. Sitemap submission and indexing requests remain pending.
 - Custom domain still not confirmed purchased. Current setup targets the existing Netlify URL; migrate SEO settings when domain is connected.
+
+## 2 December 2026 — Search Console verified
+- User explicitly approved verification for mailtokartikmehra@gmail.com. Google confirmed Ownership verified via HTML tag for https://kirti-stainless-steel.netlify.app/.
+- Submitted sitemap.xml. Initial transient Could not fetch resolved in detail view: Sitemap processed successfully, last read 02/12/2026, 84 discovered pages, 0 videos.
+- Homepage inspection: Discovered - currently not indexed, no crawl yet. Request indexing attempted; Google rejected it with Quota exceeded and instructed retry tomorrow. No successful indexing request or ranking claimed. Sitemap remains successfully submitted.
+- Next: retry homepage indexing after daily quota resets and monitor indexing reports; final custom-domain setup after purchase.
