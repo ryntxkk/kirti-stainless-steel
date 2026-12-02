@@ -154,3 +154,7 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Updated homepage H1 and introduction to describe stainless steel and Patna rather than a generic slogan. Updated six priority category descriptions: staircase railing, balcony railing, glass railing, SS glass railing, balusters and master pillars.
 - Applied only matching unchanged CMS fields with revision guards (7 documents); preserved independent edits. Local defaults match CMS. No invented products, stock, grades, prices or performance claims.
 - TypeScript passed. Search Console indexing request remains quota-blocked; domain purchase and confirmed product specifications remain external prerequisites.
+
+## 2 December 2026 — crawler directive correction
+- Removed robots.txt disallows for search and public admin/login shells so crawlers can read their existing noindex directives. API routes remain disallowed; preview/local sites remain fully disallowed. Authentication unchanged.
+- Confirmed live /search, /quick-post and /studio return noindex metadata. TypeScript passed. Source: https://developers.google.com/search/docs/crawling-indexing/block-indexing .

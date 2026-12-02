@@ -6,7 +6,9 @@ export default function robots(): MetadataRoute.Robots {
       ? {
           userAgent: "*",
           allow: "/",
-          disallow: ["/studio", "/quick-post", "/api/", "/search"],
+          // Login/search pages declare noindex. Crawlers must fetch the public
+          // page shell to read that directive; authentication still protects data.
+          disallow: ["/api/"],
         }
       : { userAgent: "*", disallow: "/" },
     sitemap: siteUrl + "/sitemap.xml",
