@@ -137,3 +137,9 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Facebook long-term verification still pending: Meta docs confirm long-lived USER token -> PAGE token flow. Do not claim a short-lived Explorer Page token is permanent. Reference https://developers.facebook.com/documentation/facebook-login/guides/access-tokens/get-long-lived . Need owner to enter token privately in Meta debugger, inspect expiry, extend user token if necessary, then derive Page token and save privately in Netlify. Account/permission changes can invalidate even a Page token without scheduled expiry.
 - Custom domain purchase, DNS/HTTPS, final canonical/CORS and Search Console submission remain deferred until ownership.
 - Final live re-audit after deployment: 84 pages checked, zero failures. Confirmed Home/About updated titles and Home/Contact stable business schema on production.
+
+## 2 December 2026 — Search Console preparation
+- Deployed b3dc3c2: public Google verification meta tag and focused Patna homepage title/description. Live homepage confirms both; TypeScript passed.
+- Rechecked 84 public sitemap pages: zero SEO audit failures (before latest deployment).
+- Search Console pending URL-prefix property is under mailtokartikmehra@gmail.com. HTML-tag proof matches deployed tag. Final ownership verification requires action-time confirmation under browser access policy; not clicked yet. Sitemap submission and indexing requests remain pending.
+- Custom domain still not confirmed purchased. Current setup targets the existing Netlify URL; migrate SEO settings when domain is connected.
