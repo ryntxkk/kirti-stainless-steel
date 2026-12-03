@@ -168,3 +168,11 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Netlify primary domain kirtistainlesssteel.com, www alias redirects to primary. Both show Points to Netlify. HTTPS Check DNS says DNS looks right, Netlify can issue certificate; certificate still pending, TLS probes return ERR_TLS_CERT_ALTNAME_INVALID. Never bypass TLS warnings.
 - Netlify NEXT_PUBLIC_SITE_URL changed to https://kirtistainlesssteel.com for live/versions, confirmed saved. Pushed 13022b0 to trigger rebuild and deploy the tested phone validation/post deduplication fixes.
 - Remaining: verify certificate issuance and live deploy/canonical/sitemap, enable HTTPS redirect if needed, add custom domain Sanity CORS and Search Console property/sitemap. Do not claim custom-domain HTTPS complete yet.
+
+## 3 December 2026 — custom domain launch verified
+- Supersedes pending certificate/CORS/ownership notes above. Netlify reports Secure connection is on with Let's Encrypt and Force HTTPS/HSTS enabled. Public apex HTTPS returned 200; www returned 301 to https://kirtistainlesssteel.com/ without TLS bypass.
+- Sanity CORS saved https://kirtistainlesssteel.com with credentials allowed, after explicit owner approval. Existing local and Netlify origins retained.
+- Deployed b074c30 adding the new domain's public Google HTML verification tag while preserving the old property's tag; TypeScript passed.
+- Google Search Console confirmed Ownership auto verified via HTML tag for https://kirtistainlesssteel.com/ under the approved account. Submitted sitemap.xml: Success, last read 3 December 2026, 84 discovered pages, 0 videos.
+- Ran scripts/check-seo.mjs with TEST_BASE_URL=https://kirtistainlesssteel.com: 84 checked, zero failures.
+- Remaining: monitor indexing (discovery is not indexing/ranking), verify Facebook long-term token status, add owner-confirmed actual product entries/specifications. No first-page ranking guarantee. Domain renews 3 December 2027; review renewal price before then.
