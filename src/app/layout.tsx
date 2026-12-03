@@ -12,7 +12,10 @@ export const metadata: Metadata = {
     "Explore stainless steel railings, balusters, pipes, fittings and fabrication categories in Patna, Bihar.",
   robots: { index: isLive, follow: isLive },
   // Public ownership proof supplied by Google Search Console, not an API secret.
-  verification: { google: "gUFIo5R7-mCZZkuMy2W4CcQ17wQ-QGjAsDFV--Rd4XA" },
+  verification: { google: [
+    "gUFIo5R7-mCZZkuMy2W4CcQ17wQ-QGjAsDFV--Rd4XA",
+    "bcjXTR5KBpWx7nBQjU-NlUTrmsk6VAQocX0kqH9qwtY",
+  ] },
   icons: { icon: "/icon.svg", apple: "/icons/icon-192.png" },
 };
 export const viewport: Viewport = {
