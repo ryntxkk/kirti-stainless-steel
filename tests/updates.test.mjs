@@ -34,3 +34,17 @@ test("Facebook videos/reels use a video player and photos retain post embeds",()
  assert.ok(socialUrl("https://www.facebook.com/shop/posts/123").embed.includes("plugins/post.php"));
  assert.equal(socialUrl("https://fb.watch/abc").embed,null);
 });
+
+test("different query-based Facebook posts are retained while tracking duplicates merge",()=>{
+ const links = [
+  "https://www.facebook.com/watch/?v=123",
+  "https://www.facebook.com/watch/?v=456",
+  "https://www.facebook.com/permalink.php?story_fbid=111&id=99",
+  "https://www.facebook.com/permalink.php?id=99&story_fbid=222",
+  "https://www.facebook.com/photo?fbid=333",
+  "https://www.facebook.com/photo?fbid=444",
+ ];
+ const rows=links.map((link,i)=>({...post(String(i),1000,{link}),publishedAt:new Date(Date.now()-1000-i).toISOString()}));
+ const duplicate={...rows[2],_id:"duplicate",link:"https://www.facebook.com/permalink.php?id=99&story_fbid=111&utm_source=share#fragment"};
+ assert.equal(mergeUpdates(rows,[duplicate]).length,6);
+});

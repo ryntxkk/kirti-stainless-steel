@@ -158,3 +158,7 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 ## 2 December 2026 — crawler directive correction
 - Removed robots.txt disallows for search and public admin/login shells so crawlers can read their existing noindex directives. API routes remain disallowed; preview/local sites remain fully disallowed. Authentication unchanged.
 - Confirmed live /search, /quick-post and /studio return noindex metadata. TypeScript passed. Source: https://developers.google.com/search/docs/crawling-indexing/block-indexing .
+
+## 3 December 2026 — domain purchased and pending verification
+- Owner purchased kirtistainlesssteel.com through Hostinger. Dashboard confirms expiry 3 December 2027 and pending registrant email verification. Nameserver changes unavailable until email verification; owner must follow Hostinger verification email before 9 December 2026. No DNS changes made.
+- Pending error fixes: preserve identity query parameters when deduplicating Facebook updates; escape phone pattern for browser v-mode. 18 tests, TypeScript and 94-route production build passed. Live audit previously blocked by DNS; elevated retry could not run because automatic approval review hit usage limit. Fixes now committed; deployment still pending.

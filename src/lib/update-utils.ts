@@ -24,5 +24,24 @@ export function relativeUpdateTime(date: string, now: number) {
 }
 export function mergeUpdates(...groups: Update[][]) {
   const seen = new Set<string>();
-  return sortedUpdates(groups.flat()).filter(u=>{const key=u.link?.split("?")[0].replace(/\/$/,"") || u._id;if(seen.has(key))return false;seen.add(key);return true;});
+  return sortedUpdates(groups.flat()).filter(u=>{
+    let key = u._id;
+    if (u.link) {
+      try {
+        const url = new URL(u.link);
+        // Query values can identify the post itself (watch?v, story_fbid,
+        // photo?fbid). Remove only tracking, never the entire query string.
+        for (const name of [...url.searchParams.keys()]) {
+          if (/^(utm_.+|fbclid|igsh|mibextid|tracking)$/i.test(name)) url.searchParams.delete(name);
+        }
+        url.hash = "";
+        url.pathname = url.pathname.replace(/\/$/, "") || "/";
+        url.searchParams.sort();
+        key = url.href;
+      } catch { key = u.link; }
+    }
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }

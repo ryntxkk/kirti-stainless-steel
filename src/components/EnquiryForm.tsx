@@ -84,7 +84,7 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
             name="phone"
             type="tel"
             required
-            pattern="[+0-9() -]{7,20}"
+            pattern={"[+0-9\\(\\) \\-]{7,20}"}
             maxLength={20}
             autoComplete="tel"
           />
