@@ -162,3 +162,9 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 ## 3 December 2026 — domain purchased and pending verification
 - Owner purchased kirtistainlesssteel.com through Hostinger. Dashboard confirms expiry 3 December 2027 and pending registrant email verification. Nameserver changes unavailable until email verification; owner must follow Hostinger verification email before 9 December 2026. No DNS changes made.
 - Pending error fixes: preserve identity query parameters when deduplicating Facebook updates; escape phone pattern for browser v-mode. 18 tests, TypeScript and 94-route production build passed. Live audit previously blocked by DNS; elevated retry could not run because automatic approval review hit usage limit. Fixes now committed; deployment still pending.
+
+## 3 December 2026 — custom domain connected
+- Hostinger authenticated by owner; updated only A @ from 2.57.91.91 to 75.2.60.5 (TTL 300) and CNAME www to kirti-stainless-steel.netlify.app (TTL 300). Verified saved values. Existing TXT/MX and nameservers unchanged.
+- Netlify primary domain kirtistainlesssteel.com, www alias redirects to primary. Both show Points to Netlify. HTTPS Check DNS says DNS looks right, Netlify can issue certificate; certificate still pending, TLS probes return ERR_TLS_CERT_ALTNAME_INVALID. Never bypass TLS warnings.
+- Netlify NEXT_PUBLIC_SITE_URL changed to https://kirtistainlesssteel.com for live/versions, confirmed saved. Pushed 13022b0 to trigger rebuild and deploy the tested phone validation/post deduplication fixes.
+- Remaining: verify certificate issuance and live deploy/canonical/sitemap, enable HTTPS redirect if needed, add custom domain Sanity CORS and Search Console property/sitemap. Do not claim custom-domain HTTPS complete yet.
