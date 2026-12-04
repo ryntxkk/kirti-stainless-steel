@@ -181,3 +181,5 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Diagnosed live server Facebook authentication failure: HTTP 401, code 190, subcode 463. All updates were empty, not merely hidden by the Home 24-hour filter.
 - Owner extended the Page credential. Owner screenshot confirms Type Page, correct Page 115935681430626, Expires Never, Valid True. No scheduled expiry does not prevent later revocation or permission-related invalidation.
 - Owner reports saving the renewed token in Netlify Live app and Versions. No credentials recorded here. Rebuilding production to apply environment changes; live verification pending.
+- Post-rebuild verification succeeded on custom domain: /updates HTTP 200, nine Facebook cards on page 1 and pagination through 12 pages. Live browser confirms newest fetched posts dated 27 November 2026, including a railing reel thumbnail and Facebook fallback links.
+- Home still correctly shows no posts in its 24-hour window: latest fetched post is older than 24 hours as of 4 December. Fresh-post arrival and embedded playback were not tested in this renewal check. No token values logged or committed.
