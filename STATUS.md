@@ -176,3 +176,8 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Google Search Console confirmed Ownership auto verified via HTML tag for https://kirtistainlesssteel.com/ under the approved account. Submitted sitemap.xml: Success, last read 3 December 2026, 84 discovered pages, 0 videos.
 - Ran scripts/check-seo.mjs with TEST_BASE_URL=https://kirtistainlesssteel.com: 84 checked, zero failures.
 - Remaining: monitor indexing (discovery is not indexing/ranking), verify Facebook long-term token status, add owner-confirmed actual product entries/specifications. No first-page ranking guarantee. Domain renews 3 December 2027; review renewal price before then.
+
+## 4 December 2026 — Facebook credential renewal
+- Diagnosed live server Facebook authentication failure: HTTP 401, code 190, subcode 463. All updates were empty, not merely hidden by the Home 24-hour filter.
+- Owner extended the Page credential. Owner screenshot confirms Type Page, correct Page 115935681430626, Expires Never, Valid True. No scheduled expiry does not prevent later revocation or permission-related invalidation.
+- Owner reports saving the renewed token in Netlify Live app and Versions. No credentials recorded here. Rebuilding production to apply environment changes; live verification pending.
