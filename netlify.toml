@@ -9,6 +9,19 @@ NEXT_TELEMETRY_DISABLED = "1"
 # Netlify automatically applies its Next.js runtime.
 # Do not use static export: Studio, API routes and ISR need the runtime.
 
+# Consolidate the old public hostname onto the business domain.
+[[redirects]]
+from = "https://kirti-stainless-steel.netlify.app/*"
+to = "https://kirtistainlesssteel.com/:splat"
+status = 301
+force = true
+
+[[redirects]]
+from = "http://kirti-stainless-steel.netlify.app/*"
+to = "https://kirtistainlesssteel.com/:splat"
+status = 301
+force = true
+
 # Netlify serves public assets directly, outside Next.js header handling.
 [[headers]]
 for = "/quick-post/sw.js"

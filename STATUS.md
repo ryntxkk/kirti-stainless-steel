@@ -183,3 +183,8 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Owner reports saving the renewed token in Netlify Live app and Versions. No credentials recorded here. Rebuilding production to apply environment changes; live verification pending.
 - Post-rebuild verification succeeded on custom domain: /updates HTTP 200, nine Facebook cards on page 1 and pagination through 12 pages. Live browser confirms newest fetched posts dated 27 November 2026, including a railing reel thumbnail and Facebook fallback links.
 - Home still correctly shows no posts in its 24-hour window: latest fetched post is older than 24 hours as of 4 December. Fresh-post arrival and embedded playback were not tested in this renewal check. No token values logged or committed.
+
+## 4 December 2026 — primary domain consolidation
+- Added forced 301 rules for HTTP/HTTPS kirti-stainless-steel.netlify.app to the matching path on https://kirtistainlesssteel.com. Preview deployment hostnames are not matched. Live redirect validation pending deployment.
+- Netlify Manage UI confirms Powered by Netlify badge toggle is checked and disabled on current Free plan, with Upgrade to unlock. No paid upgrade or workaround applied; badge removal remains blocked by plan restriction.
+- Facebook listings restored; Home intentionally retains maximum 3 posts from the last 24 hours. No new public Page post has been tested yet.
