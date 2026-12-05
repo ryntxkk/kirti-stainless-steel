@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { recentUpdates, relativeUpdateTime, shortUpdateTitle } from "@/lib/update-utils";
 import Link from "@/components/Link";
-import Image from "next/image";
+import { ProductGallery } from "./ProductGallery";
 import type { Update, Settings } from "@/lib/types";
 import { phoneLink, whatsappLink } from "@/lib/catalog";
 import { Icon } from "./Icons";
@@ -20,14 +20,7 @@ export function UpdateCard({
   return (
     <article className="update-card">
       {u.image?.url && (
-        <div className="update-photo">
-          <Image
-            src={u.image.url}
-            alt={u.image.alt}
-            fill
-            sizes="(max-width:600px) 90vw, 400px"
-          />
-        </div>
+        <ProductGallery images={[u.image]} sizes="(max-width:600px) 90vw, 400px" />
       )}
       <time className="update-date" dateTime={u.publishedAt}>
         {now ? relativeUpdateTime(u.publishedAt, now) : new Intl.DateTimeFormat("en-IN", {
@@ -40,7 +33,7 @@ export function UpdateCard({
       <h3>
         <Link href={"/updates/" + u.slug}>{shortUpdateTitle(u.title)}</Link>
       </h3>
-      {u.caption && !compact && <p>{u.caption}</p>}
+      
       {u.link &&
         (compact ? (
           <Link className="text-link" href={"/updates/" + u.slug}>

@@ -24,7 +24,8 @@ export default async function Updates({
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const { updates } = await getContent();
+  const { updates: allUpdates } = await getContent();
+  const updates = allUpdates.filter(u => !u._id.startsWith("facebook-") || (Boolean(u.image?.url || u.mediaType === "video") && !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title+" "+(u.caption || "")))).slice(0,6);
   const { page } = await searchParams;
   const n = page ? Number(page) : 1;
   const pages = Math.max(1, Math.ceil(updates.length / 9));
@@ -35,8 +36,8 @@ export default async function Updates({
         <Breadcrumbs items={[{ label: "Updates" }]} />
         <PageHeading
           eyebrow="FROM OUR SHOP"
-          title="Something new. Something in the making."
-          description="New arrivals, workshop moments and the details we’re working on."
+          title="Latest from Kirti"
+          description="Recent photos and videos from our shop. Tap a photo to enlarge it."
         />
         {updates.length ? (
           <>
@@ -45,7 +46,7 @@ export default async function Updates({
                 <UpdateCard key={u._id} update={u} />
               ))}
             </div>
-            <nav className="pagination" aria-label="Updates pages">
+            {pages > 1 && <nav className="pagination" aria-label="Updates pages">
               {n > 1 && (
                 <Link
                   className="button outline"
@@ -65,7 +66,7 @@ export default async function Updates({
                   Older →
                 </Link>
               )}
-            </nav>
+            </nav>}
           </>
         ) : (
           <EmptyState

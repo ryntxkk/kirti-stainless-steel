@@ -29,7 +29,7 @@ export async function getFacebookUpdates(): Promise<Update[]> {
       try {const picture=new URL(p.full_picture);if(picture.protocol==="https:" && picture.hostname.endsWith(".fbcdn.net")) image={url:picture.href,alt:title};}catch{}
       let link="https://www.facebook.com/"+p.id;
       try {const u=new URL(p.permalink_url);if(u.protocol==="https:" && ["facebook.com","www.facebook.com"].includes(u.hostname))link=u.href;}catch{}
-      return [{_id:"facebook-"+p.id,slug:"facebook-"+p.id,title,caption:typeof p.message==="string"?p.message.slice(0,1500):undefined,link,image,publishedAt:new Date(p.created_time).toISOString(),mediaType:p.attachments?.data?.[0]?.media_type==="video"?"video":"post"} satisfies Update];
+      return [{_id:"facebook-"+p.id,slug:"facebook-"+p.id,title,caption:typeof p.message==="string"?p.message.slice(0,1500):undefined,link,image,publishedAt:new Date(p.created_time).toISOString(),mediaType:(p.attachments?.data?.[0]?.media_type?.toLowerCase()==="video" || /\/(reel|videos|watch)[/?]/.test(link))?"video":"post"} satisfies Update];
     });
   } catch { return []; }
 }

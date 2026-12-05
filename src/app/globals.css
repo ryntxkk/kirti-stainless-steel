@@ -1715,3 +1715,5 @@ footer .footer-grid > div > a:not(.footer-brand) {
 /* Defer below-fold card layout while retaining accessible HTML. */
 .category-card { content-visibility: auto; contain-intrinsic-size: auto 290px; }
 @media (max-width: 560px) { .category-card { contain-intrinsic-size: auto 330px; } }
+
+.updates-list .gallery-strip,.update-card .gallery-strip{height:240px}.update-card .gallery-strip img{object-fit:contain}.update-card{min-width:0}.update-card .embed-shell iframe{height:min(480px,65dvh)}

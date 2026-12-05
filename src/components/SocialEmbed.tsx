@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { socialUrl } from "@/lib/social";
 export function SocialEmbed({
   url,
@@ -11,6 +11,11 @@ export function SocialEmbed({
   video?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    const stop = () => setLoaded(false);
+    window.addEventListener("open-social-player", stop);
+    return () => window.removeEventListener("open-social-player", stop);
+  }, []);
   const s = socialUrl(url, true);
   if (!s) return null;
   const embed =
@@ -43,9 +48,9 @@ export function SocialEmbed({
             </p>
             <button
               className="button small outline"
-              onClick={() => setLoaded(true)}
+              onClick={() => { window.dispatchEvent(new Event("open-social-player")); setLoaded(true); }}
             >
-              Load {s.platform} {page ? "page" : "post"}
+              Open {s.platform} {page ? "page" : video ? "video" : "post"}
             </button>
           </>
         ))}
@@ -57,6 +62,7 @@ export function SocialEmbed({
       >
         View on {s.platform} ↗
       </a>
+      {loaded && <button className="button small outline" onClick={() => setLoaded(false)}>Close player</button>}
       {loaded && <p>If the post is unavailable here, use the link above.</p>}
     </div>
   );
