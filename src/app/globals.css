@@ -1717,3 +1717,5 @@ footer .footer-grid > div > a:not(.footer-brand) {
 @media (max-width: 560px) { .category-card { contain-intrinsic-size: auto 330px; } }
 
 .updates-list .gallery-strip,.update-card .gallery-strip{height:240px}.update-card .gallery-strip img{object-fit:contain}.update-card{min-width:0}.update-card .embed-shell iframe{height:min(480px,65dvh)}
+
+.update-card .gallery-strip{overflow:hidden}.update-card .gallery-strip button{min-width:0;width:100%;aspect-ratio:auto}.update-card .embed-shell{overflow-wrap:anywhere}.update-card .embed-shell > .text-link{margin-bottom:12px}

@@ -30,6 +30,8 @@ export function SocialEmbed({
         : s.embed;
   return (
     <div className={"embed-shell"+(s.platform === "YouTube" ? " youtube-embed" : "")}>
+      <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">Open on {s.platform} ↗</a>
+      {loaded && <p role="status">Player blank? Use the link above to watch on {s.platform}.</p>}
       {embed &&
         (loaded ? (
           <iframe
