@@ -25,7 +25,7 @@ export default async function Updates({
   searchParams: Promise<{ page?: string }>;
 }) {
   const { updates: allUpdates } = await getContent();
-  const updates = allUpdates.filter(u => !u._id.startsWith("facebook-") || (Boolean(u.image?.url || u.mediaType === "video") && !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title+" "+(u.caption || "")))).slice(0,6);
+  const updates = allUpdates.filter(u => !u._id.startsWith("facebook-") || (Boolean(u.image?.url || u.mediaType === "video") && u.title !== "Latest from our shop" && !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title+" "+(u.caption || "")))).slice(0,6);
   const { page } = await searchParams;
   const n = page ? Number(page) : 1;
   const pages = Math.max(1, Math.ceil(updates.length / 9));
