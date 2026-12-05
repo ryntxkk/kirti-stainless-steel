@@ -1,36 +1,27 @@
-import { visibleShopUpdates } from "@/lib/update-utils";
 import Link from "@/components/Link";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs, EmptyState } from "@/components/Common";
 import { UpdateCard } from "@/components/Updates";
 import { getContent } from "@/lib/content";
 import { meta } from "@/lib/seo";
+import { visibleShopUpdates } from "@/lib/update-utils";
+
 export const revalidate = 60;
-export async function generateMetadata({
-  searchParams,
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
-  const { page } = await searchParams;
-  const n = Math.max(1, Number(page) || 1);
-  return meta(
-    "Shop Updates" + (n > 1 ? " — Page " + n : ""),
-    "The latest posts, arrivals and everyday updates from Kirti Stainless Steel, Patna.",
-    "/updates" + (n > 1 ? "?page=" + n : ""),
-  );
-}
+export const metadata = meta(
+  "Shop Updates",
+  "See recent photos and videos from Kirti Stainless Steel, Patna.",
+  "/updates",
+);
+
 export default async function Updates({
   searchParams,
 }: {
   searchParams: Promise<{ page?: string }>;
 }) {
-  const { updates: allUpdates } = await getContent();
-  const updates = visibleShopUpdates(allUpdates).slice(0,6);
-  const { page } = await searchParams;
-  const n = page ? Number(page) : 1;
-  const pages = Math.max(1, Math.ceil(updates.length / 9));
-  if (!Number.isInteger(n) || n < 1 || n > pages) notFound();
+  if ((await searchParams).page !== undefined) permanentRedirect("/updates");
+  const { updates, settings } = await getContent();
+  const latest = visibleShopUpdates(updates).slice(0, 6);
   return (
     <Shell>
       <main id="main" className="container page-content">
@@ -38,43 +29,19 @@ export default async function Updates({
         <PageHeading
           eyebrow="FROM OUR SHOP"
           title="Latest from Kirti"
-          description="Recent photos and videos from our shop. Tap a photo to enlarge it."
+          description="Recent photos and videos from our shop."
         />
-        {updates.length ? (
-          <>
-            <div className="category-grid three">
-              {updates.slice((n - 1) * 9, n * 9).map((u) => (
-                <UpdateCard key={u._id} update={u} />
-              ))}
-            </div>
-            {pages > 1 && <nav className="pagination" aria-label="Updates pages">
-              {n > 1 && (
-                <Link
-                  className="button outline"
-                  href={"/updates?page=" + (n - 1)}
-                >
-                  ← Newer
-                </Link>
-              )}
-              <span>
-                Page {n} of {pages}
-              </span>
-              {n < pages && (
-                <Link
-                  className="button outline"
-                  href={"/updates?page=" + (n + 1)}
-                >
-                  Older →
-                </Link>
-              )}
-            </nav>}
-          </>
+        {latest.length ? (
+          <div className="category-grid three">
+            {latest.map(update => <UpdateCard key={update._id} update={update} />)}
+          </div>
         ) : (
-          <EmptyState
-            title="Our first updates are on the way."
-            text="You’ll find new arrivals and shop updates here as they are shared."
-          />
+          <EmptyState title="Fresh updates are on the way." text="Check back for new photos and videos from our shop." />
         )}
+        <div className="updates-footer">
+          {settings.facebookUrl && <a className="button outline" href={settings.facebookUrl} target="_blank" rel="noopener noreferrer">More on Facebook ↗</a>}
+          <Link className="text-link" href="/gallery#work-videos">Watch shop video previews</Link>
+        </div>
       </main>
     </Shell>
   );

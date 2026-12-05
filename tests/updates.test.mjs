@@ -29,8 +29,13 @@ test("duplicate link shares merge into a single update",()=>{
  assert.equal(mergeUpdates([a],[b]).length,1);
 });
 test("Facebook videos/reels use a video player and photos retain post embeds",()=>{
- for(const url of ["https://www.facebook.com/shop/videos/123/","https://www.facebook.com/reel/123/","https://www.facebook.com/watch/?v=123"])
- assert.ok(socialUrl(url).embed.includes("plugins/video.php"));
+ for(const url of ["https://www.facebook.com/shop/videos/123/","https://www.facebook.com/reel/123/","https://www.facebook.com/watch?v=123","https://www.facebook.com/video.php?v=123"]) {
+  const social = socialUrl(url);
+  const embed = new URL(social.embed);
+  assert.equal(embed.pathname, "/plugins/video.php");
+  assert.equal(embed.searchParams.get("href"), "https://www.facebook.com/video.php?v=123");
+  assert.equal(social.url, url);
+ }
  assert.ok(socialUrl("https://www.facebook.com/shop/posts/123").embed.includes("plugins/post.php"));
  assert.equal(socialUrl("https://fb.watch/abc").embed,null);
 });

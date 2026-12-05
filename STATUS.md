@@ -193,3 +193,8 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Updates showcase limited to six media posts; automated follower and untitled Facebook imports hidden, originals preserved. Same filter now applies to Home (24 hours / max three unchanged).
 - Photo enlargement and single active embed checked live; Facebook iframe remained blank in in-app browser. Direct fallback stays visible above player. Playback remains unverified; no claim of resolution.
 - Removed preview overflow and duplicate social links. Click-triggered embeds request eagerly. Typecheck, 19 tests, production build pass.
+
+## Updates player and launch follow-up
+- Moved embeds into a responsive, click-to-open dialog and retained the original player links. Meta's public endpoint returned playback markup for both current reels; browser playback still needs verification after deployment.
+- Retired old Updates pagination with permanent redirects. Hidden Facebook imports are omitted from the sitemap and their original details remain accessible with noindex.
+- Typecheck, 19 tests and the production build passed. Prior live audit covered 84 primary routes without SEO validation errors.

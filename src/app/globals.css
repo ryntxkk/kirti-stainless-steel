@@ -1716,6 +1716,67 @@ footer .footer-grid > div > a:not(.footer-brand) {
 .category-card { content-visibility: auto; contain-intrinsic-size: auto 290px; }
 @media (max-width: 560px) { .category-card { contain-intrinsic-size: auto 330px; } }
 
-.updates-list .gallery-strip,.update-card .gallery-strip{height:240px}.update-card .gallery-strip img{object-fit:contain}.update-card{min-width:0}.update-card .embed-shell iframe{height:min(480px,65dvh)}
+.update-card { min-width: 0; }
+.update-card .gallery-strip { height: 240px; overflow: hidden; }
+.update-card .gallery-strip button { min-width: 0; width: 100%; aspect-ratio: auto; }
 
-.update-card .gallery-strip{overflow:hidden}.update-card .gallery-strip button{min-width:0;width:100%;aspect-ratio:auto}.update-card .embed-shell{overflow-wrap:anywhere}.update-card .embed-shell > .text-link{margin-bottom:12px}
+.update-video-cover {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #edf0f5;
+}
+.update-video-cover img { object-fit: contain; }
+.update-video-cover span {
+  position: absolute;
+  inset: auto auto 10px 10px;
+  border-radius: 100px;
+  padding: 8px 12px;
+  background: #172b49;
+  color: white;
+  font-size: 13px;
+}
+.social-actions, .updates-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.social-actions { margin: 8px 0; }
+.social-actions > a { min-height: 44px; display: inline-flex; align-items: center; }
+.updates-footer { margin-top: 24px; gap: 16px; }
+.update-caption { white-space: pre-line; overflow-wrap: anywhere; }
+.social-dialog {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  width: min(600px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+}
+.social-dialog::backdrop { background: #101929db; }
+.social-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.social-dialog button { flex-shrink: 0; min-height: 44px; }
+.social-player iframe {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  height: min(56dvh, 420px);
+  border: none;
+}
+.social-reel iframe {
+  height: auto;
+  aspect-ratio: 9 / 16;
+}
+html:has(.social-dialog[open]) { overflow: hidden; }

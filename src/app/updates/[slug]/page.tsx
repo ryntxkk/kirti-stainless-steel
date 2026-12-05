@@ -3,6 +3,7 @@ import { Shell } from "@/components/Shell";
 import { Breadcrumbs } from "@/components/Common";
 import { UpdateCard } from "@/components/Updates";
 import { getContent } from "@/lib/content";
+import { visibleShopUpdates } from "@/lib/update-utils";
 import { meta } from "@/lib/seo";
 export const revalidate = 60;
 export async function generateStaticParams() {
@@ -15,13 +16,11 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const u = (await getContent()).updates.find((u) => u.slug === slug);
-  return u
-    ? meta(
-        u.title,
-        u.caption?.slice(0, 160) || "Latest update from Kirti Stainless Steel.",
-        "/updates/" + slug,
-      )
-    : { title: "Update not found" };
+  if (!u) return { title: "Update not found" };
+  return {
+    ...meta(u.title, u.caption?.slice(0, 160) || "Latest update from Kirti Stainless Steel.", "/updates/" + slug),
+    ...(visibleShopUpdates([u]).length === 0 && { robots: { index: false, follow: true } }),
+  };
 }
 export default async function UpdatePage({
   params,
@@ -42,7 +41,7 @@ export default async function UpdatePage({
           <h1>{u.title}</h1>
         </div>
         <div className="prose">
-          <UpdateCard update={u} />
+          <UpdateCard update={u} detail />
         </div>
       </main>
     </Shell>

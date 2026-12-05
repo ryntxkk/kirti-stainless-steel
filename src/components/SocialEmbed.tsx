@@ -1,63 +1,86 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import type { Photo } from "@/lib/types";
 import { socialUrl } from "@/lib/social";
+
 export function SocialEmbed({
   url,
-  page = false,
   video = false,
+  poster,
+  title,
 }: {
   url: string;
-  page?: boolean;
   video?: boolean;
+  poster?: Photo;
+  title?: string;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    const stop = () => setLoaded(false);
-    window.addEventListener("open-social-player", stop);
-    return () => window.removeEventListener("open-social-player", stop);
-  }, []);
-  const s = socialUrl(url, true);
-  if (!s) return null;
-  const embed =
-    page &&
-    s.platform === "Facebook" &&
-    new URL(s.url).hostname.endsWith("facebook.com")
-      ? "https://www.facebook.com/plugins/page.php?href=" +
-        encodeURIComponent(s.url) +
-        "&tabs=timeline&width=340&height=450&small_header=true"
-      : video && s.platform === "Facebook" && s.embed
-        ? "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(s.url)+"&show_text=false&autoplay=false"
-        : s.embed;
-  return (
-    <div className={"embed-shell"+(s.platform === "YouTube" ? " youtube-embed" : "")}>
-      <a className="text-link" href={s.url} target="_blank" rel="noopener noreferrer">Open on {s.platform} ↗</a>
-      {loaded && <p role="status">Player blank? Use the link above to watch on {s.platform}.</p>}
-      {embed &&
-        (loaded ? (
-          <iframe
-            src={embed}
-            loading="eager"
-            title={s.platform + " " + (page ? "Page updates" : "post")}
-            allow="encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        ) : (
-          <>
-            <p>
-              Load this {s.platform} post to view it here. This connects to{" "}
-              {s.platform} and may use cookies.
-            </p>
-            <button
-              className="button small outline"
-              onClick={() => { window.dispatchEvent(new Event("open-social-player")); setLoaded(true); }}
-            >
-              Open {s.platform} {page ? "page" : video ? "video" : "post"}
-            </button>
-          </>
-        ))}
-      {loaded && <button className="button small outline" onClick={() => setLoaded(false)}>Close player</button>}
+  const dialog = useRef<HTMLDialogElement>(null);
+  const player = useRef<HTMLDivElement>(null);
+  const [playerWidth, setPlayerWidth] = useState<number | null>(null);
+  const social = socialUrl(url, true);
+  if (!social) return null;
 
-    </div>
+  const { platform, embed } = social;
+  const isVideo = video || platform === "YouTube" || !!embed?.includes("/plugins/video.php");
+  const isReel = /\/reel\//.test(new URL(social.url).pathname);
+  const iframeUrl = embed && new URL(embed);
+  if (iframeUrl && playerWidth && platform === "Facebook") iframeUrl.searchParams.set("width", String(playerWidth));
+  const label = isVideo ? "Watch video" : "View post";
+  const original = <a className="text-link" href={social.url} target="_blank" rel="noopener noreferrer">
+    {isVideo ? "Watch" : "Open"} on {platform} ↗
+  </a>;
+  const cover = poster?.url && <Image src={poster.url} alt="" fill sizes="(max-width:600px) 90vw, 400px" />;
+  const buttonLabel = title ? label + ": " + title : label;
+
+  return (
+    <>
+      {cover && (embed ? (
+        <button className="update-video-cover" type="button" aria-label={buttonLabel} onClick={show}>
+          {cover}<span>▶ {label}</span>
+        </button>
+      ) : (
+        <a className="update-video-cover" aria-label={buttonLabel + " on " + platform} href={social.url} target="_blank" rel="noopener noreferrer">
+          {cover}<span>▶ Watch on {platform}</span>
+        </a>
+      ))}
+      <div className="social-actions">
+        {embed && !cover && <button className="button small outline" type="button" onClick={show}>{label}</button>}
+        {original}
+      </div>
+      {embed && <dialog
+        className="social-dialog"
+        ref={dialog}
+        aria-label={title || platform + (isVideo ? " video" : " post")}
+        onClose={() => setPlayerWidth(null)}
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+      >
+        <div className="social-dialog-heading">
+          <strong>{title || label}</strong>
+          <button className="button small outline" type="button" onClick={() => dialog.current?.close()}>Close ×</button>
+        </div>
+        <div className="social-actions">{original}</div>
+        <p className="form-note">If this {isVideo ? "video" : "post"} is unavailable here, open it on {platform}.</p>
+        <div ref={player} className={"social-player" + (isReel ? " social-reel" : "")}>
+        {playerWidth && iframeUrl && <iframe
+          src={iframeUrl.href}
+          style={platform === "Facebook" ? { width: playerWidth } : undefined}
+          title={platform + (isVideo ? " video player" : " post")}
+          allow="encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />}
+        </div>
+      </dialog>}
+    </>
   );
+
+  function show() {
+    dialog.current?.showModal();
+    const available = player.current?.clientWidth || 500;
+    const reelWidth = Math.max(220, Math.floor(window.innerHeight * 0.72 * 9 / 16));
+    setPlayerWidth(Math.min(available, isReel ? reelWidth : 500));
+  }
 }

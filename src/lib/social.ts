@@ -38,16 +38,26 @@ export function socialUrl(
           : null,
       };
     }
-    if (fb)
+    if (fb) {
+      const videoPath = u.pathname.match(/\/(?:videos|reel)\/(\d+)\/?$/);
+      const queryVideo = /^\/(?:watch\/?|video\.php)$/.test(u.pathname)
+        ? u.searchParams.get("v")
+        : null;
+      const videoId = videoPath?.[1] || (/^\d+$/.test(queryVideo || "") ? queryVideo : null);
+      const video = !!videoId || /\/(?:videos|reel)\//.test(u.pathname) || /^\/watch\/?$/.test(u.pathname);
+      // Use Meta's canonical video permalink inside the plugin. Keep the
+      // original URL as the external destination for Facebook and app links.
+      const target = videoId ? "https://www.facebook.com/video.php?v=" + videoId : u.href;
+      const embed = new URL("https://www.facebook.com/plugins/" + (video ? "video.php" : "post.php"));
+      embed.searchParams.set("href", target);
+      embed.searchParams.set("show_text", String(!video));
+      embed.searchParams.set("width", "500");
       return {
         url: u.href,
         platform: "Facebook",
-        embed: ["fb.watch", "fb.com"].includes(host)
-          ? null
-          : "https://www.facebook.com/plugins/" + (/\/(?:videos|reel)\//.test(u.pathname) || u.pathname === "/watch/" ? "video.php" : "post.php") + "?href=" +
-            encodeURIComponent(u.href) +
-            "&show_text=true&width=500",
+        embed: ["fb.watch", "fb.com"].includes(host) ? null : embed.href,
       };
+    }
     const id =
       host === "youtu.be"
         ? u.pathname.slice(1)

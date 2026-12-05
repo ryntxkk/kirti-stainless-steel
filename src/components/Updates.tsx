@@ -8,20 +8,27 @@ import type { Update, Settings } from "@/lib/types";
 import { phoneLink, whatsappLink } from "@/lib/catalog";
 import { Icon } from "./Icons";
 import { SocialEmbed } from "./SocialEmbed";
+import { socialUrl } from "@/lib/social";
 export function UpdateCard({
   update: u,
   compact = false,
   now,
+  detail = false,
 }: {
   update: Update;
   compact?: boolean;
   now?: number;
+  detail?: boolean;
 }) {
+  const social = u.link && socialUrl(u.link, true);
+  const video = u.mediaType === "video" || (social && (social.platform === "YouTube" || social.embed?.includes("/plugins/video.php")));
+  const showVideo = !compact && !!video && !!social;
   return (
     <article className="update-card">
-      {u.image?.url && (
+      {!showVideo && u.image?.url && (
         <ProductGallery images={[u.image]} sizes="(max-width:600px) 90vw, 400px" />
       )}
+      {showVideo && social && <SocialEmbed url={social.url} video poster={u.image} title={u.title} />}
       <time className="update-date" dateTime={u.publishedAt}>
         {now ? relativeUpdateTime(u.publishedAt, now) : new Intl.DateTimeFormat("en-IN", {
           day: "numeric",
@@ -30,18 +37,16 @@ export function UpdateCard({
           timeZone: "Asia/Kolkata",
         }).format(new Date(u.publishedAt))}
       </time>
-      <h3>
-        <Link href={"/updates/" + u.slug}>{shortUpdateTitle(u.title)}</Link>
-      </h3>
-      
-      {u.link &&
-        (compact ? (
-          <Link className="text-link" href={"/updates/" + u.slug}>
-            View update <Icon name="arrow" size={16} />
-          </Link>
-        ) : (
-          <SocialEmbed url={u.link} video={u.mediaType === "video"} />
-        ))}
+      {!detail && <h3><Link href={"/updates/" + u.slug}>{shortUpdateTitle(u.title)}</Link></h3>}
+      {detail && u.caption && <p className="update-caption">{u.caption}</p>}
+      {compact && <Link className="text-link" href={"/updates/" + u.slug}>
+        View update <Icon name="arrow" size={16} />
+      </Link>}
+      {!compact && !showVideo && social && (
+        u.image?.url
+          ? <a className="text-link" href={social.url} target="_blank" rel="noopener noreferrer">Original on {social.platform} ↗</a>
+          : <SocialEmbed url={social.url} title={u.title} />
+      )}
     </article>
   );
 }

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getContent } from "@/lib/content";
 import { categoryPath, productPath } from "@/lib/catalog";
+import { visibleShopUpdates } from "@/lib/update-utils";
 import { siteUrl } from "@/lib/seo";
 export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -30,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...updates.map((u) => ({
+    ...visibleShopUpdates(updates).map((u) => ({
       url: siteUrl + "/updates/" + u.slug,
       lastModified: new Date(u.publishedAt),
       changeFrequency: "monthly" as const,
