@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {recentUpdates, sortedUpdates, shortUpdateTitle, relativeUpdateTime, mergeUpdates} from "../src/lib/update-utils.ts";
+import {visibleShopUpdates, recentUpdates, sortedUpdates, shortUpdateTitle, relativeUpdateTime, mergeUpdates} from "../src/lib/update-utils.ts";
 import {socialUrl} from "../src/lib/social.ts";
 const now=Date.parse("2026-11-20T12:00:00Z");
 const post=(id,age,extra={})=>({_id:id,slug:id,title:id,publishedAt:new Date(now-age).toISOString(),...extra});
@@ -47,4 +47,11 @@ test("different query-based Facebook posts are retained while tracking duplicate
  const rows=links.map((link,i)=>({...post(String(i),1000,{link}),publishedAt:new Date(Date.now()-1000-i).toISOString()}));
  const duplicate={...rows[2],_id:"duplicate",link:"https://www.facebook.com/permalink.php?id=99&story_fbid=111&utm_source=share#fragment"};
  assert.equal(mergeUpdates(rows,[duplicate]).length,6);
+});
+
+test("showcase excludes automated and untitled Facebook imports while keeping editorial posts",()=>{
+ const media={image:{url:"/photo.webp",alt:"Railing"}};
+ const rows=[post("facebook-a",1,{...media,title:"Latest from our shop"}),post("facebook-b",2,{...media,title:"Welcome newest followers"}),post("facebook-c",3,{...media,title:"Glass railing"}),post("editorial",4,{title:"Opening hours"})];
+ assert.deepEqual(visibleShopUpdates(rows).map(u=>u._id),["facebook-c","editorial"]);
+ assert.equal(rows.length,4);
 });

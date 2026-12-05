@@ -45,3 +45,7 @@ export function mergeUpdates(...groups: Update[][]) {
     return true;
   });
 }
+
+export function visibleShopUpdates(updates: Update[]) {
+  return updates.filter(u => !u._id.startsWith("facebook-") || (Boolean(u.image?.url || u.mediaType === "video") && u.title !== "Latest from our shop" && !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title+" "+(u.caption || ""))));
+}

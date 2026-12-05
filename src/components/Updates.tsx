@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { recentUpdates, relativeUpdateTime, shortUpdateTitle } from "@/lib/update-utils";
+import { visibleShopUpdates, recentUpdates, relativeUpdateTime, shortUpdateTitle } from "@/lib/update-utils";
 import Link from "@/components/Link";
 import { ProductGallery } from "./ProductGallery";
 import type { Update, Settings } from "@/lib/types";
@@ -65,7 +65,7 @@ export function RecentUpdates({
     document.addEventListener("visibilitychange", refresh);
     return () => {clearInterval(timer);clearInterval(reload);document.removeEventListener("visibilitychange",refresh);};
   }, [router]);
-  const recent = recentUpdates(updates, now);
+  const recent = recentUpdates(visibleShopUpdates(updates), now);
   return (
     <aside className="home-sidebar" aria-label="Recent updates and contact">
       <div className="sidebar-box">

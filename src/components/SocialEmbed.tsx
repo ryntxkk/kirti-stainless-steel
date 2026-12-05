@@ -36,7 +36,7 @@ export function SocialEmbed({
         (loaded ? (
           <iframe
             src={embed}
-            loading="lazy"
+            loading="eager"
             title={s.platform + " " + (page ? "Page updates" : "post")}
             allow="encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
@@ -56,16 +56,8 @@ export function SocialEmbed({
             </button>
           </>
         ))}
-      <a
-        className="text-link"
-        href={s.url}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View on {s.platform} ↗
-      </a>
       {loaded && <button className="button small outline" onClick={() => setLoaded(false)}>Close player</button>}
-      {loaded && <p>If the post is unavailable here, use the link above.</p>}
+
     </div>
   );
 }

@@ -188,3 +188,8 @@ Owner's Graph Explorer /me/accounts returned managed Page Kirti Stainless Steel 
 - Added forced 301 rules for HTTP/HTTPS kirti-stainless-steel.netlify.app to the matching path on https://kirtistainlesssteel.com. Preview deployment hostnames are not matched. Live redirect validation pending deployment.
 - Netlify Manage UI confirms Powered by Netlify badge toggle is checked and disabled on current Free plan, with Upgrade to unlock. No paid upgrade or workaround applied; badge removal remains blocked by plan restriction.
 - Facebook listings restored; Home intentionally retains maximum 3 posts from the last 24 hours. No new public Page post has been tested yet.
+
+## 5 December 2026 - Updates cleanup
+- Updates showcase limited to six media posts; automated follower and untitled Facebook imports hidden, originals preserved. Same filter now applies to Home (24 hours / max three unchanged).
+- Photo enlargement and single active embed checked live; Facebook iframe remained blank in in-app browser. Direct fallback stays visible above player. Playback remains unverified; no claim of resolution.
+- Removed preview overflow and duplicate social links. Click-triggered embeds request eagerly. Typecheck, 19 tests, production build pass.
