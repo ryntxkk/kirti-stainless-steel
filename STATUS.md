@@ -1,7 +1,14 @@
 # Kirti Stainless Steel — status
-Updated 20 November 2026.
+Updated 18 December 2026.
 
-The dated entry below supersedes older implementation notes.
+## 18 December 2026 — maintenance and outage
+- The production domain, www and the Netlify hostname returned HTTP 503 with Netlify's usage-limit pause. A code change cannot lift this pause. DNS, hosting plan and billing were left unchanged. Verify deployment of this revision once the host resumes.
+- Public Sanity counts were 76 categories, 3 FAQs and zero products, gallery items or updates. Supplied local photos and video previews remain available. Published product content still needs owner-provided details.
+- The header closes on outside interaction and Escape. Search handles joined words, Hindi digits, local queries and an appropriate design link when there is no matching product. Photo galleries have previous/next and keyboard controls. Contact loads the confirmed Google Maps pin on request. Enquiry links omit query strings and fragments.
+- Only pages using the social feed wait for Facebook. The Home sidebar requests up to three recent posts when the tab is visible. A failed refresh retains still-current cards. Local approved category pages and FAQs stay available during a Sanity read failure.
+- Recheck Facebook posts and actual Quick Post publishing on production after recovery. Do not copy credentials into chat. No external enquiry, post or purchase was made.
+
+Earlier entries are historical.
 
 
 ## 20 November 2026 — owner photos, videos and fresh updates

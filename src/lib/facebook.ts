@@ -1,11 +1,13 @@
 import "server-only";
 import type { Update } from "./types";
 import { shortUpdateTitle } from "./update-utils";
-// Read-only integration. Credentials never leave the server or enter a query URL.
-export async function getFacebookUpdates(): Promise<Update[]> {
+import { socialUrl } from "./social";
+// [] means no posts or no integration. null means retain the last good feed.
+export async function getFacebookUpdates(): Promise<Update[] | null> {
   const page=process.env.FACEBOOK_PAGE_ID, token=process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
   const version=process.env.FACEBOOK_GRAPH_API_VERSION || "v27.0";
-  if (!page || !token || !/^\d+$/.test(page) || !/^v\d+\.0$/.test(version)) return [];
+  if (!page && !token) return [];
+  if (!page || !token || !/^\d+$/.test(page) || !/^v\d+\.0$/.test(version)) return null;
   try {
     const url=new URL("https://graph.facebook.com/"+version+"/"+page+"/posts");
     url.searchParams.set("fields","id,message,created_time,permalink_url,full_picture,attachments{media_type}");
@@ -19,17 +21,33 @@ export async function getFacebookUpdates(): Promise<Update[]> {
         code: typeof failure?.error?.code === "number" ? failure.error.code : undefined,
         subcode: typeof failure?.error?.error_subcode === "number" ? failure.error.error_subcode : undefined,
       });
-      return [];
+      return null;
     }
-    const body=await response.json(); if(!Array.isArray(body.data))return [];
+    const body=await response.json();
+    if (!Array.isArray(body?.data)) return null;
     return body.data.flatMap((p: Record<string, any>)=>{
-      if(typeof p.id!=="string" || !/^\d+_\d+$/.test(p.id) || typeof p.created_time!=="string" || !Number.isFinite(Date.parse(p.created_time))) return [];
+      if(typeof p?.id!=="string" || !/^\d+_\d+$/.test(p.id) || typeof p.created_time!=="string" || !Number.isFinite(Date.parse(p.created_time))) return [];
       const title=shortUpdateTitle(typeof p.message==="string" ? p.message : "");
       let image: Update["image"];
-      try {const picture=new URL(p.full_picture);if(picture.protocol==="https:" && picture.hostname.endsWith(".fbcdn.net")) image={url:picture.href,alt:title};}catch{}
-      let link="https://www.facebook.com/"+p.id;
-      try {const u=new URL(p.permalink_url);if(u.protocol==="https:" && ["facebook.com","www.facebook.com"].includes(u.hostname))link=u.href;}catch{}
-      return [{_id:"facebook-"+p.id,slug:"facebook-"+p.id,title,caption:typeof p.message==="string"?p.message.slice(0,1500):undefined,link,image,publishedAt:new Date(p.created_time).toISOString(),mediaType:(p.attachments?.data?.[0]?.media_type?.toLowerCase()==="video" || /\/(reel|videos|watch)[/?]/.test(link))?"video":"post"} satisfies Update];
+      if (typeof p.full_picture === "string" && URL.canParse(p.full_picture)) {
+        const picture = new URL(p.full_picture);
+        if (picture.protocol === "https:" && picture.hostname.endsWith(".fbcdn.net") &&
+          !picture.port && !picture.username && !picture.password && !picture.searchParams.has("access_token")) {
+          image = { url: picture.href, alt: title };
+        }
+      }
+      const permalink = typeof p.permalink_url === "string" ? socialUrl(p.permalink_url) : null;
+      const social = permalink?.platform === "Facebook" ? permalink : null;
+      const attachments = p.attachments?.data;
+      const video = social?.isVideo || (Array.isArray(attachments) &&
+        attachments.some(item => typeof item?.media_type === "string" && item.media_type.toLowerCase() === "video"));
+      return [{
+        _id: "facebook-" + p.id, slug: "facebook-" + p.id, title,
+        caption: typeof p.message === "string" ? p.message.slice(0, 1500) : undefined,
+        link: social?.url || "https://www.facebook.com/" + p.id,
+        image, publishedAt: new Date(p.created_time).toISOString(),
+        mediaType: video ? "video" : "post",
+      } satisfies Update];
     });
-  } catch { return []; }
+  } catch { return null; }
 }

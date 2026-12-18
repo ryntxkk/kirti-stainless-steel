@@ -9,5 +9,5 @@
 - Prettier was run as a temporary development tool to format readable source. Lighthouse was run as a temporary audit tool; neither is a website runtime dependency.
 
 ## Security overrides
-Initial npm audit identified vulnerable transitive CLI parsers under Sanity. Scoped overrides update js-yaml 3.x to 3.15.2, smol-toml to 1.9.1, and affected minimatch >=7 to 11.0.8. This avoids the audit tool's suggested Sanity downgrade. Production build/typecheck passed with these versions; npm audit reports zero known vulnerabilities as of 13 November 2026.
+The project uses scoped overrides for js-yaml 3.x, smol-toml and minimatch. On 18 December 2026, updated the packages used by the Sanity tools and raised the existing minimatch override to 11.0.18 to resolve npm audit findings. The full audit reported zero known vulnerabilities after installation. No new direct dependencies were added.
 Recheck compatibility when upgrading Sanity's CLI or deploying schema tooling. Embedded Studio login still requires real-account acceptance testing.

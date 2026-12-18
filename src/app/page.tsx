@@ -1,12 +1,12 @@
 import Link from "@/components/Link";
 import Image from "next/image";
 import { Shell } from "@/components/Shell";
-import { SteelArt } from "@/components/SteelArt";
 import { Icon } from "@/components/Icons";
 import { CategoryCard, ProductCard } from "@/components/Cards";
 import { RecentUpdates } from "@/components/Updates";
-import { EmptyState, JsonLd } from "@/components/Common";
-import { getContent } from "@/lib/content";
+import { JsonLd } from "@/components/Common";
+import { getContent, getContentWithUpdates } from "@/lib/content";
+import { recentUpdates } from "@/lib/update-utils";
 import { whatsappLink } from "@/lib/catalog";
 import { meta, businessSchema } from "@/lib/seo";
 export const revalidate = 60;
@@ -24,9 +24,11 @@ export default async function Home() {
     categories,
     products,
     updates,
+    updatesUnavailable,
     faqs,
     unavailable,
-  } = await getContent();
+  } = await getContentWithUpdates();
+  const initialTime = Date.now();
   const roots = categories.filter((c) => !c.parentId);
   const title = s.heroTitle.split("\n");
   return (
@@ -84,12 +86,16 @@ export default async function Home() {
           </div>
           {unavailable && (
             <p className="notice">
-              Our catalogue is temporarily unavailable. Please try again
-              shortly.
+              Showing saved designs while we reconnect. Please contact us for the latest availability.
             </p>
           )}
           <div className="home-grid">
-            <RecentUpdates updates={updates} settings={s} initialTime={Date.now()} />
+            <RecentUpdates
+              updates={recentUpdates(updates, initialTime)}
+              initialError={updatesUnavailable}
+              settings={{ phone: s.phone, whatsapp: s.whatsapp, facebookUrl: s.facebookUrl }}
+              initialTime={initialTime}
+            />
             <div className="home-main">
               <section className="section">
                 <div className="section-top">

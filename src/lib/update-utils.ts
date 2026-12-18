@@ -1,5 +1,6 @@
 import type { Update } from "./types";
 export const RECENT_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const SHOWCASE_LIMIT = 6;
 export function shortUpdateTitle(text: string, fallback = "Latest from our shop") {
   const clean = text.replace(/https?:\/\/\S+/g, "").replace(/#[\p{L}\p{M}\p{N}_]+/gu, "").replace(/\s+/g," ").trim();
   if (!clean) return fallback;
@@ -13,7 +14,12 @@ export function sortedUpdates(updates: Update[], now=Date.now()) {
     .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt) || a._id.localeCompare(b._id));
 }
 export function recentUpdates(updates: Update[], now=Date.now()) {
-  return sortedUpdates(updates,now).filter(u=>now-Date.parse(u.publishedAt)<RECENT_WINDOW_MS).slice(0,3);
+  // Quick Post may only have a social link. Leave text-only announcements
+  // on /updates so they don't displace photos and videos on Home.
+  return sortedUpdates(visibleShopUpdates(updates), now)
+    .filter(u => (u.image?.url || u.link || u.mediaType === "video") &&
+      now - Date.parse(u.publishedAt) < RECENT_WINDOW_MS)
+    .slice(0, 3);
 }
 export function relativeUpdateTime(date: string, now: number) {
   const ms=now-Date.parse(date); if (!Number.isFinite(ms)) return "";
@@ -32,8 +38,9 @@ export function mergeUpdates(...groups: Update[][]) {
         // Query values can identify the post itself (watch?v, story_fbid,
         // photo?fbid). Remove only tracking, never the entire query string.
         for (const name of [...url.searchParams.keys()]) {
-          if (/^(utm_.+|fbclid|igsh|mibextid|tracking)$/i.test(name)) url.searchParams.delete(name);
+          if (/^(utm_.+|fbclid|igsh|igshid|mibextid|tracking)$/i.test(name)) url.searchParams.delete(name);
         }
+        url.hostname = url.hostname.replace(/^(?:www|m|web)\.(facebook|instagram)\.com$/, "$1.com");
         url.hash = "";
         url.pathname = url.pathname.replace(/\/$/, "") || "/";
         url.searchParams.sort();
@@ -47,5 +54,9 @@ export function mergeUpdates(...groups: Update[][]) {
 }
 
 export function visibleShopUpdates(updates: Update[]) {
-  return updates.filter(u => !u._id.startsWith("facebook-") || (Boolean(u.image?.url || u.mediaType === "video") && u.title !== "Latest from our shop" && !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title+" "+(u.caption || ""))));
+  return updates.filter(u => !u._id.startsWith("facebook-") || (
+    Boolean(u.image?.url || u.mediaType === "video") &&
+    !!u.title?.trim() && u.title !== "Latest from our shop" &&
+    !/new followers|newest followers|welcome.*followers|shout.?out.*followers/i.test(u.title + " " + (u.caption || ""))
+  ));
 }

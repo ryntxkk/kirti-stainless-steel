@@ -202,3 +202,49 @@ footer{background:#202125;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 
 .video-player .video-start{position:absolute;inset:0;z-index:1;touch-action:manipulation}
 .video-retry p{font-size:14px;line-height:1.5}.video-retry button{min-height:44px;margin-bottom:10px}
+
+/* Keep menus and dialog actions reachable on short and narrow screens. */
+.mega-menu, .mobile-menu { overscroll-behavior: contain; }
+.mega-menu { max-height: min(75dvh, calc(100dvh - 138px)); }
+.mega > summary[aria-current], .mobile-menu [aria-current] { color: var(--accent); font-weight: 650; }
+.menu-button svg:last-child, .mobile-disclosure[open] .menu-button svg:first-child { display: none; }
+.mobile-disclosure[open] .menu-button svg:last-child { display: block; }
+.mobile-menu > details > summary { display: flex; align-items: center; }
+.mobile-menu > details[open] > summary .tree-toggle { transform: rotate(45deg); }
+@media (max-width: 850px) {
+  .mobile-disclosure[open] > .mobile-menu {
+    max-height: min(65dvh, calc(100dvh - 172px - env(safe-area-inset-bottom)));
+  }
+  .mobile-menu .tree-node { padding-left: 0; }
+  html { scroll-padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .work-jumps a { min-height: 44px; display: inline-flex; align-items: center; }
+}
+.gallery-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.gallery-controls button {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-controls button:disabled { cursor: default; opacity: .45; }
+.gallery-controls button:first-child svg { transform: rotate(180deg); }
+.gallery-controls .gallery-hint { margin: 0; text-align: center; font-size: 13px; }
+.zoom-dialog .gallery-controls { position: absolute; top: 2px; left: 8px; z-index: 1; }
+html:has(.zoom-dialog[open]) { overflow: hidden; }
+.zoom-dialog, .social-dialog { margin: auto; overscroll-behavior: contain; }
+.enquiry-form, .form-grid, .form-grid .field, .contact-grid > div, .contact-detail > div { min-width: 0; }
+.enquiry-form .button, .visit-note .button { max-width: 100%; white-space: normal; }
+.contact-detail a, .footer-grid a, .card-bottom h3 { overflow-wrap: anywhere; }
+.enquiry-form a.button { scroll-margin-block: 80px; }
+.update-card h3 { overflow-wrap: anywhere; }
+#shop-map { position: relative; }
+#shop-map [role="status"] { position: absolute; top: 46px; left: 8px; pointer-events: none; }
+#shop-map iframe { position: relative; display: block; border-radius: 12px; }
+@media (max-width: 850px) {
+  .field input, .field textarea, .product-search-form input { font-size: 16px; }
+}

@@ -76,3 +76,37 @@ test("compound aliases preserve intent and grades do not prefix-match",async()=>
  assert.equal(searchCatalog("304",categories,ps).products.length,0);
  assert.equal(searchCatalog("316",categories,products).products.length,0);
 });
+
+test("Hindi queries, joined words and grade numbers find products without broadening the grade", () => {
+  for (const query of ["masterpillar", "masterpiller", "मास्टरपिलर", "लकड़ी का पिलर"])
+    assert.deepEqual(searchCatalog(query, categories, products).products.map(p => p._id), ["4"], query);
+  for (const query of ["jindal304", "जिंदल ३०४", "३०४ पाइप"])
+    assert.deepEqual(searchCatalog(query, categories, products).products.map(p => p._id), ["2"], query);
+  for (const query of ["कांच की रेलिंग", "kaanch ki reling", "glassrailings"])
+    assert.deepEqual(searchCatalog(query, categories, products).products.map(p => p._id), ["3"], query);
+  const grades = [{ title: "316L Pipe", categoryId: "p" }, { title: "Pipe 3040", categoryId: "p" }];
+  for (const query of ["३१६", "304", "!!!", "की", "constructor"])
+    assert.deepEqual(searchCatalog(query, categories, grades).products, [], query);
+  assert.deepEqual(searchCatalog("baluster",categories,products).products.map(p => p._id), ["1"]);
+});
+
+test("design links are specific, appear only without products and don't correct exact names", async () => {
+  const {readFile} = await import("node:fs/promises");
+  const cats = JSON.parse(await readFile(new URL("../src/data/categories.json", import.meta.url), "utf8"));
+  for (const [q, title] of [
+    ["blaster", "Balusters"], ["masterpillar", "Master Pillars"], ["steel masterpillar", "Steel"],
+    ["एसएस मास्टर पिलर", "Stainless Steel"], ["stainless steel railing", "SS Glass Railing"],
+    ["सीढ़ी की रेलिंग", "Staircase Railing"], ["2inch pipe", "2-inch Pipe (Jindal 304)"],
+    ["जिंदल ३०४", "Pipes, Tubes & Raw Stock"],
+  ]) assert.equal(searchCatalog(q, cats, []).design?.title, title, q);
+  assert.equal(searchCatalog("masterpillar", cats, []).suggestion, "Master Pillar");
+  assert.equal(searchCatalog("Jhula Chain", cats, []).suggestion, null);
+  for (const q of ["", "SS", "zzzzz"]) assert.equal(searchCatalog(q, cats, []).design, null);
+  assert.equal(searchCatalog("blaster", categories, products).design, null);
+});
+test("local product searches work in English and Hindi without suggesting a location", () => {
+  for (const q of ["glass railing near me", "glass railing in Patna", "पटना में ग्लास रेलिंग"]) {
+    assert.deepEqual(searchCatalog(q, categories, products).products.map(p => p._id), ["3"], q);
+  }
+  assert.equal(searchCatalog("Patna", categories, []).design, null);
+});

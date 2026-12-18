@@ -18,11 +18,11 @@ export default async function Products() {
         <Breadcrumbs items={[{ label: "Products" }]} />
         <PageHeading
           eyebrow="THE COLLECTION"
-          title="Find your next building block."
-          description="From the structure to the finishing touch. Explore our categories and tell us what your project needs."
+          title="Steel products in Patna"
+          description="Choose a collection to see designs, finishes and fittings. Send your measurements on WhatsApp for a quote."
         />
         <Link className="text-link" href="/search">
-          Search by product or category →
+          Search products →
         </Link>
         <div className="category-grid three">
           {categories

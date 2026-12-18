@@ -1,5 +1,5 @@
 import { QuickPost } from "@/components/QuickPost";
-import { authConfig, isAuthenticated } from "@/lib/quick-post";
+import { postingConfigured, isAuthenticated } from "@/lib/quick-post";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Quick Post",
@@ -15,7 +15,7 @@ export default async function Page() {
   return (
     <QuickPost
       authenticated={await isAuthenticated()}
-      configured={!!authConfig()}
+      configured={postingConfigured()}
     />
   );
 }

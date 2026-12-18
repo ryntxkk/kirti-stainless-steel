@@ -2,7 +2,6 @@ const required = [
   "NEXT_PUBLIC_SITE_URL",
   "NEXT_PUBLIC_SANITY_PROJECT_ID",
   "NEXT_PUBLIC_SANITY_DATASET",
-  "NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY",
   "SANITY_WRITE_TOKEN",
   "QUICK_POST_PIN",
   "QUICK_POST_SESSION_SECRET",
@@ -11,6 +10,15 @@ const required = [
   "UPSTASH_REDIS_REST_TOKEN",
 ];
 let errors = 0;
+// WhatsApp enquiries work without an email form key.
+console.log(process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+  ? "Optional email enquiries configured."
+  : "WhatsApp enquiry mode. Email delivery is off.");
+if (process.env.FACEBOOK_PAGE_ID || process.env.FACEBOOK_PAGE_ACCESS_TOKEN) {
+  required.push("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN");
+} else {
+  console.log("Automatic Facebook updates are off in this environment.");
+}
 for (const name of required) {
   const value = process.env[name];
   if (!value) {

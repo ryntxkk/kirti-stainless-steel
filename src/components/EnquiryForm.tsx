@@ -1,21 +1,43 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { whatsappLink } from "@/lib/catalog";
+import { enquiryError, enquiryMessage, readEnquiry } from "@/lib/enquiry";
 import Link from "@/components/Link";
 export function EnquiryForm({ product = "", whatsapp }: { product?: string; whatsapp?: string }) {
   const [preparedWhatsApp, setPreparedWhatsApp] = useState<string | null>(null);
   const [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
   const key = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+  const sendLink = useRef<HTMLAnchorElement>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  useEffect(() => {
+    if (preparedWhatsApp && !key) {
+      sendLink.current?.focus({ preventScroll: true });
+      sendLink.current?.scrollIntoView({ block: "nearest" });
+    }
+  }, [preparedWhatsApp, key]);
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     const form = e.currentTarget,
       data = new FormData(form);
     if (data.get("botcheck")) return;
-    const wa = whatsappLink(whatsapp, "Hello Kirti Stainless Steel,\nName: "+data.get("name")+"\nPhone: "+data.get("phone")+"\nProduct: "+data.get("product")+"\nRequirement: "+data.get("message")+"\nPage: "+window.location.href);
+    const enquiry = readEnquiry(data);
+    const error = enquiryError(enquiry);
+    if (error) {
+      const field = form.elements.namedItem(error.field);
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+        field.setCustomValidity(error.message);
+        field.reportValidity();
+      }
+      return;
+    }
+    const wa = whatsappLink(whatsapp, enquiryMessage(enquiry, new URL(window.location.href)));
     setPreparedWhatsApp(wa);
     if (!key && wa) {
-      setStatus("Your enquiry is ready. Tap below to open WhatsApp, then tap Send there.");
+      setStatus("Your enquiry is ready. Open WhatsApp and tap Send to share it with the shop.");
       return;
     }
     if (!key) {
@@ -37,28 +59,32 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
           access_key: key,
           subject: "Kirti Stainless Steel — Product Enquiry",
           from_name: "Kirti Stainless Steel website",
-          name: data.get("name"),
-          phone: data.get("phone"),
-          product: data.get("product"),
-          message: data.get("message"),
+          ...enquiry,
           botcheck: "",
         }),
         signal: AbortSignal.timeout(20000),
       });
       const result = await res.json();
       if (!res.ok || !result.success) throw Error();
-      setStatus("Thank you. Your enquiry has been sent successfully.");
+      setStatus("Thank you. Your enquiry has been sent by email.");
       form.reset();
     } catch {
       setStatus(
-        "We could not send your enquiry. Please try again or contact us on WhatsApp.",
+        wa ? "Email failed. Try again or use the WhatsApp button above." : "Email failed. Please try again or contact the shop directly.",
       );
     } finally {
       setBusy(false);
     }
   }
   return (
-    <form className="enquiry-form" onSubmit={submit} onChange={() => { setPreparedWhatsApp(null); setStatus(""); }}>
+    <form className="enquiry-form" method="post" onSubmit={submit} onChange={(event) => {
+      const field = event.target;
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+        field.setCustomValidity("");
+      }
+      setPreparedWhatsApp(null);
+      setStatus("");
+    }}>
       <h2>Tell us what you need.</h2>
       <p>Share a few details and we can discuss your requirement.</p>
       {!key && (
@@ -73,6 +99,7 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
             id="enquiry-name"
             name="name"
             required
+            readOnly={busy}
             maxLength={100}
             autoComplete="name"
           />
@@ -84,7 +111,7 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
             name="phone"
             type="tel"
             required
-            pattern={"[+0-9\\(\\) \\-]{7,20}"}
+            readOnly={busy}
             maxLength={20}
             autoComplete="tel"
           />
@@ -94,6 +121,7 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
           <input
             id="enquiry-product"
             name="product"
+            readOnly={busy}
             defaultValue={product}
             maxLength={200}
           />
@@ -103,6 +131,7 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
           <textarea
             id="enquiry-message"
             name="message"
+            readOnly={busy}
             placeholder="Size, grade, quantity, finish, or your design idea…"
             minLength={10}
             maxLength={3000}
@@ -124,10 +153,11 @@ export function EnquiryForm({ product = "", whatsapp }: { product?: string; what
         </Link>
         .
       </p>
-      <button className="button" disabled={busy || (!key && !whatsapp)}>
+      <noscript><p>Enable JavaScript for this form or use the shop’s contact links.</p></noscript>
+      <button className="button" disabled={!ready || busy || (!key && !whatsapp)}>
         {busy ? "Sending…" : key ? "Send enquiry by email" : "Prepare WhatsApp enquiry"}
       </button>
-      {preparedWhatsApp && <a className="button outline" href={preparedWhatsApp} target="_blank" rel="noopener noreferrer">{key ? "Also send on WhatsApp" : "Open WhatsApp to send"}</a>}
+      {preparedWhatsApp && <a ref={sendLink} className="button outline" href={preparedWhatsApp} target="_blank" rel="noopener noreferrer">{key ? "Also send on WhatsApp" : "Open WhatsApp to send"}</a>}
       <div role="status" aria-live="polite">
         {status && <p className="form-status">{status}</p>}
       </div>

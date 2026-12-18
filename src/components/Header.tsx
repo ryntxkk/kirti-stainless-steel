@@ -1,21 +1,52 @@
 "use client";
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
-import type { Category, Settings } from "@/lib/types";
+import type { Category } from "@/lib/types";
 import { categoryPath, whatsappLink } from "@/lib/catalog";
 import { Icon } from "./Icons";
 export function Header({
   categories,
-  settings,
+  whatsapp,
 }: {
-  categories: Category[];
-  settings: Settings;
+  categories: Pick<Category, "_id" | "parentId" | "title" | "slug" | "order">[];
+  whatsapp?: string;
 }) {
   const menu = useRef<HTMLDetailsElement>(null);
-  function closeMenu() { if (menu.current) menu.current.open = false; }
+  const desktop = useRef<HTMLDetailsElement>(null);
+  function closeMenu() {
+    for (const panel of [menu.current, desktop.current]) {
+      if (panel?.open) panel.open = false;
+    }
+  }
   const pathname = usePathname();
+  useEffect(() => {
+    function dismissOutside(event: Event) {
+      if (!(event.target instanceof Node)) return;
+      for (const panel of [menu.current, desktop.current]) {
+        if (panel?.open && !panel.contains(event.target)) panel.open = false;
+      }
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const panel = [menu.current, desktop.current].find((item) => item?.open);
+      if (!panel) return;
+      closeMenu();
+      panel.querySelector("summary")?.focus({ preventScroll: true });
+    }
+    const mobile = window.matchMedia("(max-width: 850px)");
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
+    document.addEventListener("keydown", escape);
+    mobile.addEventListener("change", closeMenu);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("focusin", dismissOutside);
+      document.removeEventListener("keydown", escape);
+      mobile.removeEventListener("change", closeMenu);
+    };
+  }, []);
   const ordered = [...categories].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   const roots = ordered.filter((c) => !c.parentId);
   const nav = [
@@ -59,7 +90,7 @@ export function Header({
       <div className="topline">
         <div className="container">
           <span>STAINLESS STEEL. ENDLESS POSSIBILITIES.</span>
-          <span>Phulwarisharif, Patna · Bihar</span>
+          <span>Phulwari Sharif, Patna · Bihar</span>
         </div>
       </div>
       <header className="header">
@@ -79,17 +110,17 @@ export function Header({
             <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>
               Home
             </Link>
-            <details className="mega">
-              <summary>
-                Products <span>⌄</span>
+            <details className="mega" ref={desktop}>
+              <summary aria-current={pathname.startsWith("/products") ? "true" : undefined}>
+                Products <span aria-hidden="true">⌄</span>
               </summary>
               <div className="mega-menu">
-                <Link href="/products" className="mega-heading">
+                <Link href="/products" className="mega-heading" onClick={closeMenu}>
                   Explore all products <Icon name="arrow" />
                 </Link>
                 {roots.map((c, i) => (
                   <section key={c._id} className="nav-group">
-                    <Link className="nav-group-title" href={categoryPath(c, categories)}>
+                    <Link className="nav-group-title" href={categoryPath(c, categories)} onClick={closeMenu}>
                       <span className="nav-group-number">{String(i + 1).padStart(2, "0")}</span>
                       <span>{c.title}</span>
                     </Link>
@@ -118,34 +149,31 @@ export function Header({
             </Link>
             <a
               className="button small desktop-quote"
-              href={whatsappLink(settings.whatsapp) || "/contact"}
+              href={whatsappLink(whatsapp) || "/contact"}
             >
               Get a quote <Icon name="arrow" size={16} />
             </a>
             <details className="mobile-disclosure" ref={menu}>
-              <summary className="icon-button menu-button" aria-label="Toggle navigation" aria-controls="mobile-menu"><Icon name="menu" /></summary>
+              <summary className="icon-button menu-button" aria-label="Toggle navigation" aria-controls="mobile-menu">
+                <Icon name="menu" /><Icon name="close" />
+              </summary>
               <nav
                 id="mobile-menu"
                 className="mobile-menu container"
                 aria-label="Mobile navigation"
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") closeMenu();
-                }}
               >
-                {nav.slice(0, 1).map(([h, t]) => (
-                  <Link key={h} href={h} onClick={closeMenu}>
-                    {t}
-                  </Link>
-                ))}
+                <Link href="/" onClick={closeMenu} aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
                 <details>
-                  <summary>Products</summary>
+                  <summary aria-current={pathname.startsWith("/products") ? "true" : undefined}>
+                    Products <span className="tree-toggle" aria-hidden="true">+</span>
+                  </summary>
                   <Link href="/products" onClick={closeMenu}>
                     All products
                   </Link>
                   {tree(null)}
                 </details>
                 {nav.slice(1).map(([h, t]) => (
-                  <Link key={h} href={h} onClick={closeMenu}>
+                  <Link key={h} href={h} onClick={closeMenu} aria-current={pathname === h ? "page" : undefined}>
                     {t}
                   </Link>
                 ))}

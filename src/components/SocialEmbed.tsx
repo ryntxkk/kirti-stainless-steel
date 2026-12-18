@@ -18,19 +18,23 @@ export function SocialEmbed({
   const dialog = useRef<HTMLDialogElement>(null);
   const player = useRef<HTMLDivElement>(null);
   const [playerWidth, setPlayerWidth] = useState<number | null>(null);
+  const [failedPoster, setFailedPoster] = useState<string>();
   const social = socialUrl(url, true);
   if (!social) return null;
 
   const { platform, embed } = social;
-  const isVideo = video || platform === "YouTube" || !!embed?.includes("/plugins/video.php");
-  const isReel = /\/reel\//.test(new URL(social.url).pathname);
+  const isVideo = video || social.isVideo;
+  const isReel = /\/(?:reels?|shorts)\//.test(new URL(social.url).pathname);
   const iframeUrl = embed && new URL(embed);
   if (iframeUrl && playerWidth && platform === "Facebook") iframeUrl.searchParams.set("width", String(playerWidth));
   const label = isVideo ? "Watch video" : "View post";
   const original = <a className="text-link" href={social.url} target="_blank" rel="noopener noreferrer">
     {isVideo ? "Watch" : "Open"} on {platform} ↗
   </a>;
-  const cover = poster?.url && <Image src={poster.url} alt="" fill sizes="(max-width:600px) 90vw, 400px" />;
+  const cover = poster?.url && poster.url !== failedPoster && (
+    <Image src={poster.url} alt="" fill sizes="(max-width:600px) 90vw, 400px"
+      onError={() => setFailedPoster(poster.url)} />
+  );
   const buttonLabel = title ? label + ": " + title : label;
 
   return (
@@ -44,10 +48,10 @@ export function SocialEmbed({
           {cover}<span>▶ Watch on {platform}</span>
         </a>
       ))}
-      <div className="social-actions">
-        {embed && !cover && <button className="button small outline" type="button" onClick={show}>{label}</button>}
+      {(!cover || embed) && <div className="social-actions">
+        {embed && !cover && <button className="button small outline" type="button" aria-label={buttonLabel} onClick={show}>{label}</button>}
         {original}
-      </div>
+      </div>}
       {embed && <dialog
         className="social-dialog"
         ref={dialog}
@@ -66,7 +70,7 @@ export function SocialEmbed({
         <div ref={player} className={"social-player" + (isReel ? " social-reel" : "")}>
         {playerWidth && iframeUrl && <iframe
           src={iframeUrl.href}
-          style={platform === "Facebook" ? { width: playerWidth } : undefined}
+          style={platform === "Facebook" || isReel ? { width: playerWidth } : undefined}
           title={platform + (isVideo ? " video player" : " post")}
           allow="encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen

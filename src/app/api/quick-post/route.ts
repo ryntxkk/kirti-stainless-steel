@@ -23,8 +23,8 @@ export async function POST(req: Request) {
   if (
     typeof body.link !== "string" ||
     body.link.length > 2048 ||
-    typeof body.caption !== "string" ||
-    body.caption.length > 1000
+    (body.caption !== undefined &&
+      (typeof body.caption !== "string" || body.caption.length > 1000))
   )
     return reply(
       "Please use a valid link and a caption under 1,000 characters.",
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
     const id =
       "quick-" +
       createHash("sha256").update(social.url).digest("hex").slice(0, 32);
-    const caption = body.caption.trim();
+    const caption = body.caption?.trim() ?? "";
     const document = {
       _id: id,
       _type: "update",
@@ -79,6 +79,8 @@ export async function POST(req: Request) {
     if (!res.ok) throw Error();
     revalidatePath("/");
     revalidatePath("/updates");
+    revalidatePath("/api/updates");
+    revalidatePath("/sitemap.xml");
     revalidatePath("/updates/" + id);
     return reply(
       "Posted! Your update is on its way to the website. An already-shared link is kept only once.",

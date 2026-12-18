@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getContent } from "@/lib/content";
+import { getContentWithUpdates } from "@/lib/content";
 import { categoryPath, productPath } from "@/lib/catalog";
 import { visibleShopUpdates } from "@/lib/update-utils";
 import { siteUrl } from "@/lib/seo";
 export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { categories, products, updates } = await getContent();
+  const { categories, products, updates } = await getContentWithUpdates();
   return [
     ...[
       "/",

@@ -4,6 +4,7 @@ import { mergeUpdates } from "./update-utils";
 import "server-only";
 import { cache } from "react";
 import seeds from "@/data/categories.json";
+import fallbackFaqs from "@/data/faqs.json";
 import type { Content, Settings } from "./types";
 export const defaults: Settings = defaultSettings;
 const fallback: Content = {
@@ -12,26 +13,7 @@ const fallback: Content = {
   products: [],
   updates: [],
   gallery: [],
-  faqs: [
-    {
-      _id: "q1",
-      question: "How do I request a quotation?",
-      answer:
-        "Choose a product or category and send your requirements using the enquiry form or WhatsApp. Include the size, grade, quantity and finish where possible.",
-    },
-    {
-      _id: "q2",
-      question: "Can I enquire about a custom design?",
-      answer:
-        "Yes. Share your design, measurements and intended use so our team can discuss your fabrication requirement.",
-    },
-    {
-      _id: "q3",
-      question: "Where is Kirti Stainless Steel based?",
-      answer:
-        "We are based in Phulwarisharif, Patna, Bihar. Please contact us to confirm visit details before travelling.",
-    },
-  ],
+  faqs: fallbackFaqs,
   configured: false,
 };
 const photo = '{ "url":asset->url, alt }';
@@ -43,7 +25,7 @@ const query = `{
 "gallery":*[_type=="galleryItem"]|order(order asc){_id,title,description,image${photo}},
 "faqs":*[_type=="faq"]|order(order asc){_id,question,answer}
 }`;
-const getCmsContent = cache(async (): Promise<Content> => {
+export const getContent = cache(async (): Promise<Content> => {
   const project = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   if (!project) return fallback;
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -65,17 +47,18 @@ const getCmsContent = cache(async (): Promise<Content> => {
       configured: true,
     };
   } catch {
-    return {
-      ...fallback,
-      categories: [],
-      faqs: [],
-      configured: true,
-      unavailable: true,
-    };
+    // Keep the approved local catalogue and FAQs reachable during a CMS outage.
+    // A successful CMS result (including an intentionally empty list) always wins.
+    return { ...fallback, configured: true, unavailable: true };
   }
 });
 
-export const getContent = cache(async (): Promise<Content> => {
-  const [content, facebook] = await Promise.all([getCmsContent(), getFacebookUpdates()]);
-  return {...content, updates: mergeUpdates(facebook, content.updates)};
+// Only pages showing updates should wait for the external Page API.
+export const getContentWithUpdates = cache(async () => {
+  const [content, facebook] = await Promise.all([getContent(), getFacebookUpdates()]);
+  return {
+    ...content,
+    updates: mergeUpdates(facebook ?? [], content.updates),
+    updatesUnavailable: facebook === null || !!content.unavailable,
+  };
 });

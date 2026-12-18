@@ -17,7 +17,12 @@ export async function Shell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header categories={categories} settings={s} />
+      <Header
+        categories={categories.map(({ _id, parentId, title, slug, order }) => ({
+          _id, parentId, title, slug, order,
+        }))}
+        whatsapp={s.whatsapp}
+      />
       {children}
       <section className="quote-strip">
         <div className="container">

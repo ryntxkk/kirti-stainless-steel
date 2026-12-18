@@ -9,12 +9,14 @@ export function QuickPost({
   configured: boolean;
 }) {
   const [logged, setLogged] = useState(authenticated),
+    [ready, setReady] = useState(false),
     [busy, setBusy] = useState(false),
     [message, setMessage] = useState(""),
     [success, setSuccess] = useState(false),
     [link, setLink] = useState(""),
     [caption, setCaption] = useState("");
   useEffect(() => {
+    setReady(true);
     if ("serviceWorker" in navigator)
       navigator.serviceWorker
         .register("/quick-post/sw.js", { scope: "/quick-post" })
@@ -22,6 +24,7 @@ export function QuickPost({
   }, []);
   async function login(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!configured || busy) return;
     const form = e.currentTarget;
     setBusy(true);
     setMessage("");
@@ -30,6 +33,7 @@ export function QuickPost({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ pin: new FormData(form).get("pin") }),
+        signal: AbortSignal.timeout(15000),
       });
       const data = await res.json();
       if (res.ok) {
@@ -44,6 +48,7 @@ export function QuickPost({
   }
   async function post(e: React.FormEvent) {
     e.preventDefault();
+    if (!configured || busy) return;
     setBusy(true);
     setMessage("");
     setSuccess(false);
@@ -70,11 +75,13 @@ export function QuickPost({
   }
   async function logout() {
     setBusy(true);
+    setSuccess(false);
     try {
-      const r = await fetch("/api/quick-post/logout", { method: "POST" });
+      const r = await fetch("/api/quick-post/logout", { method: "POST", signal: AbortSignal.timeout(15000) });
       if (r.ok) {
         setLogged(false);
-        setSuccess(false);
+        setLink("");
+        setCaption("");
         setMessage("");
       } else setMessage("Could not sign out. Please try again.");
     } catch {
@@ -100,11 +107,12 @@ export function QuickPost({
           </p>
         )}
         {logged ? (
-          <form onSubmit={post}>
+          <form method="post" onSubmit={post}>
             <div className="field">
               <label htmlFor="post-link">Paste your post link *</label>
               <input
                 id="post-link"
+                readOnly={busy}
                 type="url"
                 inputMode="url"
                 placeholder="https://…"
@@ -118,23 +126,25 @@ export function QuickPost({
               <label htmlFor="post-caption">Caption (optional)</label>
               <textarea
                 id="post-caption"
+                readOnly={busy}
                 placeholder="A few words about this update…"
                 maxLength={1000}
                 value={caption}
                 onChange={(e) => setCaption(e.target.value)}
               />
             </div>
-            <button className="button" disabled={busy}>
+            <button className="button" disabled={!ready || busy || !configured}>
               {busy ? "Posting…" : "Post update →"}
             </button>
           </form>
         ) : (
-          <form onSubmit={login}>
+          <form method="post" onSubmit={login}>
             <div className="field">
               <label htmlFor="pin">Your PIN</label>
               <input
                 id="pin"
                 name="pin"
+                readOnly={busy}
                 type="password"
                 inputMode="numeric"
                 pattern="[0-9]{8,20}"
@@ -144,7 +154,7 @@ export function QuickPost({
                 required
               />
             </div>
-            <button className="button" disabled={busy || !configured}>
+            <button className="button" disabled={!ready || busy || !configured}>
               {busy ? "Signing in…" : "Sign in →"}
             </button>
           </form>

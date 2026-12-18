@@ -1,6 +1,8 @@
 import { Shell } from "@/components/Shell";
 import { PageHeading, Breadcrumbs, JsonLd } from "@/components/Common";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { ShopMap } from "@/components/ShopMap";
+import { shopMapEmbed } from "@/lib/shop-map";
 import { Icon } from "@/components/Icons";
 import { getContent } from "@/lib/content";
 import { phoneLink, whatsappLink, externalLink } from "@/lib/catalog";
@@ -11,23 +13,11 @@ export const metadata = meta(
   "Contact Kirti Stainless Steel for product, fabrication and wholesale enquiries. Share your requirement and request a quotation.",
   "/contact",
 );
-function validMap(s?: string) {
-  try {
-    const u = new URL(s || "");
-    return u.protocol === "https:" &&
-      ["www.google.com", "maps.google.com"].includes(u.hostname) &&
-      u.pathname.startsWith("/maps")
-      ? u.href
-      : null;
-  } catch {
-    return null;
-  }
-}
 export default async function Contact() {
   const { settings: s } = await getContent();
   const phone = phoneLink(s.phone),
     wa = whatsappLink(s.whatsapp);
-  const map = validMap(s.mapEmbedUrl);
+  const map = shopMapEmbed(s);
   return (
     <Shell>
       <main id="main" className="container page-content">
@@ -110,16 +100,7 @@ export default async function Contact() {
           </div>
           <EnquiryForm whatsapp={s.whatsapp} />
         </div>
-        {s.showShopDetails && map && (
-          <iframe
-            className="map-frame"
-            src={map}
-            title="Kirti Stainless Steel location"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
-        )}
+        {map && <ShopMap src={map} />}
         <JsonLd data={businessSchema(s)} />
       </main>
     </Shell>

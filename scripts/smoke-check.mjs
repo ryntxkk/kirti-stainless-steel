@@ -85,6 +85,21 @@ assert.ok(
 );
 assert.ok(!sitemap.includes("/quick-post"));
 assert.ok(!sitemap.includes("/studio"));
+const feed = await fetch(base + "/api/updates");
+assert.equal(feed.status, 200, "recent updates endpoint");
+const payload = await feed.json();
+assert.deepEqual(Object.keys(payload).sort(), ["now", "updates"]);
+assert.ok(Number.isFinite(payload.now) && Array.isArray(payload.updates));
+assert.ok(payload.updates.length <= 3);
+let previous = payload.now;
+for (const item of payload.updates) {
+  const time = Date.parse(item.publishedAt);
+  assert.ok(time <= previous && time > payload.now - 86400000, "recent posts must be ordered and under 24 hours old");
+  previous = time;
+}
+const legacy = await fetch(base + "/updates?page=2", { redirect: "manual" });
+assert.equal(legacy.status, 308);
+assert.equal(new URL(legacy.headers.get("location"), base).pathname, "/updates");
 assert.equal(
   (await fetch(base + "/quick-post/sw.js")).headers.get(
     "service-worker-allowed",

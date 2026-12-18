@@ -1,7 +1,8 @@
 import type { Category, Product } from "./types";
+type CategoryRoute = Pick<Category, "_id" | "parentId" | "slug">;
 export function categoryPath(
-  category: Category,
-  categories: Category[],
+  category: CategoryRoute,
+  categories: CategoryRoute[],
 ): string {
   const parts = [category.slug],
     seen = new Set([category._id]);

@@ -11,6 +11,13 @@ export function authConfig() {
     ? { pin, secret, salt }
     : null;
 }
+export function postingConfigured() {
+  const rateLimitReady = process.env.NODE_ENV === "development" ||
+    (process.env.UPSTASH_REDIS_REST_URL?.startsWith("https://") &&
+      process.env.UPSTASH_REDIS_REST_TOKEN);
+  return !!(authConfig() && rateLimitReady && process.env.NEXT_PUBLIC_SANITY_PROJECT_ID &&
+    process.env.SANITY_WRITE_TOKEN);
+}
 export async function isAuthenticated() {
   const config = authConfig();
   if (!config) return false;
@@ -49,7 +56,7 @@ export function sameOrigin(req: Request) {
   }
 }
 export async function readBody(req: Request) {
-  if (!req.headers.get("content-type")?.startsWith("application/json"))
+  if (req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json")
     throw Error("Invalid request");
   const reader = req.body?.getReader();
   if (!reader) throw Error("Missing request");
@@ -65,10 +72,10 @@ export async function readBody(req: Request) {
     }
     chunks.push(value);
   }
-  return JSON.parse(Buffer.concat(chunks).toString("utf8")) as Record<
-    string,
-    unknown
-  >;
+  const value: unknown = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw Error("Expected a JSON object");
+  return value as Record<string, unknown>;
 }
 const buckets = new Map<string, { count: number; expires: number }>();
 export async function rateLimit(req: Request, action: "login" | "post") {

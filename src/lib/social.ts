@@ -1,7 +1,7 @@
 export function socialUrl(
   value: string,
   allowYoutube = false,
-): { url: string; platform: string; embed: string | null } | null {
+): { url: string; platform: string; embed: string | null; isVideo: boolean } | null {
   try {
     const u = new URL(value);
     if (u.protocol !== "https:" || u.username || u.password || u.port)
@@ -23,28 +23,31 @@ export function socialUrl(
       )
     )
       return null;
-    if (u.pathname === "/" && !fb) return null;
+    if (u.pathname === "/" || /^\/(?:l\.php|login(?:\.php)?|logout\.php|sharer(?:\.php)?)(?:\/|$)/i.test(u.pathname))
+      return null;
     u.hash = "";
     for (const key of [...u.searchParams.keys()])
-      if (key.startsWith("utm_") || ["fbclid", "igsh", "igshid"].includes(key))
+      if (/^(?:utm_.*|fbclid|igsh|igshid|mibextid|access_token)$/i.test(key))
         u.searchParams.delete(key);
     if (ig) {
-      const match = u.pathname.match(/^\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?$/);
+      const match = u.pathname.match(/^\/(p|reels?|tv)\/([A-Za-z0-9_-]+)\/?$/);
       return {
         url: u.href,
         platform: "Instagram",
+        isVideo: /^\/(?:share\/)?(?:reels?|tv)\//.test(u.pathname),
         embed: match
-          ? "https://www.instagram.com/" + match[1] + "/" + match[2] + "/embed/"
+          ? "https://www.instagram.com/" + (match[1] === "reels" ? "reel" : match[1]) + "/" + match[2] + "/embed/"
           : null,
       };
     }
     if (fb) {
-      const videoPath = u.pathname.match(/\/(?:videos|reel)\/(\d+)\/?$/);
+      const videoPath = u.pathname.match(/\/(?:videos|reels?)\/(\d+)\/?$/);
       const queryVideo = /^\/(?:watch\/?|video\.php)$/.test(u.pathname)
         ? u.searchParams.get("v")
         : null;
       const videoId = videoPath?.[1] || (/^\d+$/.test(queryVideo || "") ? queryVideo : null);
-      const video = !!videoId || /\/(?:videos|reel)\//.test(u.pathname) || /^\/watch\/?$/.test(u.pathname);
+      const video = !!videoId || host === "fb.watch" ||
+        /\/(?:videos|reels?|share\/[rv])\//.test(u.pathname) || /^\/watch\/?$/.test(u.pathname);
       // Use Meta's canonical video permalink inside the plugin. Keep the
       // original URL as the external destination for Facebook and app links.
       const target = videoId ? "https://www.facebook.com/video.php?v=" + videoId : u.href;
@@ -55,7 +58,9 @@ export function socialUrl(
       return {
         url: u.href,
         platform: "Facebook",
-        embed: ["fb.watch", "fb.com"].includes(host) ? null : embed.href,
+        isVideo: video,
+        // Share links carry opaque redirect codes, not embeddable post IDs.
+        embed: ["fb.watch", "fb.com"].includes(host) || u.pathname.startsWith("/share/") ? null : embed.href,
       };
     }
     const id =
@@ -67,6 +72,7 @@ export function socialUrl(
       ? {
           url: u.href,
           platform: "YouTube",
+          isVideo: true,
           embed: "https://www.youtube-nocookie.com/embed/" + id,
         }
       : null;

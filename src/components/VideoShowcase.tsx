@@ -23,7 +23,7 @@ function VideoCard({video:v}:{video:(typeof shopVideos)[number]}) {
   }
   return <article className="video-card">
     <div className="video-player local-preview">
-      <video ref={player} controls={loaded} muted playsInline preload="none" poster={v.poster} aria-label={v.title}
+      <video ref={player} controls={loaded} muted playsInline preload="none" aria-label={v.title}
         onPlay={(event) => {setMessage(""); const current=event.currentTarget; document.querySelectorAll("video").forEach(video=>{if(video!==current)video.pause();});}}
         onError={()=>setMessage("The preview could not load. Check your connection and tap Retry, or open the full video below.")}
       >Your browser does not support this video. Use the YouTube link below.</video>

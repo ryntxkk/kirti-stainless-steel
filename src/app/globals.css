@@ -1544,7 +1544,7 @@ footer .footer-grid > div > a:not(.footer-brand) {
     gap: 0;
   }
   .header-actions .icon-button {
-    min-width: 40px;
+    min-width: 44px;
   }
   .hero {
     grid-template-columns: 1fr;
@@ -1767,6 +1767,7 @@ footer .footer-grid > div > a:not(.footer-brand) {
   gap: 14px;
 }
 .social-dialog button { flex-shrink: 0; min-height: 44px; }
+.social-dialog-heading strong { min-width: 0; overflow-wrap: anywhere; }
 .social-player iframe {
   display: block;
   margin: 0 auto;

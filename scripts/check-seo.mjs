@@ -1,14 +1,23 @@
 // Read-only audit of public pages. No forms submitted or credentials used.
-const base = (process.env.TEST_BASE_URL || "https://kirti-stainless-steel.netlify.app").replace(/\/$/, "");
-const sitemap = await fetch(base + "/sitemap.xml").then(r => r.text());
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]).filter(u => !u.includes("/updates/"));
+const base = new URL(process.env.TEST_BASE_URL || "https://kirtistainlesssteel.com").origin;
+const canonicalBase = new URL(process.env.TEST_CANONICAL_URL || base).origin;
+const response = await fetch(base + "/sitemap.xml", { signal: AbortSignal.timeout(30000) });
+if (!response.ok) throw new Error("Sitemap returned HTTP " + response.status);
+const sitemap = await response.text();
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+if (urls.some(url => new URL(url).origin !== canonicalBase)) throw new Error("Unexpected domain in sitemap");
+if (new Set(urls).size !== urls.length) throw new Error("Duplicate URLs in sitemap");
 const failures = [], titles = new Map();
 let next = 0, checked = 0;
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (next < urls.length) {
     const url = urls[next++];
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+      // A local production build can publish canonical .com links. Test its
+      // local pages instead of accidentally crawling the deployed site.
+      const response = await fetch(base + new URL(url).pathname, {
+        signal: AbortSignal.timeout(30000), redirect: "manual",
+      });
       const html = await response.text();
       const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
       const canonical = html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1];

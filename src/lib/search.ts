@@ -66,6 +66,7 @@ export const searchVariants: Record<string, string[]> = {
     "balusar",
     "बैलस्टर",
     "बलास्टर",
+    "बालास्टर",
     "बालस्टर",
     "बलस्टर"
   ],
@@ -561,10 +562,20 @@ export const searchVariants: Record<string, string[]> = {
     "saman"
   ]
 };
-const aliases: Record<string,string> = Object.fromEntries(Object.entries(searchVariants).flatMap(([target,variants]) => variants.filter(v => !v.includes(" ")).map(v => [normalize(v),target])));
-const phrases = Object.entries(searchVariants).flatMap(([target,variants]) => variants.filter(v=>normalize(v).includes(" ")).map(v=>[normalize(v),target]));
+const aliases = new Map<string, string>();
+const phrases = new Map<string, string>();
+for (const [target, variants] of Object.entries(searchVariants)) {
+  for (const variant of variants) {
+    const key = normalize(variant);
+    (key.includes(" ") ? phrases : aliases).set(key, target);
+  }
+}
 function normalize(value: string) {
-  return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim();
+  return value.normalize("NFKC").toLowerCase()
+    .replace(/[०-९]/gu, digit => String(digit.charCodeAt(0) - 0x0966))
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()
+    .replace(/([\p{L}\p{M}])(?=\d)/gu, "$1 ")
+    .replace(/(\d)(?=inch|इंच|mm)/gu, "$1 ");
 }
 function singular(word: string) {
   if (word.endsWith("ies") && word.length > 4) return word.slice(0,-3) + "y";
@@ -574,9 +585,9 @@ function singular(word: string) {
 function tokens(value: string, canonical = true) {
   let text = " " + normalize(value) + " ";
   for (const [phrase, target] of phrases) text = text.split(" " + phrase + " ").join(" " + target + " ");
-  return text.trim().split(/\s+/).filter(Boolean).map(word => {
+  return text.trim().split(/\s+/).filter(word => word && !/^(की|का|के|ki|ka|ke)$/.test(word)).map(word => {
     const single = singular(word);
-    return canonical ? (aliases[word] || aliases[single] || single) : (aliases[word] ? word : single);
+    return canonical ? (aliases.get(word) || aliases.get(single) || single) : (aliases.has(word) ? word : single);
   });
 }
 function distance(a: string, b: string) {
@@ -602,12 +613,29 @@ export function searchCatalog(query: string, categories: Category[], products: P
     }
     return result;
   }
-  const vocabulary = [...new Set([...categories, ...products].flatMap(c => tokens(c.title)))];
-  const raw = tokens(query.slice(0, 100), false);
+  const titles = new Map([...categories, ...products].map(c => [c.title, tokens(c.title)]));
+  const knownWords = new Set([...titles.values()].flat());
+  const vocabulary = [...knownWords];
+  const input = query.slice(0, 100);
+  // Local search phrasing should not disqualify a matching product.
+  const words = tokens(input, false).join(" ")
+    .replace(/(?:^| )(?:near me|(?:in )?(?:patna|bihar|पटना|बिहार)(?: में| me| mein)?)(?= |$)/gu, " ")
+    .split(" ").filter(Boolean);
+  if (input.trim() && !words.length) return { products: [], categories: [], suggestion: null, design: null };
+  // Only separate joined names such as masterpillar when both sides are known.
+  const known = (word: string) => knownWords.has(aliases.get(word) || word);
+  const raw = words.flatMap(word => {
+    if (known(word) || /\d/.test(word)) return [word];
+    for (let i = 2; i <= word.length - 2; i++) {
+      const left = word.slice(0, i), right = word.slice(i);
+      if (known(left) && known(right)) return [left, right];
+    }
+    return [word];
+  });
   const resolved = raw.map(word => {
-    const alias = aliases[word];
+    const alias = aliases.get(word);
     if (alias) return alias;
-    if (vocabulary.includes(word)) return word;
+    if (knownWords.has(word)) return word;
     // Preserve ordinary prefixes and exact grades; short fragments are never fuzzy-corrected.
     if (word.length < 4 || /\d/.test(word) || vocabulary.some(v => v.startsWith(word))) return word;
     const limit = word.length >= 7 ? 2 : 1;
@@ -618,11 +646,18 @@ export function searchCatalog(query: string, categories: Category[], products: P
     return candidates.length && (candidates.length === 1 || candidates[0].distance < candidates[1].distance)
       ? candidates[0].word : word;
   });
+  const longSS = resolved.includes("stainless") && resolved.includes("steel");
+  function matchTerms(words: string[]) {
+    if (longSS && words.includes("ss")) return [...words, "stainless", "steel"];
+    if (resolved.includes("ss") && words.includes("stainless") && words.includes("steel"))
+      return [...words, "ss"];
+    return words;
+  }
   function score(title: string, parents: Category[]) {
-    const own = tokens(title);
+    const own = matchTerms(titles.get(title)!);
     // Broad root headings can combine unrelated families (Balusters & Master Pillars).
-    const context = parents.length > 1 ? parents.filter(c => c.parentId) : parents;
-    const inherited = context.flatMap(c => tokens(c.title));
+    const context = parents.filter(c => c.parentId || (parents.length === 1 && !/[&,]/.test(c.title)));
+    const inherited = context.flatMap(c => matchTerms(titles.get(c.title)!));
     if (selected && !parents.some(c => c._id === selected)) return -1;
     let score = 0;
     for (const term of resolved) {
@@ -631,14 +666,27 @@ export function searchCatalog(query: string, categories: Category[], products: P
       else if (inherited.some(t => t === term || (!/[0-9]/.test(term) && t.startsWith(term)))) score += 2;
       else return -1;
     }
-    return score;
+    // Prefer "Balusters" over "Balusters & Master Pillars" on equal word matches.
+    return score + (resolved.length && own.every(t => resolved.includes(t)) ? 1 : 0);
   }
   const rankedProducts = products.map(item => ({item, score:score(item.title, lineage(item.categoryId))}))
     .filter(x => x.score >= 0).sort((a,b) => b.score - a.score || a.item.title.localeCompare(b.item.title)).map(x=>x.item);
   const rankedCategories = categories.map(item => ({item, score:score(item.title, lineage(item._id))}))
     .filter(x => x.score >= 0).sort((a,b) => b.score - a.score || a.item.order - b.item.order).map(x=>x.item);
-  const changed = raw.some((word,i) => word !== resolved[i]);
-  return { products: rankedProducts, categories: rankedCategories,
-    suggestion: changed && (rankedProducts.length || rankedCategories.length)
-      ? resolved.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : null };
+  const changed = raw.length !== words.length || raw.some((word,i) => word !== resolved[i]);
+  const queryTitle = normalize(input);
+  const exactTitle = changed && [...rankedProducts, ...rankedCategories].some(item => normalize(item.title) === queryTitle);
+  // A single relevant destination for an empty product search. Avoid arbitrary
+  // matches for broad queries like "SS" that would point at just one item.
+  const first = rankedCategories[0];
+  let design: Category | null = null;
+  if (!rankedProducts.length && resolved.length && first) {
+    if (rankedCategories.length === 1 || !first.parentId || titles.get(first.title)!.every(t => resolved.includes(t)))
+      design = first;
+    else if (rankedCategories.every(item => item.parentId === first.parentId))
+      design = byId.get(first.parentId) ?? null;
+  }
+  return { products: rankedProducts, categories: rankedCategories, design,
+    suggestion: changed && !exactTitle && (rankedProducts.length || rankedCategories.length)
+      ? resolved.map(w => w === "ss" || w === "ms" ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" ") : null };
 }

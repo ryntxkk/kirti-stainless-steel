@@ -1,6 +1,5 @@
 import { categoryPhotos, shopVideos } from "@/lib/shop-media";
 import { VideoShowcase } from "@/components/VideoShowcase";
-import Image from "next/image";
 import { referenceImage } from "@/lib/category-art";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
@@ -66,7 +65,10 @@ export default async function CatalogPage({ params }: Props) {
     categories,
     products,
     settings: s,
+    unavailable,
   } = await resolve(params);
+  // A temporary read failure cannot prove that a custom Sanity URL is gone.
+  if (!c && !p && unavailable) throw new Error("Catalogue temporarily unavailable");
   if (!c && !p) notFound();
   const current = c || categories.find((x) => x._id === p!.categoryId);
   const chain: Category[] = [];

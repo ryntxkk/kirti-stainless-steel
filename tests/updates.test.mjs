@@ -5,11 +5,18 @@ import {socialUrl} from "../src/lib/social.ts";
 const now=Date.parse("2026-11-20T12:00:00Z");
 const post=(id,age,extra={})=>({_id:id,slug:id,title:id,publishedAt:new Date(now-age).toISOString(),...extra});
 test("recent feed keeps exactly the newest three photos/videos, independent of input order",()=>{
- const rows=[post("old",8000),post("photo",2000,{image:{url:"/photo.webp",alt:"Photo"}}),post("video",1000,{mediaType:"video"}),post("middle",3000)];
+ const photo={image:{url:"/photo.webp",alt:"Photo"}};
+ const rows=[
+  post("old",8000,photo),post("photo",2000,photo),
+  post("video",1000,{mediaType:"video",link:"https://www.facebook.com/reel/135/"}),
+  post("middle",3000,{link:"https://www.instagram.com/p/abc/"}),
+  post("editorial",500),post("facebook-auto",250,{...photo,title:"Welcome to our newest followers"}),
+ ];
  assert.deepEqual(recentUpdates(rows,now).map(p=>p._id),["video","photo","middle"]);assert.equal(rows[0]._id,"old");
 });
 test("24-hour boundary expires without deleting history; invalid and future dates are excluded",()=>{
- const rows=[post("expires",86400000),post("still-visible",86399999),post("future",-1),{...post("invalid",0),publishedAt:"bad"}];
+ const rows=[post("expires",86400000),post("still-visible",86399999),post("future",-1),{...post("invalid",0),publishedAt:"bad"}]
+  .map(row=>({...row,image:{url:"/photo.webp",alt:"Photo"}}));
  assert.deepEqual(recentUpdates(rows,now).map(p=>p._id),["still-visible"]);
  assert.equal(recentUpdates(rows,now+1).some(p=>p._id==="still-visible"),false);
  assert.equal(sortedUpdates(rows,now).some(p=>p._id==="expires"),true);
@@ -24,13 +31,14 @@ test("relative times and concise titles are readable without promotional hashtag
 });
 test("duplicate link shares merge into a single update",()=>{
  const a=post("a",1000,{link:"https://www.facebook.com/shop/posts/123?tracking=1"});
- const b=post("b",2000,{link:"https://www.facebook.com/shop/posts/123"});
+ const b=post("b",2000,{link:"https://m.facebook.com/shop/posts/123/?mibextid=abc"});
  a.publishedAt=new Date(Date.now()-1000).toISOString(); b.publishedAt=new Date(Date.now()-2000).toISOString();
  assert.equal(mergeUpdates([a],[b]).length,1);
 });
 test("Facebook videos/reels use a video player and photos retain post embeds",()=>{
  for(const url of ["https://www.facebook.com/shop/videos/123/","https://www.facebook.com/reel/123/","https://www.facebook.com/watch?v=123","https://www.facebook.com/video.php?v=123"]) {
   const social = socialUrl(url);
+  assert.equal(social.isVideo, true);
   const embed = new URL(social.embed);
   assert.equal(embed.pathname, "/plugins/video.php");
   assert.equal(embed.searchParams.get("href"), "https://www.facebook.com/video.php?v=123");
@@ -38,6 +46,24 @@ test("Facebook videos/reels use a video player and photos retain post embeds",()
  }
  assert.ok(socialUrl("https://www.facebook.com/shop/posts/123").embed.includes("plugins/post.php"));
  assert.equal(socialUrl("https://fb.watch/abc").embed,null);
+});
+test("shared reels and video links display a player or a direct video fallback",()=>{
+ for (const url of ["https://fb.watch/abc","https://www.facebook.com/share/r/abc/","https://www.facebook.com/share/v/abc/"]) {
+  const result=socialUrl(url);
+  assert.equal(result.isVideo,true);
+  assert.equal(result.embed,null);
+  assert.equal(result.url,url);
+ }
+ assert.equal(socialUrl("https://www.facebook.com/share/p/abc/").isVideo,false);
+ assert.equal(socialUrl("https://www.instagram.com/reels/Abc_123/").embed,"https://www.instagram.com/reel/Abc_123/embed/");
+ assert.equal(socialUrl("https://www.instagram.com/reel/Abc_123/").isVideo,true);
+ assert.equal(socialUrl("https://www.instagram.com/p/abc/").isVideo,false);
+});
+test("home, sign-in and redirect URLs cannot be published as updates",()=>{
+ for (const url of ["https://facebook.com/","https://www.facebook.com/login.php?next=/","https://m.facebook.com/l.php?u=https://example.org"]) {
+  assert.equal(socialUrl(url),null);
+ }
+ assert.equal(socialUrl("https://www.facebook.com/watch?v=345&mibextid=abc&access_token=example").url,"https://www.facebook.com/watch?v=345");
 });
 
 test("different query-based Facebook posts are retained while tracking duplicates merge",()=>{

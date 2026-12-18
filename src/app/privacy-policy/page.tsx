@@ -14,7 +14,7 @@ export default function Privacy() {
         <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
         <PageHeading eyebrow="YOUR INFORMATION" title="Privacy Policy." />
         <article className="prose">
-          <p>Last updated: 13 November 2026.</p>
+          <p>Last updated 18 December 2026.</p>
           <h2>Information you share</h2>
           <p>
             When you send an enquiry, we receive the name, phone number, product
@@ -23,21 +23,25 @@ export default function Privacy() {
             sensitive documents, payment information or unnecessary personal
             details.
           </p>
-          <h2>Services used by this website</h2>
+          <h2>How your enquiry reaches us</h2>
           <p>
-            The website is designed to use Netlify for hosting, Sanity for
-            published product and shop content, and Web3Forms for enquiry
-            delivery. These providers may process technical information such as
-            IP addresses and request logs according to their own policies.
-            Public shop content is stored in Sanity; enquiries are delivered
-            through Web3Forms to the shop’s configured email.
+            Opening WhatsApp passes your prepared message to WhatsApp. You can
+            edit it before you press Send. The shop receives it only after you
+            send it. If email enquiries are enabled and you choose email,
+            Web3Forms forwards your form details to the shop.
+          </p>
+          <h2>Website services</h2>
+          <p>
+            Netlify hosts the site and Sanity stores the public catalogue and
+            shop content. These services may process technical information such
+            as your IP address and request logs.
           </p>
           <h2>External links and embedded content</h2>
           <p>
             WhatsApp, Facebook, Instagram, YouTube and Google links take you to
-            external services. Social posts load only when you choose to load
-            them. A Google map may load on the Contact page when shop details
-            are enabled. These services may collect information and use cookies
+            external services. You may see photos and video previews from our
+            social accounts. Embedded players and the Google map load when you
+            open them. These services may collect information and use cookies
             under their own policies.
           </p>
           <h2>Cookies and security</h2>
