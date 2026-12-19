@@ -1,6 +1,12 @@
 # Kirti Stainless Steel — status
 Updated 18 December 2026.
 
+## 18 December 2026 — Facebook updates and media viewer
+- Home shows at most three updates from the last 24 hours. The Updates page shows up to six recent posts, refreshes while visible and offers video and photo filters. In the absence of posts it shows three labelled shop gallery highlights without invented post dates.
+- Facebook video targets, photo albums of up to ten distinct images, duplicate shares and unavailable previews are handled separately. Album images open within a single card. Older duplicate links still resolve when the source is available.
+- The shared viewer loads media on demand. Visitors can navigate, zoom photos, reload failed media or open the original. The source selection stays stable while the feed refreshes.
+- Local Chrome checks use the supplied shop clips and photos, with simulated social responses for the feed, slow or missing media, and iframe behavior. Actual Facebook playback and production deployment remain unverified during the hosting pause.
+
 ## 18 December 2026 — maintenance and outage
 - The production domain, www and the Netlify hostname returned HTTP 503 with Netlify's usage-limit pause. A code change cannot lift this pause. DNS, hosting plan and billing were left unchanged. Verify deployment of this revision once the host resumes.
 - Public Sanity counts were 76 categories, 3 FAQs and zero products, gallery items or updates. Supplied local photos and video previews remain available. Published product content still needs owner-provided details.

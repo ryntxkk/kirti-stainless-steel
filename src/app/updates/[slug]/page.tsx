@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { Breadcrumbs } from "@/components/Common";
-import { UpdateCard } from "@/components/Updates";
+import { UpdateMedia } from "@/components/UpdateMedia";
 import { getContentWithUpdates } from "@/lib/content";
 import { SHOWCASE_LIMIT, visibleShopUpdates } from "@/lib/update-utils";
 import { meta } from "@/lib/seo";
@@ -17,11 +17,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const u = (await getContentWithUpdates()).updates.find((u) => u.slug === slug);
+  const { updates, rawUpdates } = await getContentWithUpdates();
+  const canonical = updates.find((u) => u.slug === slug);
+  const u = canonical ?? rawUpdates.find((u) => u.slug === slug);
   if (!u) return { title: "Update not found" };
   return {
     ...meta(u.title, u.caption?.slice(0, 160) || "Latest update from Kirti Stainless Steel.", "/updates/" + slug),
-    ...(visibleShopUpdates([u]).length === 0 && { robots: { index: false, follow: true } }),
+    ...((!canonical || visibleShopUpdates([u]).length === 0) && { robots: { index: false, follow: true } }),
   };
 }
 export default async function UpdatePage({
@@ -30,8 +32,8 @@ export default async function UpdatePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const { updates, updatesUnavailable } = await getContentWithUpdates();
-  const u = updates.find((u) => u.slug === slug);
+  const { updates, rawUpdates, updatesUnavailable } = await getContentWithUpdates();
+  const u = updates.find((u) => u.slug === slug) ?? rawUpdates.find((u) => u.slug === slug);
   if (!u && updatesUnavailable) throw new Error("Updates temporarily unavailable");
   if (!u) notFound();
   return (
@@ -44,9 +46,7 @@ export default async function UpdatePage({
           <p className="eyebrow">FROM OUR SHOP</p>
           <h1>{u.title}</h1>
         </div>
-        <div className="prose">
-          <UpdateCard update={u} detail />
-        </div>
+        <UpdateMedia mode="detail" items={[u]} />
       </main>
     </Shell>
   );

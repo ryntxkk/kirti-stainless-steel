@@ -1,11 +1,13 @@
 import { getContentWithUpdates } from "@/lib/content";
-import { recentUpdates } from "@/lib/update-utils";
+import { recentUpdates, SHOWCASE_LIMIT, visibleShopUpdates } from "@/lib/update-utils";
 
-// The public sidebar needs at most three posts, never the full CMS payload.
-export async function GET() {
+// Home only gets the last 24 hours. The gallery keeps a small, separate selection.
+export async function GET(request: Request) {
   const { updates, updatesUnavailable } = await getContentWithUpdates();
   const now = Date.now();
-  const recent = recentUpdates(updates, now);
+  const recent = new URL(request.url).searchParams.get("view") === "latest"
+    ? visibleShopUpdates(updates).slice(0, SHOWCASE_LIMIT)
+    : recentUpdates(updates, now);
   if (updatesUnavailable && !recent.length) {
     return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
   }

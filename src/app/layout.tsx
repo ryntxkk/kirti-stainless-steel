@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { siteUrl, isLive } from "@/lib/seo";
 import "./globals.css";
 import "./premium.css";
+import "./updates.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {

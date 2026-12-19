@@ -56,7 +56,6 @@ body{background:radial-gradient(ellipse at 95% 20%,#e8edff 0,transparent 35%),va
 .sidebar-title{border-color:#d4deee}.sidebar-foot{border-color:#d4deee}
 .contact-box{background:radial-gradient(ellipse at 100% 0,#3b5790,transparent 70%),#172a4b;border:1px solid #344d78;border-radius:18px;box-shadow:0 12px 24px #172a4b22}
 .contact-box .eyebrow{color:#ffc28c}.contact-box p{color:#c1cee4}.contact-box .outline{border-color:#7184a4}.contact-box .button.light{background:#ffdbb7;border-color:#ffdbb7;color:#192c48}
-.update-card{border-radius:12px}
 .why-item{padding:24px;border:1px solid #dce3f0;border-radius:15px;background:linear-gradient(145deg,#fff,#eef3fc);box-shadow:0 7px 18px #1d315308}
 .why-item>span{background:#e7edf9;color:#2f4b78;border-radius:10px;width:48px;height:48px;display:grid;place-items:center;font-size:22px}
 .why-item:nth-child(2n)>span{background:#ffeadb;color:#a74f25}
@@ -139,9 +138,7 @@ footer{background:#202125;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 .embed-shell{border-radius:10px;background:#f5f6f7;overflow-wrap:anywhere}
 .embed-shell p{font-size:14px}.embed-shell button{white-space:normal}
 .recent-window{font-size:12px;color:var(--muted);white-space:nowrap}
-.update-date{font-size:12px;letter-spacing:0}.update-card h3{overflow-wrap:anywhere;line-height:1.45}
-.update-card p{font-size:14px}.update-card .update-photo img{object-fit:contain}
-@media(max-width:600px){.video-grid{grid-template-columns:minmax(0,1fr)}.sidebar-title{gap:8px;flex-wrap:wrap}.updates-list .update-card{flex-basis:min(260px,80vw)}.sidebar-foot{display:block}.shop-front-photo img{max-height:540px}}
+@media(max-width:600px){.video-grid{grid-template-columns:minmax(0,1fr)}.sidebar-title{gap:8px;flex-wrap:wrap}.shop-front-photo img{max-height:540px}}
 
 .card-media.real-photo{background:linear-gradient(135deg,#e8e9eb,#fafafa)}
 .card-media.real-photo img{object-fit:contain;padding:8px}
@@ -236,12 +233,11 @@ footer{background:#202125;color:#e6edf9}footer p{color:#a7b8d2}footer .footer-gr
 .gallery-controls .gallery-hint { margin: 0; text-align: center; font-size: 13px; }
 .zoom-dialog .gallery-controls { position: absolute; top: 2px; left: 8px; z-index: 1; }
 html:has(.zoom-dialog[open]) { overflow: hidden; }
-.zoom-dialog, .social-dialog { margin: auto; overscroll-behavior: contain; }
+.zoom-dialog { margin: auto; overscroll-behavior: contain; }
 .enquiry-form, .form-grid, .form-grid .field, .contact-grid > div, .contact-detail > div { min-width: 0; }
 .enquiry-form .button, .visit-note .button { max-width: 100%; white-space: normal; }
 .contact-detail a, .footer-grid a, .card-bottom h3 { overflow-wrap: anywhere; }
 .enquiry-form a.button { scroll-margin-block: 80px; }
-.update-card h3 { overflow-wrap: anywhere; }
 #shop-map { position: relative; }
 #shop-map [role="status"] { position: absolute; top: 46px; left: 8px; pointer-events: none; }
 #shop-map iframe { position: relative; display: block; border-radius: 12px; }

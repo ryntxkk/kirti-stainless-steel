@@ -97,6 +97,22 @@ for (const item of payload.updates) {
   assert.ok(time <= previous && time > payload.now - 86400000, "recent posts must be ordered and under 24 hours old");
   previous = time;
 }
+const latest = await fetch(base + "/api/updates?view=latest");
+assert.equal(latest.status, 200, "updates page refresh");
+const gallery = await latest.json();
+assert.deepEqual(Object.keys(gallery).sort(), ["now", "updates"]);
+assert.ok(Number.isFinite(gallery.now) && Array.isArray(gallery.updates));
+assert.ok(gallery.updates.length <= 6);
+previous = gallery.now;
+for (const item of gallery.updates) {
+  const time = Date.parse(item.publishedAt);
+  assert.ok(time <= previous, "updates page must stay newest first");
+  if (item.album) {
+    assert.ok(item.album.length > 1 && item.album.length <= 10);
+    assert.ok(item.image?.url === item.album[0].url, "gallery cover must match the first photo");
+  }
+  previous = time;
+}
 const legacy = await fetch(base + "/updates?page=2", { redirect: "manual" });
 assert.equal(legacy.status, 308);
 assert.equal(new URL(legacy.headers.get("location"), base).pathname, "/updates");

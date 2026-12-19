@@ -374,7 +374,14 @@ export const schemaTypes = [
               : "Use a public Facebook or Instagram HTTPS link.",
           ),
       }),
-      image("image", "Update photo"),
+      defineField({
+        name: "mediaType",
+        title: "Post type (optional)",
+        type: "string",
+        description: "Leave blank to detect the type. Choose Video for a Facebook post link that contains a video.",
+        options: { list: [{ title: "Video", value: "video" }, { title: "Photo or text", value: "post" }] },
+      }),
+      image("image", "Photo or video cover"),
       defineField({
         name: "publishedAt",
         title: "Original post date",

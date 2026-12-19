@@ -1,6 +1,14 @@
+function facebookVideoId(url: URL) {
+  const path = url.pathname.match(/\/(?:videos|reels?)\/(\d+)\/?$/);
+  if (path) return path[1];
+  const id = /^\/(?:watch\/?|video\.php)$/.test(url.pathname) ? url.searchParams.get("v") : null;
+  return id && /^\d+$/.test(id) ? id : null;
+}
+
 export function socialUrl(
   value: string,
   allowYoutube = false,
+  knownVideo = false,
 ): { url: string; platform: string; embed: string | null; isVideo: boolean } | null {
   try {
     const u = new URL(value);
@@ -41,12 +49,8 @@ export function socialUrl(
       };
     }
     if (fb) {
-      const videoPath = u.pathname.match(/\/(?:videos|reels?)\/(\d+)\/?$/);
-      const queryVideo = /^\/(?:watch\/?|video\.php)$/.test(u.pathname)
-        ? u.searchParams.get("v")
-        : null;
-      const videoId = videoPath?.[1] || (/^\d+$/.test(queryVideo || "") ? queryVideo : null);
-      const video = !!videoId || host === "fb.watch" ||
+      const videoId = facebookVideoId(u);
+      const video = knownVideo || !!videoId || host === "fb.watch" ||
         /\/(?:videos|reels?|share\/[rv])\//.test(u.pathname) || /^\/watch\/?$/.test(u.pathname);
       // Use Meta's canonical video permalink inside the plugin. Keep the
       // original URL as the external destination for Facebook and app links.
@@ -79,4 +83,24 @@ export function socialUrl(
   } catch {
     return null;
   }
+}
+
+// A Page post's ID may refer to a story or album. Only explicit video URLs
+// identify a playable attachment. Keep the original permalink as the fallback.
+export function facebookMedia(permalink: unknown, attachments: unknown) {
+  const parsed = typeof permalink === "string" ? socialUrl(permalink) : null;
+  const original = parsed?.platform === "Facebook" ? parsed : null;
+  if (original && facebookVideoId(new URL(original.url))) {
+    return { url: original.url, isVideo: true };
+  }
+  let isVideo = !!original?.isVideo;
+  for (const item of Array.isArray(attachments) ? attachments : []) {
+    if (typeof item?.media_type !== "string" || item.media_type.toLowerCase() !== "video") continue;
+    isVideo = true;
+    const target = typeof item.target?.url === "string" ? socialUrl(item.target.url) : null;
+    if (target?.platform === "Facebook" && facebookVideoId(new URL(target.url))) {
+      return { url: target.url, isVideo: true };
+    }
+  }
+  return { url: original?.url, isVideo };
 }

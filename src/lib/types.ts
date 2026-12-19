@@ -31,6 +31,7 @@ export type Update = {
   caption?: string;
   link?: string;
   image?: Photo;
+  album?: Photo[];
   publishedAt: string;
   mediaType?: "video" | "post";
 };

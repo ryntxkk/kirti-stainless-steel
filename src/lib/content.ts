@@ -58,6 +58,7 @@ export const getContentWithUpdates = cache(async () => {
   const [content, facebook] = await Promise.all([getContent(), getFacebookUpdates()]);
   return {
     ...content,
+    rawUpdates: [...(facebook ?? []), ...content.updates],
     updates: mergeUpdates(facebook ?? [], content.updates),
     updatesUnavailable: facebook === null || !!content.unavailable,
   };

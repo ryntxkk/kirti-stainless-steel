@@ -1,5 +1,16 @@
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   const paths: Record<string, React.ReactNode> = {
+    play: <path fill="currentColor" d="M7 4.5 19 12 7 19.5Z" />,
+    photo: <><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="9" r="1.5" /><path d="m4 18 5-5 3 3 4-5 5 6" /></>,
+    video: <><rect x="2" y="5" width="14" height="14" rx="3" /><path d="m16 10 6-4v12l-6-4" /></>,
+    post: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8m-8 4h8m-8 4h4" /></>,
+    expand: <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />,
+    external: <path d="M13 4h7v7M20 4 10 14m9 0v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h4" />,
+    prev: <path d="m15 5-7 7 7 7" />,
+    next: <path d="m9 5 7 7-7 7" />,
+    "zoom-in": <><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6m-3-3v6" /></>,
+    "zoom-out": <><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6" /></>,
+    retry: <path d="M4 5v6h6M4 11a8 8 0 1 1 2 7" />,
     arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
     phone: (
       <path d="M5 3h4l2 5-3 2c2 3 3 4 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z" />
